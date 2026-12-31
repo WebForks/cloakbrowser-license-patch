@@ -1,0 +1,251 @@
+# Patch 0004: Headless stealth, navigator.webdriver=false, window.chrome, display/window geometry
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - third_party/blink/renderer/core/frame/navigator.cc
+#   - headless/lib/browser/headless_browser_impl.cc
+#   - headless/lib/renderer/headless_content_renderer_client.cc
+#   - third_party/blink/renderer/core/frame/screen.cc
+#   - third_party/blink/renderer/core/frame/local_dom_window.cc
+# Verification:
+#   - In --headless=new with --fingerprint=42424: navigator.webdriver === false,
+#     window.chrome is present, and screen.{width,height,availHeight},
+#     devicePixelRatio, and window.{outer,inner}{Width,Height} are coherent.
+
+diff --git a/headless/lib/browser/headless_browser_impl.cc b/headless/lib/browser/headless_browser_impl.cc
+--- a/headless/lib/browser/headless_browser_impl.cc
++++ b/headless/lib/browser/headless_browser_impl.cc
+@@ -15,6 +15,7 @@
+ #include "base/strings/string_number_conversions.h"
+ #include "base/task/single_thread_task_runner.h"
+ #include "build/config/linux/dbus/buildflags.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/embedder_support/user_agent_utils.h"
+ #include "components/os_crypt/async/browser/os_crypt_async.h"
+ #include "components/os_crypt/async/common/encryptor.h"
+@@ -90,6 +91,10 @@ bool HeadlessBrowser::Options::DevtoolsServerEnabled() {
+ 
+ /// static
+ std::string HeadlessBrowser::GetProductNameAndVersion() {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.ScreenGeometry().headless_spoof) {
++    return "Chrome/" + fp.MajorVersion() + ".0.0.0";
++  }
+   return std::string(kHeadlessProductName) + "/" + PRODUCT_VERSION;
+ }
+ 
+diff --git a/headless/lib/renderer/headless_content_renderer_client.cc b/headless/lib/renderer/headless_content_renderer_client.cc
+--- a/headless/lib/renderer/headless_content_renderer_client.cc
++++ b/headless/lib/renderer/headless_content_renderer_client.cc
+@@ -9,7 +9,10 @@
+ #include "base/check_deref.h"
+ #include "base/command_line.h"
+ #include "base/strings/string_util.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "content/public/common/web_identity.h"
++#include "content/public/renderer/chrome_object_extensions_utils.h"
++#include "content/public/renderer/render_frame_observer.h"
+ #include "content/public/renderer/render_thread.h"
+ #include "headless/lib/common/headless_features.h"
+ #include "headless/public/switches.h"
+@@ -17,6 +20,8 @@
+ #include "printing/buildflags/buildflags.h"
+ #include "third_party/blink/public/platform/url_loader_throttle_provider.h"
+ #include "third_party/blink/public/web/modules/credentialmanagement/throttle_helper.h"
++#include "v8/include/v8-context.h"
++#include "v8/include/v8-isolate.h"
+ 
+ #if BUILDFLAG(ENABLE_PRINTING)
+ #include "components/printing/renderer/print_render_frame_helper.h"
+@@ -25,6 +30,24 @@
+ 
+ namespace {
+ 
++class HeadlessWindowChromeObserver : public content::RenderFrameObserver {
++ public:
++  explicit HeadlessWindowChromeObserver(content::RenderFrame* render_frame)
++      : content::RenderFrameObserver(render_frame) {}
++
++  HeadlessWindowChromeObserver(const HeadlessWindowChromeObserver&) = delete;
++  HeadlessWindowChromeObserver& operator=(const HeadlessWindowChromeObserver&) =
++      delete;
++
++ private:
++  // content::RenderFrameObserver:
++  void DidCreateScriptContext(v8::Local<v8::Context> context,
++                              int32_t /*world_id*/) override {
++    content::GetOrCreateChromeObject(context->GetIsolate(), context);
++  }
++  void OnDestruct() override { delete this; }
++};
++
+ class HeadlessContentRendererUrlLoaderThrottleProvider
+     : public blink::URLLoaderThrottleProvider {
+  public:
+@@ -107,6 +130,10 @@ HeadlessContentRendererClient::~HeadlessContentRendererClient() = default;
+ 
+ void HeadlessContentRendererClient::RenderFrameCreated(
+     content::RenderFrame* render_frame) {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.ScreenGeometry().window_chrome) {
++    new HeadlessWindowChromeObserver(render_frame);
++  }
+ #if BUILDFLAG(ENABLE_PRINTING)
+   new printing::PrintRenderFrameHelper(
+       render_frame, std::make_unique<HeadlessPrintRenderFrameHelperDelegate>());
+diff --git a/third_party/blink/renderer/core/frame/local_dom_window.cc b/third_party/blink/renderer/core/frame/local_dom_window.cc
+--- a/third_party/blink/renderer/core/frame/local_dom_window.cc
++++ b/third_party/blink/renderer/core/frame/local_dom_window.cc
+@@ -37,6 +37,7 @@
+ #include "base/trace_event/typed_macros.h"
+ #include "build/build_config.h"
+ #include "cc/input/snap_selection_strategy.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "net/base/registry_controlled_domains/registry_controlled_domain.h"
+ #include "net/storage_access_api/status.h"
+ #include "third_party/blink/public/common/dom/dom_node_id.h"
+@@ -1696,6 +1697,11 @@ int LocalDOMWindow::outerHeight() const {
+     return 0;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.ScreenGeometry().outer_height;
++  }
++
+   LocalFrame* frame = GetFrame();
+ 
+   // FencedFrames should return innerHeight to prevent passing
+@@ -1728,6 +1734,11 @@ int LocalDOMWindow::outerWidth() const {
+     return 0;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.ScreenGeometry().outer_width;
++  }
++
+   LocalFrame* frame = GetFrame();
+ 
+   // FencedFrames should return innerWidth to prevent passing
+@@ -1793,6 +1804,11 @@ int LocalDOMWindow::innerHeight() const {
+     return 0;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.ScreenGeometry().headless_spoof) {
++    return fp.ScreenGeometry().inner_height;
++  }
++
+   return AdjustForAbsoluteZoom::AdjustInt(GetViewportSize().height(),
+                                           GetFrame()->LayoutZoomFactor());
+ }
+@@ -1802,6 +1818,11 @@ int LocalDOMWindow::innerWidth() const {
+     return 0;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.ScreenGeometry().headless_spoof) {
++    return fp.ScreenGeometry().inner_width;
++  }
++
+   return AdjustForAbsoluteZoom::AdjustInt(GetViewportSize().width(),
+                                           GetFrame()->LayoutZoomFactor());
+ }
+@@ -1963,6 +1984,11 @@ double LocalDOMWindow::devicePixelRatio() const {
+     return 0.0;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.ScreenGeometry().dpr;
++  }
++
+   return GetFrame()->DevicePixelRatio();
+ }
+ 
+diff --git a/third_party/blink/renderer/core/frame/navigator.cc b/third_party/blink/renderer/core/frame/navigator.cc
+--- a/third_party/blink/renderer/core/frame/navigator.cc
++++ b/third_party/blink/renderer/core/frame/navigator.cc
+@@ -23,6 +23,7 @@
+ 
+ #include "third_party/blink/renderer/core/frame/navigator.h"
+ 
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "third_party/blink/renderer/bindings/core/v8/script_controller.h"
+ #include "third_party/blink/renderer/core/dom/document.h"
+ #include "third_party/blink/renderer/core/execution_context/navigator_base.h"
+@@ -79,6 +80,10 @@ bool Navigator::cookieEnabled() const {
+ }
+ 
+ bool Navigator::webdriver() const {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return false;
++  }
+   if (RuntimeEnabledFeatures::AutomationControlledEnabled())
+     return true;
+ 
+diff --git a/third_party/blink/renderer/core/frame/screen.cc b/third_party/blink/renderer/core/frame/screen.cc
+--- a/third_party/blink/renderer/core/frame/screen.cc
++++ b/third_party/blink/renderer/core/frame/screen.cc
+@@ -29,6 +29,7 @@
+ #include "third_party/blink/renderer/core/frame/screen.h"
+ 
+ #include "base/numerics/safe_conversions.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-blink.h"
+ #include "third_party/blink/renderer/core/dom/document.h"
+ #include "third_party/blink/renderer/core/event_target_names.h"
+@@ -90,12 +91,20 @@ bool Screen::AreWebExposedScreenPropertiesEqual(
+ int Screen::height() const {
+   if (!DomWindow())
+     return 0;
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.ScreenGeometry().height;
++  }
+   return GetRect(/*available=*/false).height();
+ }
+ 
+ int Screen::width() const {
+   if (!DomWindow())
+     return 0;
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.ScreenGeometry().width;
++  }
+   return GetRect(/*available=*/false).width();
+ }
+ 
+@@ -109,6 +118,10 @@ unsigned Screen::colorDepth() const {
+   if (!DomWindow()) {
+     return unknown_color_depth;
+   }
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return static_cast<unsigned>(fp.ScreenGeometry().color_depth);
++  }
+   return GetScreenInfo().depth == 0
+              ? unknown_color_depth
+              : base::saturated_cast<unsigned>(GetScreenInfo().depth);
+@@ -133,12 +146,20 @@ int Screen::availTop() const {
+ int Screen::availHeight() const {
+   if (!DomWindow())
+     return 0;
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.ScreenGeometry().avail_height;
++  }
+   return GetRect(/*available=*/true).height();
+ }
+ 
+ int Screen::availWidth() const {
+   if (!DomWindow())
+     return 0;
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.ScreenGeometry().avail_width;
++  }
+   return GetRect(/*available=*/true).width();
+ }
+ 

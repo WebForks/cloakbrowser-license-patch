@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Python unit tests
+        working-directory: cloakbrowser-open
+        run: python -m unittest discover -s tests -v
+      - name: Validate open persona dataset & CLI
+        working-directory: cloakbrowser-open
+        run: |
+          python -m cloakbrowser_open --help
+          python -m cloakbrowser_open dataset validate
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Node/TS wrapper tests
+        working-directory: cloakbrowser-open/js
+        run: node --test test/wrapper.test.ts
+
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build and test .NET wrapper
+        working-directory: cloakbrowser-open/dotnet
+        run: dotnet test CloakBrowserOpen.sln --configuration Release
+
+  chromium-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run C++17 clean-room core tests
+        working-directory: cloakbrowser-open/chromium/src/components/cloakbrowser/tests
+        run: make test
+      - name: Validate Chromium patch series & build preflight
+        working-directory: cloakbrowser-open
+        run: |
+          python3 chromium/patches/validate_patches.py
+          bash chromium/build/fetch-and-build.sh --check-only

@@ -1,0 +1,156 @@
+# Patch 0010: Native ICU timezone, search engine, 3P cookies, portable cookie key, clean adlist
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - third_party/blink/renderer/core/timezone/timezone_controller.cc
+#   - components/search_engines/template_url_prepopulate_data.cc
+#   - components/content_settings/core/browser/cookie_settings.cc
+#   - components/os_crypt/async/browser/freedesktop_secret_key_provider.cc
+#   - components/subresource_filter/content/browser/ruleset_service.cc
+# Verification:
+#   - Intl.DateTimeFormat().resolvedOptions().timeZone matches
+#     --fingerprint-timezone without CDP emulation; --fingerprint-portable-cookies
+#     derives cookie encryption key from cloakbrowser-open-portable-cookie-key-v1.
+
+diff --git a/components/content_settings/core/browser/cookie_settings.cc b/components/content_settings/core/browser/cookie_settings.cc
+index 1a4683b..c38b4c0 100644
+--- a/components/content_settings/core/browser/cookie_settings.cc
++++ b/components/content_settings/core/browser/cookie_settings.cc
+@@ -13,6 +13,7 @@
+ #include "base/synchronization/lock.h"
+ #include "base/time/time.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/content_settings/core/browser/content_settings_info.h"
+ #include "components/content_settings/core/browser/content_settings_registry.h"
+ #include "components/content_settings/core/browser/content_settings_utils.h"
+@@ -265,6 +266,11 @@ bool CookieSettings::ShouldBlockThirdPartyCookiesInternal() const {
+     return true;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.AllowThirdPartyCookies()) {
++    return false;
++  }
++
+   CookieControlsMode mode = static_cast<CookieControlsMode>(
+       pref_change_registrar_->prefs()->GetInteger(prefs::kCookieControlsMode));
+ 
+diff --git a/components/os_crypt/async/browser/freedesktop_secret_key_provider.cc b/components/os_crypt/async/browser/freedesktop_secret_key_provider.cc
+index 689a960..d5cdff2 100644
+--- a/components/os_crypt/async/browser/freedesktop_secret_key_provider.cc
++++ b/components/os_crypt/async/browser/freedesktop_secret_key_provider.cc
+@@ -22,6 +22,7 @@
+ #include "base/no_destructor.h"
+ #include "base/notreached.h"
+ #include "base/rand_util.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/dbus/thread_linux/dbus_thread_linux.h"
+ #include "components/dbus/utils/call_method.h"
+ #include "components/dbus/utils/connect_to_signal.h"
+@@ -270,6 +271,15 @@ void FreedesktopSecretKeyProvider::GetKey(KeyCallback callback) {
+     return;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.PortableCookiesEnabled()) {
++    // Derive the v11 cookie key deterministically from the portable key
++    // instead of querying the host keyring.
++    const std::string portable_key = fp.PortableCookieKey();
++    DeriveKeyFromSecret(base::as_byte_span(portable_key));
++    return;
++  }
++
+   // Reset state in case GetKey is called multiple times.
+   kwallet_proxy_ = nullptr;
+   kwallet_handle_ = kKWalletInvalidHandle;
+diff --git a/components/search_engines/template_url_prepopulate_data.cc b/components/search_engines/template_url_prepopulate_data.cc
+index a59731e..48a37a0 100644
+--- a/components/search_engines/template_url_prepopulate_data.cc
++++ b/components/search_engines/template_url_prepopulate_data.cc
+@@ -19,7 +19,9 @@
+ #include "base/metrics/histogram_functions.h"
+ #include "base/not_fatal_until.h"
+ #include "base/rand_util.h"
++#include "base/strings/string_util.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/country_codes/country_codes.h"
+ #include "components/pref_registry/pref_registry_syncable.h"
+ #include "components/prefs/pref_service.h"
+@@ -354,6 +356,24 @@ std::unique_ptr<TemplateURLData> GetPrepopulatedFallbackSearch(
+     PrefService& prefs,
+     const std::vector<raw_ptr<const PrepopulatedEngine>>&
+         regional_prepopulated_engines) {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && !fp.SearchEngine().empty()) {
++    const std::string target =
++        cloakbrowser::PersonaTables::NormalizeLower(fp.SearchEngine());
++    const std::u16string target16(target.begin(), target.end());
++    for (const auto& engine :
++         regional_capabilities::GetAllPrepopulatedEngines()) {
++      if (!engine) {
++        continue;
++      }
++      const std::u16string_view keyword = engine->keyword;
++      const std::u16string lowered_keyword = base::ToLowerASCII(keyword);
++      if (lowered_keyword == target16 ||
++          base::StartsWith(lowered_keyword, target16)) {
++        return PrepopulatedEngineToTemplateURLData(engine.get());
++      }
++    }
++  }
+   return FindPrepopulatedEngineInternal(prefs, regional_prepopulated_engines,
+                                         google.id,
+                                         /*use_first_as_fallback=*/true);
+diff --git a/components/subresource_filter/content/browser/ruleset_service.cc b/components/subresource_filter/content/browser/ruleset_service.cc
+index 0e6ecd1..1cb49bc 100644
+--- a/components/subresource_filter/content/browser/ruleset_service.cc
++++ b/components/subresource_filter/content/browser/ruleset_service.cc
+@@ -26,6 +26,7 @@
+ #include "base/threading/scoped_blocking_call.h"
+ #include "base/trace_event/trace_event.h"
+ #include "base/trace_event/traced_value.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/prefs/pref_registry_simple.h"
+ #include "components/prefs/pref_service.h"
+ #include "components/subresource_filter/content/browser/ruleset_publisher.h"
+@@ -254,6 +255,13 @@ void RulesetService::IndexAndStoreAndPublishRulesetIfNeeded(
+     return;
+   }
+ 
++  // Clean-room local-only ruleset publishing: avoid remote list fetches when
++  // running under a fingerprint persona with no local ruleset file staged.
++  if (cloakbrowser::FingerprintConfig::Get().IsEnabled() &&
++      !base::PathExists(unindexed_ruleset_info.ruleset_path)) {
++    return;
++  }
++
+   // Trying to store a ruleset with the same version for a second time would
+   // not only be futile, but would fail on Windows due to "File System
+   // Tunneling" as long as the previously stored copy of the rules is still
+diff --git a/third_party/blink/renderer/core/timezone/timezone_controller.cc b/third_party/blink/renderer/core/timezone/timezone_controller.cc
+index 270c78b..b83aa1d 100644
+--- a/third_party/blink/renderer/core/timezone/timezone_controller.cc
++++ b/third_party/blink/renderer/core/timezone/timezone_controller.cc
+@@ -6,6 +6,7 @@
+ 
+ #include "base/command_line.h"
+ #include "base/feature_list.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "mojo/public/cpp/bindings/pending_remote.h"
+ #include "mojo/public/cpp/bindings/remote.h"
+ #include "third_party/blink/public/common/features.h"
+@@ -99,6 +100,13 @@ TimeZoneController::TimeZoneController() {
+   if (!base::FeatureList::IsEnabled(kLazyBlinkTimezoneInit)) {
+     host_timezone_id_ = GetCurrentTimezoneId();
+   }
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && !fp.Timezone().empty()) {
++    const String timezone_id = String::FromUtf8(fp.Timezone());
++    if (SetIcuTimeZoneAndNotifyV8(timezone_id)) {
++      override_timezone_id_ = timezone_id;
++    }
++  }
+ }
+ 
+ TimeZoneController::~TimeZoneController() = default;

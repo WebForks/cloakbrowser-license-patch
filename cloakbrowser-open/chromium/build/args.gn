@@ -1,0 +1,36 @@
+# Clean-room ungoogled-chromium 159.0.8154.58 Linux x64 GN build arguments
+# Target: release binary with proprietary H.264/AAC codecs, Widevine EME hooks
+# (CDM supplied separately by user), zero Google API keys, and zero vendor
+# license/telemetry endpoints.
+
+target_os = "linux"
+target_cpu = "x64"
+
+is_debug = false
+is_official_build = true
+is_component_build = false
+chrome_pgo_phase = 0
+
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+
+# Media codecs and DRM hooks (no Widevine CDM binary bundled).
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"
+enable_widevine = true
+
+# Strip legacy/Google-specific subsystems and background telemetry.
+enable_nacl = false
+enable_linux_installer = false
+enable_reporting = false
+safe_browsing_mode = 0
+use_official_google_api_keys = false
+google_api_key = ""
+google_default_client_id = ""
+google_default_client_secret = ""
+use_unofficial_version_number = false
+
+# Build stability across distro toolchains.
+treat_warnings_as_errors = false
+use_sysroot = true

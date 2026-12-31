@@ -1,0 +1,65 @@
+{
+  "name": "cloakbrowser-open",
+  "version": "0.2.0",
+  "description": "Clean-room, MIT-licensed Playwright and Puppeteer stealth Chromium wrapper with persistent seeds, fontconfig isolation, deterministic personas, and isolated-world humanization. Zero vendor telemetry, licensing, or auto-downloads.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwright.d.ts",
+      "import": "./dist/playwright.js"
+    },
+    "./puppeteer": {
+      "types": "./dist/puppeteer.d.ts",
+      "import": "./dist/puppeteer.js"
+    },
+    "./human": {
+      "types": "./dist/human/index.d.ts",
+      "import": "./dist/human/index.js"
+    }
+  },
+  "bin": {
+    "cloakbrowser-open": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/wrapper.test.ts",
+    "build": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "playwright-core": ">=1.40.0",
+    "puppeteer-core": ">=22.0.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    },
+    "puppeteer-core": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "chromium",
+    "playwright",
+    "puppeteer",
+    "stealth",
+    "fingerprint",
+    "fontconfig",
+    "humanize",
+    "open-source",
+    "cloakbrowser"
+  ]
+}

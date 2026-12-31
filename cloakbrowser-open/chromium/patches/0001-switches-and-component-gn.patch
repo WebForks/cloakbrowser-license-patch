@@ -1,0 +1,311 @@
+# Patch 0001: CLI switches, //components/cloakbrowser GN wiring, and child propagation
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - chrome/browser/BUILD.gn
+#   - content/browser/BUILD.gn
+#   - content/child/BUILD.gn
+#   - components/embedder_support/BUILD.gn
+#   - headless/BUILD.gn
+#   - storage/browser/BUILD.gn
+#   - third_party/blink/renderer/core/BUILD.gn
+#   - third_party/blink/renderer/modules/BUILD.gn
+#   - third_party/blink/renderer/platform/BUILD.gn
+#   - components/search_engines/BUILD.gn
+#   - components/content_settings/core/browser/BUILD.gn
+#   - components/os_crypt/async/browser/BUILD.gn
+#   - components/subresource_filter/content/browser/BUILD.gn
+#   - components/component_updater/BUILD.gn
+#   - services/network/BUILD.gn
+#   - net/BUILD.gn
+#   - third_party/webrtc/p2p/BUILD.gn (p2p_transport_channel target)
+#   - chrome/app/chrome_main_delegate.cc
+#   - content/browser/renderer_host/render_process_host_impl.cc
+# Verification:
+#   - Launching chrome with --fingerprint=42424 --fingerprint-platform=windows
+#     initializes cloakbrowser::FingerprintConfig in browser and propagates
+#     resolved switches to renderer child processes.
+
+diff --git a/chrome/app/chrome_main_delegate.cc b/chrome/app/chrome_main_delegate.cc
+--- a/chrome/app/chrome_main_delegate.cc
++++ b/chrome/app/chrome_main_delegate.cc
+@@ -6,6 +6,7 @@
+ 
+ #include <stddef.h>
+ 
++#include <map>
+ #include <string>
+ #include <variant>
+ 
+@@ -60,6 +61,8 @@
+ #include "chrome/common/url_constants.h"
+ #include "chrome/grit/generated_resources.h"
+ #include "chrome/renderer/chrome_content_renderer_client.h"
++#include "components/cloakbrowser/fingerprint_config.h"
++#include "components/cloakbrowser/switches.h"
+ #include "components/component_updater/component_updater_paths.h"
+ #include "components/content_settings/core/common/content_settings_pattern.h"
+ #include "components/crash/core/app/crash_reporter_client.h"
+@@ -1217,6 +1220,19 @@ std::optional<int> ChromeMainDelegate::BasicStartupComplete() {
+ #if !defined(BUILDING_CHROME_RENDERER)
+   const base::CommandLine& command_line =
+       *base::CommandLine::ForCurrentProcess();
++
++  {
++    std::map<std::string, std::string> fp_switches;
++    for (const char* name : cloakbrowser::switches::AllSwitchNames()) {
++      if (command_line.HasSwitch(name)) {
++        std::string val = command_line.GetSwitchValueASCII(name);
++        fp_switches[name] = val.empty() ? "1" : val;
++      }
++    }
++    if (!fp_switches.empty()) {
++      cloakbrowser::FingerprintConfig::Initialize(fp_switches);
++    }
++  }
+ #endif  // !defined(BUILDING_CHROME_RENDERER)
+ 
+   // Only allow disabling web security via the command-line flag if the user has
+diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
+--- a/chrome/browser/BUILD.gn
++++ b/chrome/browser/BUILD.gn
+@@ -2684,6 +2684,7 @@ source_set("browser") {
+     "//components/certificate_transparency",
+     "//components/certificate_transparency:proto",
+     "//components/client_hints/browser",
++    "//components/cloakbrowser",
+     "//components/collaboration/internal",
+     "//components/commerce/content/browser",
+     "//components/commerce/core:feature_list",
+diff --git a/components/component_updater/BUILD.gn b/components/component_updater/BUILD.gn
+--- a/components/component_updater/BUILD.gn
++++ b/components/component_updater/BUILD.gn
+@@ -53,6 +53,7 @@ static_library("component_updater") {
+   deps = [
+     "//base",
+     "//build:branding_buildflags",
++    "//components/cloakbrowser",
+     "//components/crx_file",
+     "//components/prefs",
+     "//components/update_client",
+diff --git a/components/content_settings/core/browser/BUILD.gn b/components/content_settings/core/browser/BUILD.gn
+--- a/components/content_settings/core/browser/BUILD.gn
++++ b/components/content_settings/core/browser/BUILD.gn
+@@ -60,6 +60,7 @@ static_library("browser") {
+ 
+   deps = [
+     "//build:blink_buildflags",
++    "//components/cloakbrowser",
+     "//components/content_settings/core/common",
+     "//components/keyed_service/core",
+     "//components/pref_registry",
+diff --git a/components/embedder_support/BUILD.gn b/components/embedder_support/BUILD.gn
+--- a/components/embedder_support/BUILD.gn
++++ b/components/embedder_support/BUILD.gn
+@@ -58,6 +58,7 @@ static_library("user_agent") {
+   deps = [
+     ":embedder_support",
+     "//build:branding_buildflags",
++    "//components/cloakbrowser",
+     "//components/version_info",
+     "//net",
+     "//third_party/blink/public/common:headers",
+diff --git a/components/os_crypt/async/browser/BUILD.gn b/components/os_crypt/async/browser/BUILD.gn
+--- a/components/os_crypt/async/browser/BUILD.gn
++++ b/components/os_crypt/async/browser/BUILD.gn
+@@ -13,6 +13,7 @@ component("browser") {
+   public_deps = [
+     ":key_provider_interface",
+     "//base",
++    "//components/cloakbrowser",
+     "//components/os_crypt/async/common",
+   ]
+ 
+@@ -104,6 +105,7 @@ if ((is_posix || is_fuchsia) && !is_apple) {
+     deps = [
+       ":key_provider_interface",
+       "//base",
++      "//components/cloakbrowser",
+       "//components/os_crypt/async/common",
+     ]
+   }
+@@ -119,6 +121,7 @@ if (is_linux && use_dbus) {
+     deps = [
+       ":key_provider_interface",
+       "//base",
++      "//components/cloakbrowser",
+       "//components/dbus",
+       "//components/os_crypt/async/common",
+       "//components/prefs",
+@@ -136,6 +139,7 @@ if (is_linux && use_dbus) {
+     deps = [
+       ":key_provider_interface",
+       "//base",
++      "//components/cloakbrowser",
+       "//components/dbus",
+       "//components/os_crypt/async/common",
+       "//crypto",
+diff --git a/components/search_engines/BUILD.gn b/components/search_engines/BUILD.gn
+--- a/components/search_engines/BUILD.gn
++++ b/components/search_engines/BUILD.gn
+@@ -91,6 +91,7 @@ static_library("search_engines") {
+ 
+   deps = [
+     "//base:i18n",
++    "//components/cloakbrowser",
+     "//components/country_codes",
+     "//components/crash/core/common:crash_key",
+     "//components/database_utils",
+diff --git a/components/subresource_filter/content/browser/BUILD.gn b/components/subresource_filter/content/browser/BUILD.gn
+--- a/components/subresource_filter/content/browser/BUILD.gn
++++ b/components/subresource_filter/content/browser/BUILD.gn
+@@ -55,6 +55,7 @@ static_library("browser") {
+     "utils.h",
+   ]
+   deps = [
++    "//components/cloakbrowser",
+     "//components/content_settings/browser",
+     "//components/content_settings/core/browser",
+     "//components/content_settings/core/browser:cookie_settings",
+diff --git a/content/browser/BUILD.gn b/content/browser/BUILD.gn
+--- a/content/browser/BUILD.gn
++++ b/content/browser/BUILD.gn
+@@ -160,6 +160,7 @@ source_set("browser") {
+     "//components/back_forward_cache:enum",
+     "//components/browsing_data/core:cookie_or_cache_deletion_choice",
+     "//components/cbor",
++    "//components/cloakbrowser",
+     "//components/discardable_memory/common",
+     "//components/discardable_memory/service",
+     "//components/download/database",
+diff --git a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc
+--- a/content/browser/renderer_host/render_process_host_impl.cc
++++ b/content/browser/renderer_host/render_process_host_impl.cc
+@@ -74,6 +74,7 @@
+ #include "base/tracing/protos/chrome_track_event.pbzero.h"
+ #include "build/build_config.h"
+ #include "cc/base/switches.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/embedder_support/switches.h"
+ #include "components/input/features.h"
+ #include "components/input/utils.h"
+@@ -4131,6 +4132,13 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
+   };
+   renderer_cmd->CopySwitchesFrom(browser_cmd, kSwitchNames);
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    for (const auto& [name, value] : fp.SerializeChildSwitches()) {
++      renderer_cmd->AppendSwitchASCII(name, value);
++    }
++  }
++
+   // Propagate WebNN switches needed by backends that run in the renderer.
+   renderer_cmd->CopySwitchesFrom(
+       browser_cmd, switches::GetWebNNSwitchesForRendererProcess());
+diff --git a/content/child/BUILD.gn b/content/child/BUILD.gn
+--- a/content/child/BUILD.gn
++++ b/content/child/BUILD.gn
+@@ -74,6 +74,7 @@ target(link_target_type, "child") {
+     "//build/config/compiler:compiler_buildflags",
+     "//cc/paint",
+     "//components/attribution_reporting:features",
++    "//components/cloakbrowser",
+     "//components/discardable_memory/client",
+     "//components/discardable_memory/public/mojom",
+     "//components/metrics",
+diff --git a/headless/BUILD.gn b/headless/BUILD.gn
+--- a/headless/BUILD.gn
++++ b/headless/BUILD.gn
+@@ -240,6 +240,7 @@ source_set("headless_renderer") {
+   ]
+ 
+   deps = [
++    "//components/cloakbrowser",
+     "//content/public/common",
+     "//gin",
+     "//printing/buildflags",
+@@ -372,6 +373,7 @@ source_set("headless_browser") {
+     "//base:base_static",
+     "//build:branding_buildflags",
+     "//build/config/linux/dbus:buildflags",
++    "//components/cloakbrowser",
+     "//components/cookie_config",
+     "//components/embedder_support",
+     "//components/embedder_support:user_agent",
+diff --git a/net/BUILD.gn b/net/BUILD.gn
+--- a/net/BUILD.gn
++++ b/net/BUILD.gn
+@@ -1277,6 +1277,7 @@ component("net") {
+     ":cronet_buildflags",
+     ":http_chunked_decoder_rust",
+     ":net_deps",
++    "//components/cloakbrowser",
+     "//components/network_time/time_tracker",
+     "//components/unexportable_keys",
+     "//net/http:transport_security_state_generated_files",
+diff --git a/services/network/BUILD.gn b/services/network/BUILD.gn
+--- a/services/network/BUILD.gn
++++ b/services/network/BUILD.gn
+@@ -368,6 +368,7 @@ component("network_service") {
+     "//base",
+     "//base:build_time",
+     "//build:chromecast_buildflags",
++    "//components/cloakbrowser",
+     "//components/content_settings/core/common",
+     "//components/cookie_config",
+     "//components/domain_reliability",
+diff --git a/storage/browser/BUILD.gn b/storage/browser/BUILD.gn
+--- a/storage/browser/BUILD.gn
++++ b/storage/browser/BUILD.gn
+@@ -224,6 +224,7 @@ component("browser") {
+     "//base",
+     "//base:i18n",
+     "//build:chromeos_buildflags",
++    "//components/cloakbrowser",
+     "//components/crash/core/common:crash_key",
+     "//components/file_access",
+     "//components/services/storage/public/cpp",
+diff --git a/third_party/blink/renderer/core/BUILD.gn b/third_party/blink/renderer/core/BUILD.gn
+--- a/third_party/blink/renderer/core/BUILD.gn
++++ b/third_party/blink/renderer/core/BUILD.gn
+@@ -411,6 +411,7 @@ component("core") {
+     ":make_deprecation_info",
+     ":xml_ffi",
+     "//base",
++    "//components/cloakbrowser",
+     "//components/paint_preview/common",
+     "//components/performance_manager/public/mojom:mojom_blink",
+     "//components/shared_highlighting/core/common",
+diff --git a/third_party/blink/renderer/modules/BUILD.gn b/third_party/blink/renderer/modules/BUILD.gn
+--- a/third_party/blink/renderer/modules/BUILD.gn
++++ b/third_party/blink/renderer/modules/BUILD.gn
+@@ -207,6 +207,7 @@ component("modules") {
+     ":make_modules_generated",
+     "//build:android_buildflags",
+     "//cc",
++    "//components/cloakbrowser",
+     "//components/webrtc:thread_wrapper",
+     "//gin",
+     "//net",
+diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
+--- a/third_party/blink/renderer/platform/BUILD.gn
++++ b/third_party/blink/renderer/platform/BUILD.gn
+@@ -1869,6 +1869,7 @@ component("platform") {
+     "//build:chromecast_buildflags",
+     "//cc",
+     "//cc/mojo_embedder",
++    "//components/cloakbrowser",
+     "//components/input",
+     "//components/language_detection/content/common",
+     "//components/language_detection/content/common:common_blink",
+diff --git a/third_party/webrtc/p2p/BUILD.gn b/third_party/webrtc/p2p/BUILD.gn
+--- a/third_party/webrtc/p2p/BUILD.gn
++++ b/third_party/webrtc/p2p/BUILD.gn
+@@ -502,6 +502,7 @@ rtc_library("p2p_transport_channel") {
+     "../rtc_base/system:rtc_export",
+     "../rtc_base/task_utils:repeating_task",
+     "../system_wrappers:metrics",
++    "//components/cloakbrowser",
+     "//third_party/abseil-cpp/absl/algorithm:container",
+     "//third_party/abseil-cpp/absl/functional:any_invocable",
+     "//third_party/abseil-cpp/absl/memory",

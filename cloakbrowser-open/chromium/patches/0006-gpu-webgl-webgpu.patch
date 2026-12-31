@@ -1,0 +1,120 @@
+# Patch 0006: WebGL debug renderer/vendor, MAX_TEXTURE_SIZE, and WebGPU adapter coherence
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
+#   - third_party/blink/renderer/modules/webgpu/gpu_adapter_info.cc
+#   - third_party/blink/renderer/modules/webgpu/gpu_adapter.cc
+# Verification:
+#   - Query WEBGL_debug_renderer_info UNMASKED_VENDOR_WEBGL /
+#     UNMASKED_RENDERER_WEBGL, MAX_TEXTURE_SIZE, and navigator.gpu.requestAdapter()
+#     adapter.info; verify WebGL and WebGPU report matching vendor/architecture.
+
+diff --git a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
+--- a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
++++ b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
+@@ -45,6 +45,7 @@
+ #include "base/trace_event/memory_dump_manager.h"
+ #include "base/trace_event/trace_event.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/viz/common/gpu/raster_context_provider.h"
+ #include "components/viz/common/resources/shared_image_format_utils.h"
+ #include "device/vr/buildflags/buildflags.h"
+@@ -4237,8 +4238,14 @@ ScriptValue WebGLRenderingContextBase::getParameter(ScriptState* script_state,
+       return GetIntParameter(script_state, pname);
+     case GL_MAX_TEXTURE_IMAGE_UNITS:
+       return GetIntParameter(script_state, pname);
+-    case GL_MAX_TEXTURE_SIZE:
++    case GL_MAX_TEXTURE_SIZE: {
++      const auto& fp = cloakbrowser::FingerprintConfig::Get();
++      if (fp.IsEnabled()) {
++        return WebGLAny(script_state,
++                        static_cast<int>(fp.GpuProfile().max_texture_size));
++      }
+       return GetIntParameter(script_state, pname);
++    }
+     case GL_MAX_VARYING_VECTORS:
+       return GetIntParameter(script_state, pname);
+     case GL_MAX_VERTEX_ATTRIBS:
+@@ -4358,6 +4365,11 @@ ScriptValue WebGLRenderingContextBase::getParameter(ScriptState* script_state,
+       return ScriptValue::CreateNull(script_state->GetIsolate());
+     case WebGLDebugRendererInfo::kUnmaskedRendererWebgl:
+       if (ExtensionEnabled(kWebGLDebugRendererInfoName)) {
++        const auto& fp = cloakbrowser::FingerprintConfig::Get();
++        if (fp.IsEnabled()) {
++          return WebGLAny(script_state,
++                          String::FromUtf8(fp.GpuProfile().webgl_renderer));
++        }
+         if (base::FeatureList::IsEnabled(blink::features::kSpoofWebGLInfo))
+           return WebGLAny(script_state, String(blink::features::kSpoofWebGLRendererParam.Get()));
+         return WebGLAny(script_state,
+@@ -4369,6 +4381,11 @@ ScriptValue WebGLRenderingContextBase::getParameter(ScriptState* script_state,
+       return ScriptValue::CreateNull(script_state->GetIsolate());
+     case WebGLDebugRendererInfo::kUnmaskedVendorWebgl:
+       if (ExtensionEnabled(kWebGLDebugRendererInfoName)) {
++        const auto& fp = cloakbrowser::FingerprintConfig::Get();
++        if (fp.IsEnabled()) {
++          return WebGLAny(script_state,
++                          String::FromUtf8(fp.GpuProfile().webgl_vendor));
++        }
+         if (base::FeatureList::IsEnabled(blink::features::kSpoofWebGLInfo))
+           return WebGLAny(script_state, String(blink::features::kSpoofWebGLVendorParam.Get()));
+         return WebGLAny(script_state,
+diff --git a/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc b/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc
+--- a/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc
++++ b/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc
+@@ -4,6 +4,9 @@
+ 
+ #include "third_party/blink/renderer/modules/webgpu/gpu_adapter.h"
+ 
++#include <algorithm>
++
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "services/metrics/public/cpp/ukm_builders.h"
+ #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"
+ #include "third_party/blink/renderer/bindings/core/v8/v8_object_builder.h"
+@@ -118,6 +121,14 @@ GPUAdapter::GPUAdapter(
+ 
+   GPUSupportedLimits::ComboLimits limits;
+   GetHandle().GetLimits(limits.GetLinked());
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    const uint32_t max_tex = fp.GpuProfile().max_texture_size;
++    limits.maxTextureDimension2D =
++        std::min(limits.maxTextureDimension2D, max_tex);
++    limits.maxTextureDimension1D =
++        std::min(limits.maxTextureDimension1D, max_tex);
++  }
+   limits_ = MakeGarbageCollected<GPUSupportedLimits>(limits);
+ 
+   info_ = CreateAdapterInfoForAdapter();
+diff --git a/third_party/blink/renderer/modules/webgpu/gpu_adapter_info.cc b/third_party/blink/renderer/modules/webgpu/gpu_adapter_info.cc
+--- a/third_party/blink/renderer/modules/webgpu/gpu_adapter_info.cc
++++ b/third_party/blink/renderer/modules/webgpu/gpu_adapter_info.cc
+@@ -4,6 +4,7 @@
+ 
+ #include "third_party/blink/renderer/modules/webgpu/gpu_adapter_info.h"
+ 
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "third_party/blink/renderer/modules/webgpu/gpu_memory_heap_info.h"
+ #include "third_party/blink/renderer/modules/webgpu/gpu_subgroup_matrix_config.h"
+ 
+@@ -34,7 +35,17 @@ GPUAdapterInfo::GPUAdapterInfo(const String& vendor,
+       type_(type),
+       d3d_shader_model_(d3d_shader_model),
+       vk_driver_version_(vk_driver_version),
+-      power_preference_(power_preference) {}
++      power_preference_(power_preference) {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    const auto gpu = fp.GpuProfile();
++    vendor_ = String::FromUtf8(gpu.webgpu_vendor);
++    architecture_ = String::FromUtf8(gpu.webgpu_arch);
++    device_ = String::FromUtf8(gpu.device_id);
++    description_ = String::FromUtf8(gpu.model);
++    is_fallback_adapter_ = false;
++  }
++}
+ 
+ void GPUAdapterInfo::AppendMemoryHeapInfo(GPUMemoryHeapInfo* info) {
+   memory_heaps_.push_back(info);

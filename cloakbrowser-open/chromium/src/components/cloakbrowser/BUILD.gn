@@ -1,0 +1,31 @@
+# Copyright 2026 CloakBrowser Open Contributors
+# SPDX-License-Identifier: MIT
+
+import("//build/config/features.gni")
+
+component("cloakbrowser") {
+  sources = [
+    "fingerprint_config.cc",
+    "fingerprint_config.h",
+    "persona_tables.cc",
+    "persona_tables.h",
+    "prng.cc",
+    "prng.h",
+    "switches.cc",
+    "switches.h",
+  ]
+
+  defines = [ "CLOAKBROWSER_IMPLEMENTATION" ]
+
+  # Pure standard C++17 with zero external dependencies so this component can
+  # be linked by //chrome, //content, //services/network, //storage, and
+  # //third_party/blink without circular dependencies, and compiled standalone.
+  configs -= [ "//build/config/compiler:chromium_code" ]
+  configs += [ "//build/config/compiler:no_chromium_code" ]
+}
+
+source_set("unit_tests") {
+  testonly = true
+  sources = [ "tests/cloakbrowser_core_test.cc" ]
+  deps = [ ":cloakbrowser" ]
+}

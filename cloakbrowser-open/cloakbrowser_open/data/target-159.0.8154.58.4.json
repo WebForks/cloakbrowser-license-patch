@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "name": "cloakbrowser-open target 159.0.8154.58.4",
+  "build": "159.0.8154.58.4",
+  "platform": "linux-x64",
+  "binary": "chrome",
+  "original_sha256": "c1fd17e239b88e6222c366157e415e669118d6a080b05dd79a792e95c8005be8",
+  "patched_sha256": "7239c73772d108906887117aa814f04b1b22c456fae2184ad64a0040619c7c62",
+  "edits": [
+    {
+      "name": "license_start_hook",
+      "file_offset": "0xedc4e17",
+      "virtual_address": "0xedc5e17",
+      "size": 13,
+      "original_bytes": "80bf22010000000f8480000000",
+      "patched_bytes": "e9a48d1cf59090909090909090",
+      "semantics": [
+        "jmp 0x3f8ebc0 (LicenseRuntime::Start code cave)",
+        "8x nop"
+      ],
+      "notes": "Replaces `cmp byte ptr [rdi+0x122], 0; je 0xedc5ea4` after the LicenseRuntime::Start prologue; jumps to the code cave stub."
+    },
+    {
+      "name": "license_start_code_cave",
+      "file_offset": "0x3f8dbc0",
+      "virtual_address": "0x3f8ebc0",
+      "size": 144,
+      "original_bytes": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "patched_bytes": "4989d44889fbbf30000000e8a8717309488d3559000000f30f6f06f30f6f4e10f30f7f00f30f7f4810488983b000000048c783b80000002000000048c783c0000000300000004889c7be20000000e8ad21e30a66c7832101000001014889dfe8ac66e30a4c89e2e9f871e30a0f1f4000b7aa459e2aeebbbc5577944c1b46fbb4f44966444d00cbbbfe744deda61443fd",
+      "build_key": "b7aa459e2aeebbbc5577944c1b46fbb4f44966444d00cbbbfe744deda61443fd",
+      "semantics": [
+        "mov r12, rdx; mov rbx, rdi",
+        "mov edi, 0x30; call _Znwm (0xd6c5d78); copy 32-byte build key into allocation",
+        "store std::vector {ptr, size=0x20, capacity=0x30} at [this+0xb0..0xc0] (forwarded to renderer processes)",
+        "call 0xedc0dc0(key_ptr, 0x20) (DecryptAndLoadFingerprintTables)",
+        "mov word ptr [this+0x121], 0x0101 (licensed=1, started=1)",
+        "call 0xedc52d0(this) (resolve fingerprint tables, flush waiters)",
+        "mov rdx, r12; jmp 0xedc5e24 (original early-return cleanup; releases both scoped_refptr args)",
+        "padding (0f 1f 40 00) + embedded 32-byte build key at +0x70"
+      ],
+      "notes": "144 bytes of 0xCC alignment padding inside .text. Stub source: cloakbrowser_open/data/stub159.s (vaddr 0x3f8ebc0; NEW=0xd6c5d78, DECRYPT=0xedc0dc0, RESOLVE=0xedc52d0, CLEANUP=0xedc5e24). Embedded build-wide persona-table key (not a license key)."
+    },
+    {
+      "name": "vendor_header_predicate",
+      "file_offset": "0xa7557b0",
+      "virtual_address": "0xa7567b0",
+      "size": 3,
+      "original_bytes": "554889",
+      "patched_bytes": "31c0c3",
+      "semantics": [
+        "xor eax, eax",
+        "ret"
+      ],
+      "notes": "Disables the function that returns true only for https://cloakbrowser.dev, so all `Sec-CloakBrowser: 1` header injections are skipped."
+    }
+  ],
+  "superseded": [
+    {
+      "build": "159.0.8154.58.4",
+      "description": "Old 21-byte LicenseRuntime::Start early-return skip (did not decrypt persona tables, leaked scoped_refptr references, left Sec-CloakBrowser header injection active).",
+      "patched_sha256": "149a0028d86f0c2644c0436aecb410124f193bd2cc5e37bda6a42121e48ae339",
+      "file_offset": "0xedc4e00",
+      "virtual_address": "0xedc5e00",
+      "size": 21,
+      "original_bytes": "554889e54157415641554154534881ecc800000049",
+      "patched_bytes": "66c787210100000101c687e000000001c390909090"
+    }
+  ],
+  "persona_table": {
+    "aead": "AES-256-GCM",
+    "nonce_offset": "0x2d66860",
+    "nonce_size": 12,
+    "data_offset": "0x2d6686c",
+    "data_size": 3716045,
+    "build_key_hex": "b7aa459e2aeebbbc5577944c1b46fbb4f44966444d00cbbbfe744deda61443fd",
+    "notes": "Static .rodata blob in the 159.0.8154.58.4 binary. 12-byte nonce, ciphertext with 16-byte GCM tag appended. The 32-byte build key is build-wide and was recovered from a legitimate licensed launch; it is not a license key. Supply --key to override."
+  },
+  "notes": "Hardened 3-edit patch for 159.0.8154.58.4: hooks LicenseRuntime::Start into a code cave, stores the embedded build-wide persona-table key into LicenseRuntime+0xb0 (forwarded to renderer processes), decrypts the fingerprint tables, marks licensed/started, resolves tables, jumps to the original cleanup path at 0xedc5e24 (proper scoped_refptr release), and disables Sec-CloakBrowser header injection. Full original/patched SHA-256 values are verified by apply_license_patch.py."
+}

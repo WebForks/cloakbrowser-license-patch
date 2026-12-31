@@ -1,0 +1,77 @@
+# Reproducible Debian Bookworm build container for clean-room ungoogled-chromium 159.
+# Requires >= 32 GiB RAM and >= 120 GiB free disk mounted at /build-work.
+
+FROM debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    binutils \
+    bison \
+    ca-certificates \
+    clang \
+    curl \
+    file \
+    flex \
+    g++ \
+    git \
+    gperf \
+    libasound2-dev \
+    libatk-bridge2.0-dev \
+    libatk1.0-dev \
+    libatspi2.0-dev \
+    libcairo2-dev \
+    libcups2-dev \
+    libcurl4-openssl-dev \
+    libdbus-1-dev \
+    libdrm-dev \
+    libexpat1-dev \
+    libffi-dev \
+    libgbm-dev \
+    libglib2.0-dev \
+    libgtk-3-dev \
+    libkrb5-dev \
+    libnss3-dev \
+    libpango1.0-dev \
+    libpci-dev \
+    libpulse-dev \
+    libudev-dev \
+    libwayland-dev \
+    libx11-dev \
+    libxcomposite-dev \
+    libxdamage-dev \
+    libxext-dev \
+    libxfixes-dev \
+    libxkbcommon-dev \
+    libxrandr-dev \
+    libxtst-dev \
+    lld \
+    lsb-release \
+    make \
+    ninja-build \
+    patch \
+    pkg-config \
+    python3 \
+    python3-pip \
+    python3-venv \
+    sudo \
+    unzip \
+    uuid-dev \
+    xz-utils \
+    zip \
+  && rm -rf /var/lib/apt/lists/*
+
+# Pre-install depot_tools in /opt/depot_tools.
+RUN git clone --depth=1 https://chromium.googlesource.com/chromium/tools/depot_tools.git /opt/depot_tools
+ENV PATH="/opt/depot_tools:${PATH}"
+ENV DEPOT_TOOLS_UPDATE=0
+
+RUN useradd -m -u 1000 -s /bin/bash builder \
+  && mkdir -p /workspace /build-work \
+  && chown -R builder:builder /workspace /build-work /opt/depot_tools
+
+USER builder
+WORKDIR /workspace
+
+ENTRYPOINT ["/workspace/cloakbrowser-open/chromium/build/fetch-and-build.sh"]
+CMD ["--work-dir", "/build-work"]

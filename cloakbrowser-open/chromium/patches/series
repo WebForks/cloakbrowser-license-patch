@@ -1,0 +1,15 @@
+# Ordered quilt-style patch series for ungoogled-chromium 159.0.8154.58.
+# Applied after ungoogled-chromium's own patch set and copying
+# chromium/src/components/cloakbrowser/ into src/components/cloakbrowser/.
+0001-switches-and-component-gn.patch
+0002-persona-table-loader.patch
+0003-ua-and-client-hints.patch
+0004-headless-window-display.patch
+0005-hardware-storage-sensors.patch
+0006-gpu-webgl-webgpu.patch
+0007-canvas-and-rects-noise.patch
+0008-audio-voices-media-timing.patch
+0009-fonts-and-textmetrics.patch
+0010-timezone-search-cookies-adlist.patch
+0011-webrtc-and-transparent-proxy.patch
+0012-clean-defaults.patch

@@ -1,0 +1,112 @@
+# Patch 0011: WebRTC ICE candidate IP rewrite and transparent HTTP/SOCKS5 proxy + proxy DNS
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - third_party/webrtc/p2p/base/p2p_transport_channel.cc
+#   - services/network/proxy_config_service_mojo.cc
+#   - net/dns/host_resolver_manager.cc
+# Verification:
+#   - RTCPeerConnection ICE candidates advertise --fingerprint-webrtc-ip;
+#     --fingerprint-transparent-proxy configures HTTP/HTTPS/SOCKS5 routing;
+#     --fingerprint-transparent-proxy-dns suppresses direct local DNS leaks.
+
+diff --git a/net/dns/host_resolver_manager.cc b/net/dns/host_resolver_manager.cc
+index 137c569..5678294 100644
+--- a/net/dns/host_resolver_manager.cc
++++ b/net/dns/host_resolver_manager.cc
+@@ -62,6 +62,7 @@
+ #include "base/types/optional_util.h"
+ #include "base/values.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "net/base/address_family.h"
+ #include "net/base/address_list.h"
+ #include "net/base/completion_once_callback.h"
+@@ -1515,6 +1516,25 @@ void HostResolverManager::CreateTaskSequence(
+       break;
+   }
+ 
++  const std::string host(job_key.host.GetHostname());
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.ShouldSuppressDirectDns(host)) {
++    // Defer hostname resolution to the remote HTTP/SOCKS5 proxy rather than
++    // issuing direct local UDP/TCP DNS queries. Drop all network-backed DNS
++    // tasks (DNS, SECURE_DNS, DNS_PLATFORM, SYSTEM, MDNS) and keep only local
++    // tasks (cache lookups, HOSTS, CONFIG_PRESET) so localhost and the proxy
++    // hostname still resolve.
++    for (auto it = out_tasks->begin(); it != out_tasks->end();) {
++      if (*it == TaskType::DNS || *it == TaskType::SECURE_DNS ||
++          *it == TaskType::DNS_PLATFORM || *it == TaskType::SYSTEM ||
++          *it == TaskType::MDNS) {
++        it = out_tasks->erase(it);
++      } else {
++        ++it;
++      }
++    }
++  }
++
+   // `HOST_RESOLVER_CANONNAME` is only supported through system resolution.
+   if (job_key.flags & HOST_RESOLVER_CANONNAME) {
+     DCHECK(std::ranges::find(*out_tasks, TaskType::DNS) == out_tasks->end());
+diff --git a/services/network/proxy_config_service_mojo.cc b/services/network/proxy_config_service_mojo.cc
+index e967ba3..a78d506 100644
+--- a/services/network/proxy_config_service_mojo.cc
++++ b/services/network/proxy_config_service_mojo.cc
+@@ -8,6 +8,8 @@
+ 
+ #include "base/feature_list.h"
+ #include "base/observer_list.h"
++#include "components/cloakbrowser/fingerprint_config.h"
++#include "net/traffic_annotation/network_traffic_annotation.h"
+ #include "services/network/public/cpp/features.h"
+ 
+ namespace network {
+@@ -76,6 +78,14 @@ void ProxyConfigServiceMojo::RemoveObserver(Observer* observer) {
+ net::ProxyConfigService::ConfigAvailability
+ ProxyConfigServiceMojo::GetLatestProxyConfig(
+     net::ProxyConfigWithAnnotation* config) {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && !fp.TransparentProxy().empty()) {
++    net::ProxyConfig proxy_config;
++    proxy_config.proxy_rules().ParseFromString(fp.TransparentProxy());
++    *config = net::ProxyConfigWithAnnotation(
++        proxy_config, MISSING_TRAFFIC_ANNOTATION);
++    return CONFIG_VALID;
++  }
+   if (config_pending_) {
+     *config = net::ProxyConfigWithAnnotation();
+     return CONFIG_PENDING;
+diff --git a/third_party/webrtc/p2p/base/p2p_transport_channel.cc b/third_party/webrtc/p2p/base/p2p_transport_channel.cc
+index b68ff99..ca9dcf0 100644
+--- a/third_party/webrtc/p2p/base/p2p_transport_channel.cc
++++ b/third_party/webrtc/p2p/base/p2p_transport_channel.cc
+@@ -42,6 +42,7 @@
+ #include "api/transport/stun.h"
+ #include "api/units/time_delta.h"
+ #include "api/units/timestamp.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "logging/rtc_event_log/events/rtc_event_ice_candidate_pair_config.h"
+ #include "logging/rtc_event_log/ice_logger.h"
+ #include "p2p/base/active_ice_controller_factory_interface.h"
+@@ -938,8 +939,21 @@ void P2PTransportChannel::OnCandidatesReady(
+     PortAllocatorSession* /* session */,
+     const std::vector<Candidate>& candidates) {
+   RTC_DCHECK_RUN_ON(&network_thread_);
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
+   for (size_t i = 0; i < candidates.size(); ++i) {
+-    NotifyCandidateGathered(this, candidates[i]);
++    Candidate filtered = candidates[i];
++    if (fp.IsEnabled() && !fp.WebRtcIp().empty()) {
++      rtc::IPAddress spoofed_ip;
++      if (rtc::IPFromString(fp.WebRtcIp(), &spoofed_ip)) {
++        rtc::SocketAddress addr = filtered.address();
++        addr.SetIP(spoofed_ip);
++        filtered.set_address(addr);
++        if (filtered.related_address().ipaddr().family() != AF_UNSPEC) {
++          filtered.set_related_address(rtc::SocketAddress(spoofed_ip, 0));
++        }
++      }
++    }
++    NotifyCandidateGathered(this, filtered);
+   }
+ }
+ 

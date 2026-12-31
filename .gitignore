@@ -1,0 +1,22 @@
+# Binaries and vendor artifacts (supply them locally; do not commit)
+chrome
+chrome.orig
+*.tar.gz
+*.zip
+
+# Keys and browser state
+purchased_license_key.txt
+*license_key*
+.cloakbrowser/
+profile/
+profile-*/
+profiles/
+*.log
+*.out
+*.err
+netlog*.json
+
+# Local tooling
+.venv/
+__pycache__/
+*.pyc

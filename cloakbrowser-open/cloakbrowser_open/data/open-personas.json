@@ -1,0 +1,6121 @@
+{
+  "schema_version": 2,
+  "generator": "cloakbrowser_open.dataset_gen",
+  "note": "Original clean-room open-source persona and calibration dataset. All values are derived from public hardware/OS catalogs and standard OpenType proportions, never copied from any vendor table.",
+  "tables": {
+    "gpus": {
+      "intel": [
+        {
+          "model": "Intel(R) UHD Graphics 620",
+          "device_id": "0x00005917",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-9",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) UHD Graphics 630",
+          "device_id": "0x00003E9B",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-9",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) UHD Graphics 730",
+          "device_id": "0x00004692",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) UHD Graphics 750",
+          "device_id": "0x00004C8A",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) UHD Graphics 770",
+          "device_id": "0x00004680",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) Iris(R) Plus Graphics",
+          "device_id": "0x00008A52",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-11",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) Iris(R) Xe Graphics",
+          "device_id": "0x00009A49",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) Iris(R) Xe Graphics (Alder Lake)",
+          "device_id": "0x000046A6",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "gen-12lp",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) Arc(TM) A380 Graphics",
+          "device_id": "0x000056A5",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "xe-hpg",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) Arc(TM) A580 Graphics",
+          "device_id": "0x000056A2",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "xe-hpg",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) Arc(TM) A750 Graphics",
+          "device_id": "0x000056A1",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "xe-hpg",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "Intel(R) Arc(TM) A770 Graphics",
+          "device_id": "0x000056A0",
+          "pci_vendor_id": "0x8086",
+          "webgpu": {
+            "vendor": "intel",
+            "architecture": "xe-hpg",
+            "max_texture_2d": 16384
+          }
+        }
+      ],
+      "nvidia": [
+        {
+          "model": "NVIDIA GeForce GTX 1650",
+          "device_id": "0x00001F82",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce GTX 1660",
+          "device_id": "0x00002184",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce GTX 1660 SUPER",
+          "device_id": "0x000021C4",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce GTX 1660 Ti",
+          "device_id": "0x00002182",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 2060",
+          "device_id": "0x00001F08",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 2070",
+          "device_id": "0x00001F02",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 2070 SUPER",
+          "device_id": "0x00001E84",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 2080",
+          "device_id": "0x00001E82",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 2080 Ti",
+          "device_id": "0x00001E04",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "turing",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 3060",
+          "device_id": "0x00002504",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 3060 Ti",
+          "device_id": "0x00002486",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 3070",
+          "device_id": "0x00002484",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 3080",
+          "device_id": "0x0000220A",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 3090",
+          "device_id": "0x00002204",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ampere",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4060",
+          "device_id": "0x00002882",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ada-lovelace",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4070",
+          "device_id": "0x00002786",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ada-lovelace",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4070 Ti",
+          "device_id": "0x00002782",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ada-lovelace",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4080",
+          "device_id": "0x00002704",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ada-lovelace",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 4090",
+          "device_id": "0x00002684",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "ada-lovelace",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 5070",
+          "device_id": "0x00002F04",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "blackwell",
+            "max_texture_2d": 32768
+          }
+        },
+        {
+          "model": "NVIDIA GeForce RTX 5080",
+          "device_id": "0x00002C02",
+          "pci_vendor_id": "0x10DE",
+          "webgpu": {
+            "vendor": "nvidia",
+            "architecture": "blackwell",
+            "max_texture_2d": 32768
+          }
+        }
+      ],
+      "amd": [
+        {
+          "model": "AMD Radeon RX 6600",
+          "device_id": "0x000073FF",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-2",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 6650 XT",
+          "device_id": "0x000073EF",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-2",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 6700 XT",
+          "device_id": "0x000073DF",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-2",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 6800 XT",
+          "device_id": "0x000073BF",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-2",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 6900 XT",
+          "device_id": "0x000073AF",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-2",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 7600",
+          "device_id": "0x00007480",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 7700 XT",
+          "device_id": "0x0000747E",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 7800 XT",
+          "device_id": "0x00007470",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "AMD Radeon RX 7900 XTX",
+          "device_id": "0x0000744C",
+          "pci_vendor_id": "0x1002",
+          "webgpu": {
+            "vendor": "amd",
+            "architecture": "rdna-3",
+            "max_texture_2d": 16384
+          }
+        }
+      ],
+      "apple": [
+        {
+          "model": "M1",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M1 Pro",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M1 Max",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M1 Ultra",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M2",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M2 Pro",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M2 Max",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M2 Ultra",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M3",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M3 Pro",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M3 Max",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M3 Ultra",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M4",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M4 Pro",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M4 Max",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        },
+        {
+          "model": "M4 Ultra",
+          "device_id": null,
+          "pci_vendor_id": "0x106B",
+          "webgpu": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "max_texture_2d": 16384
+          }
+        }
+      ]
+    },
+    "voices": {
+      "windows": {
+        "catalog": [
+          [
+            "Microsoft David - English (United States)",
+            "en-US",
+            true
+          ],
+          [
+            "Microsoft Mark - English (United States)",
+            "en-US",
+            true
+          ],
+          [
+            "Microsoft Zira - English (United States)",
+            "en-US",
+            true
+          ],
+          [
+            "Microsoft George - English (United Kingdom)",
+            "en-GB",
+            true
+          ],
+          [
+            "Microsoft Hazel - English (United Kingdom)",
+            "en-GB",
+            true
+          ],
+          [
+            "Microsoft Susan - English (United Kingdom)",
+            "en-GB",
+            true
+          ],
+          [
+            "Microsoft Catherine - English (Australia)",
+            "en-AU",
+            true
+          ],
+          [
+            "Microsoft James - English (Australia)",
+            "en-AU",
+            true
+          ],
+          [
+            "Microsoft Linda - English (Canada)",
+            "en-CA",
+            true
+          ],
+          [
+            "Microsoft Richard - English (Canada)",
+            "en-CA",
+            true
+          ],
+          [
+            "Microsoft Hedda - German (Germany)",
+            "de-DE",
+            true
+          ],
+          [
+            "Microsoft Katja - German (Germany)",
+            "de-DE",
+            true
+          ],
+          [
+            "Microsoft Stefan - German (Germany)",
+            "de-DE",
+            true
+          ],
+          [
+            "Microsoft Hortense - French (France)",
+            "fr-FR",
+            true
+          ],
+          [
+            "Microsoft Julie - French (France)",
+            "fr-FR",
+            true
+          ],
+          [
+            "Microsoft Paul - French (France)",
+            "fr-FR",
+            true
+          ],
+          [
+            "Microsoft Caroline - French (Canada)",
+            "fr-CA",
+            true
+          ],
+          [
+            "Microsoft Helena - Spanish (Spain)",
+            "es-ES",
+            true
+          ],
+          [
+            "Microsoft Laura - Spanish (Spain)",
+            "es-ES",
+            true
+          ],
+          [
+            "Microsoft Pablo - Spanish (Spain)",
+            "es-ES",
+            true
+          ],
+          [
+            "Microsoft Sabina - Spanish (Mexico)",
+            "es-MX",
+            true
+          ],
+          [
+            "Microsoft Cosimo - Italian (Italy)",
+            "it-IT",
+            true
+          ],
+          [
+            "Microsoft Elsa - Italian (Italy)",
+            "it-IT",
+            true
+          ],
+          [
+            "Microsoft Frank - Dutch (Netherlands)",
+            "nl-NL",
+            true
+          ],
+          [
+            "Microsoft Maria - Portuguese (Brazil)",
+            "pt-BR",
+            true
+          ],
+          [
+            "Microsoft Ayumi - Japanese (Japan)",
+            "ja-JP",
+            true
+          ],
+          [
+            "Microsoft Haruka - Japanese (Japan)",
+            "ja-JP",
+            true
+          ],
+          [
+            "Microsoft Ichiro - Japanese (Japan)",
+            "ja-JP",
+            true
+          ],
+          [
+            "Microsoft Heami - Korean (Korea)",
+            "ko-KR",
+            true
+          ],
+          [
+            "Microsoft Huihui - Chinese (Simplified, PRC)",
+            "zh-CN",
+            true
+          ],
+          [
+            "Microsoft Kangkang - Chinese (Simplified, PRC)",
+            "zh-CN",
+            true
+          ],
+          [
+            "Microsoft Yaoyao - Chinese (Simplified, PRC)",
+            "zh-CN",
+            true
+          ],
+          [
+            "Microsoft Irina - Russian (Russia)",
+            "ru-RU",
+            true
+          ],
+          [
+            "Microsoft Pavel - Russian (Russia)",
+            "ru-RU",
+            true
+          ],
+          [
+            "Microsoft Paulina - Polish (Poland)",
+            "pl-PL",
+            true
+          ],
+          [
+            "Microsoft Bengt - Swedish (Sweden)",
+            "sv-SE",
+            true
+          ],
+          [
+            "Microsoft Tolga - Turkish (Turkey)",
+            "tr-TR",
+            true
+          ],
+          [
+            "Microsoft Naayf - Arabic (Saudi Arabia)",
+            "ar-SA",
+            true
+          ]
+        ],
+        "locales": {
+          "en-US": [
+            0,
+            1,
+            2
+          ],
+          "en-GB": [
+            3,
+            4,
+            5
+          ],
+          "en-AU": [
+            6,
+            7
+          ],
+          "en-CA": [
+            8,
+            9
+          ],
+          "de-DE": [
+            10,
+            11,
+            12
+          ],
+          "fr-FR": [
+            13,
+            14,
+            15
+          ],
+          "fr-CA": [
+            16
+          ],
+          "es-ES": [
+            17,
+            18,
+            19
+          ],
+          "es-MX": [
+            20
+          ],
+          "it-IT": [
+            21,
+            22
+          ],
+          "nl-NL": [
+            23
+          ],
+          "pt-BR": [
+            24
+          ],
+          "ja-JP": [
+            25,
+            26,
+            27
+          ],
+          "ko-KR": [
+            28
+          ],
+          "zh-CN": [
+            29,
+            30,
+            31
+          ],
+          "ru-RU": [
+            32,
+            33
+          ],
+          "pl-PL": [
+            34
+          ],
+          "sv-SE": [
+            35
+          ],
+          "tr-TR": [
+            36
+          ],
+          "ar-SA": [
+            37
+          ]
+        },
+        "profiles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            37
+          ],
+          [
+            0,
+            1,
+            2,
+            10,
+            11,
+            12
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            8,
+            9
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            17,
+            18,
+            19
+          ],
+          [
+            0,
+            1,
+            2,
+            20
+          ],
+          [
+            0,
+            1,
+            2,
+            16
+          ],
+          [
+            0,
+            1,
+            2,
+            13,
+            14,
+            15
+          ],
+          [
+            0,
+            1,
+            2,
+            21,
+            22
+          ],
+          [
+            0,
+            1,
+            2,
+            25,
+            26,
+            27
+          ],
+          [
+            0,
+            1,
+            2,
+            28
+          ],
+          [
+            0,
+            1,
+            2,
+            23
+          ],
+          [
+            0,
+            1,
+            2,
+            34
+          ],
+          [
+            0,
+            1,
+            2,
+            24
+          ],
+          [
+            0,
+            1,
+            2,
+            32,
+            33
+          ],
+          [
+            0,
+            1,
+            2,
+            35
+          ],
+          [
+            0,
+            1,
+            2,
+            36
+          ],
+          [
+            0,
+            1,
+            2,
+            29,
+            30,
+            31
+          ]
+        ]
+      },
+      "macos": {
+        "catalog": [
+          [
+            "Samantha",
+            "en-US",
+            true
+          ],
+          [
+            "Albert",
+            "en-US",
+            true
+          ],
+          [
+            "Fred",
+            "en-US",
+            true
+          ],
+          [
+            "Junior",
+            "en-US",
+            true
+          ],
+          [
+            "Kathy",
+            "en-US",
+            true
+          ],
+          [
+            "Ralph",
+            "en-US",
+            true
+          ],
+          [
+            "Daniel",
+            "en-GB",
+            true
+          ],
+          [
+            "Karen",
+            "en-AU",
+            true
+          ],
+          [
+            "Moira",
+            "en-IE",
+            true
+          ],
+          [
+            "Tessa",
+            "en-ZA",
+            true
+          ],
+          [
+            "Rishi",
+            "en-IN",
+            true
+          ],
+          [
+            "Anna",
+            "de-DE",
+            true
+          ],
+          [
+            "Thomas",
+            "fr-FR",
+            true
+          ],
+          [
+            "Amélie",
+            "fr-CA",
+            true
+          ],
+          [
+            "Mónica",
+            "es-ES",
+            true
+          ],
+          [
+            "Paulina",
+            "es-MX",
+            true
+          ],
+          [
+            "Alice",
+            "it-IT",
+            true
+          ],
+          [
+            "Ellen",
+            "nl-BE",
+            true
+          ],
+          [
+            "Xander",
+            "nl-NL",
+            true
+          ],
+          [
+            "Luciana",
+            "pt-BR",
+            true
+          ],
+          [
+            "Joana",
+            "pt-PT",
+            true
+          ],
+          [
+            "Kyoko",
+            "ja-JP",
+            true
+          ],
+          [
+            "Yuna",
+            "ko-KR",
+            true
+          ],
+          [
+            "Tingting",
+            "zh-CN",
+            true
+          ],
+          [
+            "Meijia",
+            "zh-TW",
+            true
+          ],
+          [
+            "Sinji",
+            "zh-HK",
+            true
+          ],
+          [
+            "Milena",
+            "ru-RU",
+            true
+          ],
+          [
+            "Zosia",
+            "pl-PL",
+            true
+          ],
+          [
+            "Alva",
+            "sv-SE",
+            true
+          ],
+          [
+            "Yelda",
+            "tr-TR",
+            true
+          ],
+          [
+            "Majed",
+            "ar-SA",
+            true
+          ]
+        ],
+        "locales": {
+          "en-US": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "en-GB": [
+            6
+          ],
+          "en-AU": [
+            7
+          ],
+          "en-IE": [
+            8
+          ],
+          "en-ZA": [
+            9
+          ],
+          "en-IN": [
+            10
+          ],
+          "de-DE": [
+            11
+          ],
+          "fr-FR": [
+            12
+          ],
+          "fr-CA": [
+            13
+          ],
+          "es-ES": [
+            14
+          ],
+          "es-MX": [
+            15
+          ],
+          "it-IT": [
+            16
+          ],
+          "nl-BE": [
+            17
+          ],
+          "nl-NL": [
+            18
+          ],
+          "pt-BR": [
+            19
+          ],
+          "pt-PT": [
+            20
+          ],
+          "ja-JP": [
+            21
+          ],
+          "ko-KR": [
+            22
+          ],
+          "zh-CN": [
+            23
+          ],
+          "zh-TW": [
+            24
+          ],
+          "zh-HK": [
+            25
+          ],
+          "ru-RU": [
+            26
+          ],
+          "pl-PL": [
+            27
+          ],
+          "sv-SE": [
+            28
+          ],
+          "tr-TR": [
+            29
+          ],
+          "ar-SA": [
+            30
+          ]
+        },
+        "profiles": [
+          [
+            0,
+            1,
+            2,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            30
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            11
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            10
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            9
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            14
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            15
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            13
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            12
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            16
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            21
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            22
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            17
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            18
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            27
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            19
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            20
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            26
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            28
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            29
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            23
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            25
+          ],
+          [
+            0,
+            1,
+            2,
+            6,
+            7,
+            24
+          ]
+        ]
+      },
+      "linux": {
+        "catalog": [
+          [
+            "English (America)",
+            "en-US",
+            true
+          ],
+          [
+            "English (Great Britain)",
+            "en-GB",
+            true
+          ],
+          [
+            "English (Australia)",
+            "en-AU",
+            true
+          ],
+          [
+            "German",
+            "de-DE",
+            true
+          ],
+          [
+            "French (France)",
+            "fr-FR",
+            true
+          ],
+          [
+            "Spanish (Spain)",
+            "es-ES",
+            true
+          ],
+          [
+            "Spanish (Latin America)",
+            "es-MX",
+            true
+          ],
+          [
+            "Italian",
+            "it-IT",
+            true
+          ],
+          [
+            "Dutch",
+            "nl-NL",
+            true
+          ],
+          [
+            "Portuguese (Brazil)",
+            "pt-BR",
+            true
+          ],
+          [
+            "Japanese",
+            "ja-JP",
+            true
+          ],
+          [
+            "Korean",
+            "ko-KR",
+            true
+          ],
+          [
+            "Chinese (Mandarin)",
+            "zh-CN",
+            true
+          ],
+          [
+            "Russian",
+            "ru-RU",
+            true
+          ],
+          [
+            "Polish",
+            "pl-PL",
+            true
+          ],
+          [
+            "Swedish",
+            "sv-SE",
+            true
+          ]
+        ],
+        "locales": {
+          "en-US": [
+            0
+          ],
+          "en-GB": [
+            1
+          ],
+          "en-AU": [
+            2
+          ],
+          "de-DE": [
+            3
+          ],
+          "fr-FR": [
+            4
+          ],
+          "es-ES": [
+            5
+          ],
+          "es-MX": [
+            6
+          ],
+          "it-IT": [
+            7
+          ],
+          "nl-NL": [
+            8
+          ],
+          "pt-BR": [
+            9
+          ],
+          "ja-JP": [
+            10
+          ],
+          "ko-KR": [
+            11
+          ],
+          "zh-CN": [
+            12
+          ],
+          "ru-RU": [
+            13
+          ],
+          "pl-PL": [
+            14
+          ],
+          "sv-SE": [
+            15
+          ]
+        },
+        "profiles": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            1,
+            7
+          ],
+          [
+            0,
+            1,
+            10
+          ],
+          [
+            0,
+            1,
+            11
+          ],
+          [
+            0,
+            1,
+            8
+          ],
+          [
+            0,
+            1,
+            14
+          ],
+          [
+            0,
+            1,
+            9
+          ],
+          [
+            0,
+            1,
+            13
+          ],
+          [
+            0,
+            1,
+            15
+          ],
+          [
+            0,
+            1,
+            12
+          ]
+        ]
+      }
+    },
+    "fonts": {
+      "windows": {
+        "base": [
+          "Arial",
+          "Arial Black",
+          "Arial Narrow",
+          "Bahnschrift",
+          "Calibri",
+          "Calibri Light",
+          "Cambria",
+          "Cambria Math",
+          "Candara",
+          "Comic Sans MS",
+          "Consolas",
+          "Constantia",
+          "Corbel",
+          "Courier New",
+          "Ebrima",
+          "Franklin Gothic Medium",
+          "Gabriola",
+          "Gadugi",
+          "Georgia",
+          "Impact",
+          "Ink Free",
+          "Javanese Text",
+          "Leelawadee UI",
+          "Lucida Console",
+          "Lucida Sans Unicode",
+          "Malgun Gothic",
+          "Marlett",
+          "Microsoft Himalaya",
+          "Microsoft JhengHei",
+          "Microsoft New Tai Lue",
+          "Microsoft PhagsPa",
+          "Microsoft Sans Serif",
+          "Microsoft Tai Le",
+          "Microsoft YaHei",
+          "Microsoft Yi Baiti",
+          "MingLiU-ExtB",
+          "Mongolian Baiti",
+          "MS Gothic",
+          "MS PGothic",
+          "MS UI Gothic",
+          "MV Boli",
+          "Myanmar Text",
+          "Nirmala UI",
+          "Palatino Linotype",
+          "Segoe MDL2 Assets",
+          "Segoe Print",
+          "Segoe Script",
+          "Segoe UI",
+          "Segoe UI Emoji",
+          "Segoe UI Historic",
+          "Segoe UI Symbol",
+          "SimSun",
+          "Sitka Text",
+          "Sylfaen",
+          "Symbol",
+          "Tahoma",
+          "Times New Roman",
+          "Trebuchet MS",
+          "Verdana",
+          "Webdings",
+          "Wingdings",
+          "Yu Gothic"
+        ],
+        "win11": [
+          "Cascadia Code",
+          "Cascadia Mono",
+          "Sans Serif Collection",
+          "Segoe Fluent Icons",
+          "Segoe UI Variable",
+          "Sitka Banner",
+          "Sitka Display",
+          "Sitka Heading",
+          "Sitka Small",
+          "Sitka Subheading"
+        ],
+        "office_core": [
+          "Aptos",
+          "Aptos Display",
+          "Aptos Mono",
+          "Aptos Narrow",
+          "Aptos Serif",
+          "Bierstadt",
+          "Book Antiqua",
+          "Bookman Old Style",
+          "Century",
+          "Century Gothic",
+          "Garamond",
+          "Grandview",
+          "Seaford",
+          "Skeena",
+          "Tenorite",
+          "Wingdings 2",
+          "Wingdings 3"
+        ],
+        "locale_packs": {
+          "en": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "de": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "fr": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "es": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "it": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "nl": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "pt": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "pl": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "sv": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "ru": [
+            "Segoe UI Light",
+            "Segoe UI Semibold"
+          ],
+          "ja": [
+            "Meiryo",
+            "Meiryo UI",
+            "MS Mincho",
+            "MS PMincho",
+            "Yu Mincho",
+            "BIZ UDGothic",
+            "BIZ UDMincho"
+          ],
+          "zh": [
+            "DengXian",
+            "FangSong",
+            "KaiTi",
+            "NSimSun",
+            "SimHei",
+            "Microsoft YaHei UI"
+          ],
+          "ko": [
+            "Batang",
+            "Dotum",
+            "Gulim",
+            "Gungsuh",
+            "Malgun Gothic Semilight"
+          ],
+          "ar": [
+            "Aldhabi",
+            "Andalus",
+            "Arabic Typesetting",
+            "Sakkal Majalla",
+            "Simplified Arabic",
+            "Traditional Arabic"
+          ],
+          "he": [
+            "Aharoni",
+            "David",
+            "FrankRuehl",
+            "Gisha",
+            "Levenim MT",
+            "Miriam",
+            "Narkisim"
+          ],
+          "th": [
+            "Angsana New",
+            "Browallia New",
+            "Cordia New",
+            "DilleniaUPC",
+            "Leelawadee"
+          ]
+        }
+      },
+      "macos": {
+        "standard": [
+          "American Typewriter",
+          "Andale Mono",
+          "Apple Chancery",
+          "Apple Color Emoji",
+          "Apple SD Gothic Neo",
+          "Apple Symbols",
+          "AppleGothic",
+          "Arial",
+          "Arial Black",
+          "Arial Hebrew",
+          "Arial Narrow",
+          "Arial Rounded MT Bold",
+          "Avenir",
+          "Avenir Next",
+          "Avenir Next Condensed",
+          "Baskerville",
+          "Big Caslon",
+          "Bodoni 72",
+          "Bradley Hand",
+          "Brush Script MT",
+          "Chalkboard",
+          "Chalkboard SE",
+          "Chalkduster",
+          "Charter",
+          "Cochin",
+          "Comic Sans MS",
+          "Copperplate",
+          "Courier",
+          "Courier New",
+          "Didot",
+          "DIN Alternate",
+          "DIN Condensed",
+          "Futura",
+          "Geneva",
+          "Georgia",
+          "Gill Sans",
+          "Helvetica",
+          "Helvetica Neue",
+          "Herculanum",
+          "Hoefler Text",
+          "Impact",
+          "Lucida Grande",
+          "Marker Felt",
+          "Menlo",
+          "Monaco",
+          "Noteworthy",
+          "Optima",
+          "Palatino",
+          "Papyrus",
+          "Phosphate",
+          "PT Sans",
+          "PT Serif",
+          "Rockwell",
+          "Savoye LET",
+          "SF Compact",
+          "SF Mono",
+          "SF Pro Display",
+          "SF Pro Rounded",
+          "SF Pro Text",
+          "SignPainter",
+          "Skia",
+          "Snell Roundhand",
+          "STIXGeneral",
+          "Tahoma",
+          "Times",
+          "Times New Roman",
+          "Trebuchet MS",
+          "Verdana",
+          "Zapfino"
+        ],
+        "groups": {
+          "default": [
+            "Helvetica",
+            "Helvetica Neue",
+            "SF Pro Display",
+            "SF Pro Text",
+            "SF Mono",
+            "Menlo",
+            "Georgia"
+          ],
+          "cjk": [
+            "Hiragino Sans",
+            "Hiragino Kaku Gothic ProN",
+            "Hiragino Mincho ProN",
+            "PingFang SC",
+            "PingFang TC",
+            "PingFang HK",
+            "Heiti SC",
+            "Heiti TC",
+            "Songti SC",
+            "AppleMyungjo",
+            "Nanum Gothic",
+            "YuGothic",
+            "YuMincho"
+          ],
+          "regional": [
+            "Geeza Pro",
+            "Damascus",
+            "Baghdad",
+            "Al Nile",
+            "Kohinoor Devanagari",
+            "Kohinoor Bangla",
+            "Thonburi",
+            "Ayuthaya",
+            "Kefa",
+            "Raanana",
+            "Corsiva Hebrew",
+            "Devanagari Sangam MN",
+            "Tamil Sangam MN"
+          ]
+        }
+      },
+      "linux": {
+        "standard": [
+          "Cantarell",
+          "DejaVu Sans",
+          "DejaVu Sans Condensed",
+          "DejaVu Sans Mono",
+          "DejaVu Serif",
+          "Droid Sans",
+          "Droid Sans Mono",
+          "FreeMono",
+          "FreeSans",
+          "FreeSerif",
+          "Liberation Mono",
+          "Liberation Sans",
+          "Liberation Sans Narrow",
+          "Liberation Serif",
+          "Nimbus Mono PS",
+          "Nimbus Roman",
+          "Nimbus Sans",
+          "Noto Color Emoji",
+          "Noto Mono",
+          "Noto Sans",
+          "Noto Sans Mono",
+          "Noto Serif",
+          "Ubuntu",
+          "Ubuntu Condensed",
+          "Ubuntu Mono",
+          "URW Bookman",
+          "URW Gothic"
+        ],
+        "locale_packs": {
+          "ja": [
+            "Noto Sans CJK JP",
+            "Noto Serif CJK JP",
+            "IPAGothic",
+            "IPAMincho"
+          ],
+          "zh": [
+            "Noto Sans CJK SC",
+            "Noto Serif CJK SC",
+            "WenQuanYi Micro Hei"
+          ],
+          "ko": [
+            "Noto Sans CJK KR",
+            "NanumGothic",
+            "UnDotum"
+          ],
+          "ar": [
+            "Noto Naskh Arabic",
+            "Noto Sans Arabic"
+          ]
+        }
+      }
+    },
+    "textmetrics": {
+      "probe_strings": [
+        "mmmmmmmmmmlli",
+        "The quick brown fox jumps over the lazy dog",
+        "0123456789",
+        "MWQ@#%&"
+      ],
+      "reference_size_px": 16,
+      "windows": {
+        "fonts": [
+          "Arial",
+          "Arial Black",
+          "Arial Narrow",
+          "Bahnschrift",
+          "Calibri",
+          "Cambria",
+          "Candara",
+          "Cascadia Code",
+          "Cascadia Mono",
+          "Comic Sans MS",
+          "Consolas",
+          "Constantia",
+          "Corbel",
+          "Courier New",
+          "Georgia",
+          "Impact",
+          "Lucida Console",
+          "Palatino Linotype",
+          "Segoe UI",
+          "Segoe UI Variable",
+          "Tahoma",
+          "Times New Roman",
+          "Trebuchet MS",
+          "Verdana"
+        ],
+        "metrics": {
+          "Arial": {
+            "width_ratio": 0.518,
+            "ascent_ratio": 0.905,
+            "descent_ratio": 0.212,
+            "monospace": false,
+            "probe_widths_px": [
+              135.59,
+              306.99,
+              81.89,
+              79.56
+            ]
+          },
+          "Arial Black": {
+            "width_ratio": 0.615,
+            "ascent_ratio": 0.96,
+            "descent_ratio": 0.24,
+            "monospace": false,
+            "probe_widths_px": [
+              160.98,
+              364.47,
+              97.22,
+              94.46
+            ]
+          },
+          "Arial Narrow": {
+            "width_ratio": 0.425,
+            "ascent_ratio": 0.905,
+            "descent_ratio": 0.212,
+            "monospace": false,
+            "probe_widths_px": [
+              111.25,
+              251.87,
+              67.18,
+              65.28
+            ]
+          },
+          "Bahnschrift": {
+            "width_ratio": 0.505,
+            "ascent_ratio": 0.91,
+            "descent_ratio": 0.22,
+            "monospace": false,
+            "probe_widths_px": [
+              132.19,
+              299.28,
+              79.83,
+              77.57
+            ]
+          },
+          "Calibri": {
+            "width_ratio": 0.478,
+            "ascent_ratio": 0.75,
+            "descent_ratio": 0.25,
+            "monospace": false,
+            "probe_widths_px": [
+              125.12,
+              283.28,
+              75.56,
+              73.42
+            ]
+          },
+          "Cambria": {
+            "width_ratio": 0.492,
+            "ascent_ratio": 0.95,
+            "descent_ratio": 0.222,
+            "monospace": false,
+            "probe_widths_px": [
+              128.79,
+              291.58,
+              77.78,
+              75.57
+            ]
+          },
+          "Candara": {
+            "width_ratio": 0.486,
+            "ascent_ratio": 0.89,
+            "descent_ratio": 0.225,
+            "monospace": false,
+            "probe_widths_px": [
+              127.22,
+              288.02,
+              76.83,
+              74.65
+            ]
+          },
+          "Cascadia Code": {
+            "width_ratio": 0.585,
+            "ascent_ratio": 0.92,
+            "descent_ratio": 0.245,
+            "monospace": true,
+            "probe_widths_px": [
+              121.68,
+              402.48,
+              93.6,
+              65.52
+            ]
+          },
+          "Cascadia Mono": {
+            "width_ratio": 0.585,
+            "ascent_ratio": 0.92,
+            "descent_ratio": 0.245,
+            "monospace": true,
+            "probe_widths_px": [
+              121.68,
+              402.48,
+              93.6,
+              65.52
+            ]
+          },
+          "Comic Sans MS": {
+            "width_ratio": 0.545,
+            "ascent_ratio": 0.97,
+            "descent_ratio": 0.29,
+            "monospace": false,
+            "probe_widths_px": [
+              142.66,
+              322.99,
+              86.15,
+              83.71
+            ]
+          },
+          "Consolas": {
+            "width_ratio": 0.55,
+            "ascent_ratio": 0.743,
+            "descent_ratio": 0.257,
+            "monospace": true,
+            "probe_widths_px": [
+              114.4,
+              378.4,
+              88.0,
+              61.6
+            ]
+          },
+          "Constantia": {
+            "width_ratio": 0.495,
+            "ascent_ratio": 0.915,
+            "descent_ratio": 0.235,
+            "monospace": false,
+            "probe_widths_px": [
+              129.57,
+              293.36,
+              78.25,
+              76.03
+            ]
+          },
+          "Corbel": {
+            "width_ratio": 0.48,
+            "ascent_ratio": 0.885,
+            "descent_ratio": 0.22,
+            "monospace": false,
+            "probe_widths_px": [
+              125.64,
+              284.47,
+              75.88,
+              73.73
+            ]
+          },
+          "Courier New": {
+            "width_ratio": 0.6,
+            "ascent_ratio": 0.833,
+            "descent_ratio": 0.3,
+            "monospace": true,
+            "probe_widths_px": [
+              124.8,
+              412.8,
+              96.0,
+              67.2
+            ]
+          },
+          "Georgia": {
+            "width_ratio": 0.525,
+            "ascent_ratio": 0.917,
+            "descent_ratio": 0.219,
+            "monospace": false,
+            "probe_widths_px": [
+              137.42,
+              311.14,
+              82.99,
+              80.64
+            ]
+          },
+          "Impact": {
+            "width_ratio": 0.445,
+            "ascent_ratio": 0.985,
+            "descent_ratio": 0.21,
+            "monospace": false,
+            "probe_widths_px": [
+              116.48,
+              263.72,
+              70.35,
+              68.35
+            ]
+          },
+          "Lucida Console": {
+            "width_ratio": 0.602,
+            "ascent_ratio": 0.789,
+            "descent_ratio": 0.211,
+            "monospace": true,
+            "probe_widths_px": [
+              125.22,
+              414.18,
+              96.32,
+              67.42
+            ]
+          },
+          "Palatino Linotype": {
+            "width_ratio": 0.518,
+            "ascent_ratio": 0.915,
+            "descent_ratio": 0.245,
+            "monospace": false,
+            "probe_widths_px": [
+              135.59,
+              306.99,
+              81.89,
+              79.56
+            ]
+          },
+          "Segoe UI": {
+            "width_ratio": 0.495,
+            "ascent_ratio": 1.079,
+            "descent_ratio": 0.251,
+            "monospace": false,
+            "probe_widths_px": [
+              129.57,
+              293.36,
+              78.25,
+              76.03
+            ]
+          },
+          "Segoe UI Variable": {
+            "width_ratio": 0.498,
+            "ascent_ratio": 1.06,
+            "descent_ratio": 0.248,
+            "monospace": false,
+            "probe_widths_px": [
+              130.36,
+              295.13,
+              78.72,
+              76.49
+            ]
+          },
+          "Tahoma": {
+            "width_ratio": 0.532,
+            "ascent_ratio": 1.0,
+            "descent_ratio": 0.207,
+            "monospace": false,
+            "probe_widths_px": [
+              139.26,
+              315.28,
+              84.1,
+              81.72
+            ]
+          },
+          "Times New Roman": {
+            "width_ratio": 0.462,
+            "ascent_ratio": 0.891,
+            "descent_ratio": 0.216,
+            "monospace": false,
+            "probe_widths_px": [
+              120.93,
+              273.8,
+              73.03,
+              70.96
+            ]
+          },
+          "Trebuchet MS": {
+            "width_ratio": 0.512,
+            "ascent_ratio": 0.939,
+            "descent_ratio": 0.222,
+            "monospace": false,
+            "probe_widths_px": [
+              134.02,
+              303.43,
+              80.94,
+              78.64
+            ]
+          },
+          "Verdana": {
+            "width_ratio": 0.592,
+            "ascent_ratio": 1.005,
+            "descent_ratio": 0.21,
+            "monospace": false,
+            "probe_widths_px": [
+              154.96,
+              350.84,
+              93.58,
+              90.93
+            ]
+          }
+        }
+      },
+      "macos": {
+        "fonts": [
+          "Arial",
+          "Arial Black",
+          "Arial Narrow",
+          "Avenir",
+          "Avenir Next",
+          "Comic Sans MS",
+          "Courier",
+          "Courier New",
+          "Futura",
+          "Geneva",
+          "Georgia",
+          "Helvetica",
+          "Helvetica Neue",
+          "Impact",
+          "Lucida Grande",
+          "Menlo",
+          "Monaco",
+          "Palatino",
+          "SF Mono",
+          "SF Pro Display",
+          "SF Pro Text",
+          "Tahoma",
+          "Times",
+          "Times New Roman",
+          "Trebuchet MS",
+          "Verdana"
+        ],
+        "metrics": {
+          "Arial": {
+            "width_ratio": 0.5139,
+            "ascent_ratio": 0.8914,
+            "descent_ratio": 0.2088,
+            "monospace": false,
+            "probe_widths_px": [
+              134.52,
+              304.56,
+              81.24,
+              78.94
+            ]
+          },
+          "Arial Black": {
+            "width_ratio": 0.6101,
+            "ascent_ratio": 0.9456,
+            "descent_ratio": 0.2364,
+            "monospace": false,
+            "probe_widths_px": [
+              159.7,
+              361.57,
+              96.44,
+              93.71
+            ]
+          },
+          "Arial Narrow": {
+            "width_ratio": 0.4216,
+            "ascent_ratio": 0.8914,
+            "descent_ratio": 0.2088,
+            "monospace": false,
+            "probe_widths_px": [
+              110.36,
+              249.86,
+              66.65,
+              64.76
+            ]
+          },
+          "Avenir": {
+            "width_ratio": 0.5258,
+            "ascent_ratio": 0.9062,
+            "descent_ratio": 0.2266,
+            "monospace": false,
+            "probe_widths_px": [
+              137.63,
+              311.61,
+              83.12,
+              80.76
+            ]
+          },
+          "Avenir Next": {
+            "width_ratio": 0.5208,
+            "ascent_ratio": 0.9161,
+            "descent_ratio": 0.2315,
+            "monospace": false,
+            "probe_widths_px": [
+              136.32,
+              308.65,
+              82.33,
+              79.99
+            ]
+          },
+          "Comic Sans MS": {
+            "width_ratio": 0.5406,
+            "ascent_ratio": 0.9554,
+            "descent_ratio": 0.2856,
+            "monospace": false,
+            "probe_widths_px": [
+              141.51,
+              320.38,
+              85.46,
+              83.04
+            ]
+          },
+          "Courier": {
+            "width_ratio": 0.5952,
+            "ascent_ratio": 0.7388,
+            "descent_ratio": 0.2462,
+            "monospace": true,
+            "probe_widths_px": [
+              123.8,
+              409.5,
+              95.23,
+              66.66
+            ]
+          },
+          "Courier New": {
+            "width_ratio": 0.5952,
+            "ascent_ratio": 0.8205,
+            "descent_ratio": 0.2955,
+            "monospace": true,
+            "probe_widths_px": [
+              123.8,
+              409.5,
+              95.23,
+              66.66
+            ]
+          },
+          "Futura": {
+            "width_ratio": 0.5059,
+            "ascent_ratio": 0.9259,
+            "descent_ratio": 0.2413,
+            "monospace": false,
+            "probe_widths_px": [
+              132.42,
+              299.82,
+              79.97,
+              77.71
+            ]
+          },
+          "Geneva": {
+            "width_ratio": 0.5406,
+            "ascent_ratio": 0.9456,
+            "descent_ratio": 0.2462,
+            "monospace": false,
+            "probe_widths_px": [
+              141.51,
+              320.38,
+              85.46,
+              83.04
+            ]
+          },
+          "Georgia": {
+            "width_ratio": 0.5208,
+            "ascent_ratio": 0.9032,
+            "descent_ratio": 0.2157,
+            "monospace": false,
+            "probe_widths_px": [
+              136.32,
+              308.65,
+              82.33,
+              79.99
+            ]
+          },
+          "Helvetica": {
+            "width_ratio": 0.5158,
+            "ascent_ratio": 0.7584,
+            "descent_ratio": 0.2266,
+            "monospace": false,
+            "probe_widths_px": [
+              135.02,
+              305.68,
+              81.54,
+              79.23
+            ]
+          },
+          "Helvetica Neue": {
+            "width_ratio": 0.5178,
+            "ascent_ratio": 0.9377,
+            "descent_ratio": 0.2098,
+            "monospace": false,
+            "probe_widths_px": [
+              135.54,
+              306.87,
+              81.85,
+              79.53
+            ]
+          },
+          "Impact": {
+            "width_ratio": 0.4414,
+            "ascent_ratio": 0.9702,
+            "descent_ratio": 0.2068,
+            "monospace": false,
+            "probe_widths_px": [
+              115.54,
+              261.59,
+              69.78,
+              67.8
+            ]
+          },
+          "Lucida Grande": {
+            "width_ratio": 0.5506,
+            "ascent_ratio": 0.9525,
+            "descent_ratio": 0.2078,
+            "monospace": false,
+            "probe_widths_px": [
+              144.13,
+              326.31,
+              87.04,
+              84.57
+            ]
+          },
+          "Menlo": {
+            "width_ratio": 0.5972,
+            "ascent_ratio": 0.9141,
+            "descent_ratio": 0.2325,
+            "monospace": true,
+            "probe_widths_px": [
+              124.22,
+              410.87,
+              95.55,
+              66.89
+            ]
+          },
+          "Monaco": {
+            "width_ratio": 0.5952,
+            "ascent_ratio": 0.9456,
+            "descent_ratio": 0.2462,
+            "monospace": true,
+            "probe_widths_px": [
+              123.8,
+              409.5,
+              95.23,
+              66.66
+            ]
+          },
+          "Palatino": {
+            "width_ratio": 0.5109,
+            "ascent_ratio": 0.8865,
+            "descent_ratio": 0.2364,
+            "monospace": false,
+            "probe_widths_px": [
+              133.73,
+              302.78,
+              80.76,
+              78.47
+            ]
+          },
+          "SF Mono": {
+            "width_ratio": 0.5952,
+            "ascent_ratio": 0.9308,
+            "descent_ratio": 0.2364,
+            "monospace": true,
+            "probe_widths_px": [
+              123.8,
+              409.5,
+              95.23,
+              66.66
+            ]
+          },
+          "SF Pro Display": {
+            "width_ratio": 0.5039,
+            "ascent_ratio": 0.9377,
+            "descent_ratio": 0.2374,
+            "monospace": false,
+            "probe_widths_px": [
+              131.9,
+              298.63,
+              79.66,
+              77.4
+            ]
+          },
+          "SF Pro Text": {
+            "width_ratio": 0.5079,
+            "ascent_ratio": 0.9377,
+            "descent_ratio": 0.2374,
+            "monospace": false,
+            "probe_widths_px": [
+              132.95,
+              301.0,
+              80.29,
+              78.01
+            ]
+          },
+          "Tahoma": {
+            "width_ratio": 0.5277,
+            "ascent_ratio": 0.985,
+            "descent_ratio": 0.2039,
+            "monospace": false,
+            "probe_widths_px": [
+              138.13,
+              312.74,
+              83.42,
+              81.05
+            ]
+          },
+          "Times": {
+            "width_ratio": 0.4543,
+            "ascent_ratio": 0.8767,
+            "descent_ratio": 0.2118,
+            "monospace": false,
+            "probe_widths_px": [
+              118.92,
+              269.24,
+              71.82,
+              69.78
+            ]
+          },
+          "Times New Roman": {
+            "width_ratio": 0.4583,
+            "ascent_ratio": 0.8776,
+            "descent_ratio": 0.2128,
+            "monospace": false,
+            "probe_widths_px": [
+              119.96,
+              271.61,
+              72.45,
+              70.39
+            ]
+          },
+          "Trebuchet MS": {
+            "width_ratio": 0.5079,
+            "ascent_ratio": 0.9249,
+            "descent_ratio": 0.2187,
+            "monospace": false,
+            "probe_widths_px": [
+              132.95,
+              301.0,
+              80.29,
+              78.01
+            ]
+          },
+          "Verdana": {
+            "width_ratio": 0.5873,
+            "ascent_ratio": 0.9899,
+            "descent_ratio": 0.2068,
+            "monospace": false,
+            "probe_widths_px": [
+              153.73,
+              348.06,
+              92.84,
+              90.21
+            ]
+          }
+        }
+      },
+      "linux": {
+        "fonts": [
+          "DejaVu Sans",
+          "DejaVu Sans Mono",
+          "DejaVu Serif",
+          "Liberation Mono",
+          "Liberation Sans",
+          "Liberation Serif",
+          "Noto Sans",
+          "Noto Sans Mono",
+          "Noto Serif",
+          "Ubuntu",
+          "Ubuntu Mono"
+        ],
+        "metrics": {
+          "DejaVu Sans": {
+            "width_ratio": 0.5645,
+            "ascent_ratio": 0.9391,
+            "descent_ratio": 0.2388,
+            "monospace": false,
+            "probe_widths_px": [
+              147.76,
+              334.55,
+              89.24,
+              86.71
+            ]
+          },
+          "DejaVu Sans Mono": {
+            "width_ratio": 0.6068,
+            "ascent_ratio": 0.9391,
+            "descent_ratio": 0.2388,
+            "monospace": true,
+            "probe_widths_px": [
+              126.21,
+              417.48,
+              97.09,
+              67.96
+            ]
+          },
+          "DejaVu Serif": {
+            "width_ratio": 0.5564,
+            "ascent_ratio": 0.9391,
+            "descent_ratio": 0.2388,
+            "monospace": false,
+            "probe_widths_px": [
+              145.64,
+              329.74,
+              87.96,
+              85.46
+            ]
+          },
+          "Liberation Mono": {
+            "width_ratio": 0.6048,
+            "ascent_ratio": 0.843,
+            "descent_ratio": 0.3036,
+            "monospace": true,
+            "probe_widths_px": [
+              125.8,
+              416.1,
+              96.77,
+              67.74
+            ]
+          },
+          "Liberation Sans": {
+            "width_ratio": 0.5221,
+            "ascent_ratio": 0.9159,
+            "descent_ratio": 0.2145,
+            "monospace": false,
+            "probe_widths_px": [
+              136.66,
+              309.42,
+              82.53,
+              80.19
+            ]
+          },
+          "Liberation Serif": {
+            "width_ratio": 0.4657,
+            "ascent_ratio": 0.9017,
+            "descent_ratio": 0.2186,
+            "monospace": false,
+            "probe_widths_px": [
+              121.9,
+              275.99,
+              73.62,
+              71.53
+            ]
+          },
+          "Noto Sans": {
+            "width_ratio": 0.5363,
+            "ascent_ratio": 0.9796,
+            "descent_ratio": 0.2965,
+            "monospace": false,
+            "probe_widths_px": [
+              140.38,
+              317.83,
+              84.78,
+              82.38
+            ]
+          },
+          "Noto Sans Mono": {
+            "width_ratio": 0.6048,
+            "ascent_ratio": 0.9796,
+            "descent_ratio": 0.2965,
+            "monospace": true,
+            "probe_widths_px": [
+              125.8,
+              416.1,
+              96.77,
+              67.74
+            ]
+          },
+          "Noto Serif": {
+            "width_ratio": 0.5191,
+            "ascent_ratio": 0.9796,
+            "descent_ratio": 0.2965,
+            "monospace": false,
+            "probe_widths_px": [
+              135.88,
+              307.64,
+              82.06,
+              79.73
+            ]
+          },
+          "Ubuntu": {
+            "width_ratio": 0.5191,
+            "ascent_ratio": 0.9432,
+            "descent_ratio": 0.2206,
+            "monospace": false,
+            "probe_widths_px": [
+              135.88,
+              307.64,
+              82.06,
+              79.73
+            ]
+          },
+          "Ubuntu Mono": {
+            "width_ratio": 0.504,
+            "ascent_ratio": 0.9432,
+            "descent_ratio": 0.2206,
+            "monospace": true,
+            "probe_widths_px": [
+              104.83,
+              346.75,
+              80.64,
+              56.45
+            ]
+          }
+        }
+      }
+    },
+    "canvas": {
+      "windows": {
+        "rasterizer": "skia-directwrite",
+        "antialiasing": "cleartype",
+        "noise_amplitude": 1,
+        "channel_mask": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "pixel_delta_range": [
+          -2,
+          2
+        ],
+        "text_subpixel_jitter": 0.015,
+        "profiles": [
+          {
+            "id": "win-d3d11-default",
+            "noise_amplitude": 1,
+            "pixel_delta_range": [
+              -1,
+              1
+            ],
+            "text_subpixel_jitter": 0.012,
+            "weight": 0.7
+          },
+          {
+            "id": "win-d3d11-cleartype",
+            "noise_amplitude": 2,
+            "pixel_delta_range": [
+              -2,
+              2
+            ],
+            "text_subpixel_jitter": 0.02,
+            "weight": 0.3
+          }
+        ]
+      },
+      "macos": {
+        "rasterizer": "skia-coregraphics",
+        "antialiasing": "coregraphics-subpixel",
+        "noise_amplitude": 1,
+        "channel_mask": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "pixel_delta_range": [
+          -1,
+          1
+        ],
+        "text_subpixel_jitter": 0.01,
+        "profiles": [
+          {
+            "id": "mac-metal-retina",
+            "noise_amplitude": 1,
+            "pixel_delta_range": [
+              -1,
+              1
+            ],
+            "text_subpixel_jitter": 0.01,
+            "weight": 0.8
+          },
+          {
+            "id": "mac-metal-widegamut",
+            "noise_amplitude": 1,
+            "pixel_delta_range": [
+              -2,
+              2
+            ],
+            "text_subpixel_jitter": 0.014,
+            "weight": 0.2
+          }
+        ]
+      },
+      "linux": {
+        "rasterizer": "skia-freetype",
+        "antialiasing": "freetype-lcd",
+        "noise_amplitude": 1,
+        "channel_mask": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "pixel_delta_range": [
+          -2,
+          2
+        ],
+        "text_subpixel_jitter": 0.018,
+        "profiles": [
+          {
+            "id": "linux-gl-default",
+            "noise_amplitude": 1,
+            "pixel_delta_range": [
+              -1,
+              1
+            ],
+            "text_subpixel_jitter": 0.015,
+            "weight": 0.75
+          },
+          {
+            "id": "linux-gl-lcd",
+            "noise_amplitude": 2,
+            "pixel_delta_range": [
+              -2,
+              2
+            ],
+            "text_subpixel_jitter": 0.022,
+            "weight": 0.25
+          }
+        ]
+      }
+    },
+    "audio": {
+      "windows": {
+        "backend": "wasapi",
+        "sample_rate": 48000,
+        "channel_count": 2,
+        "base_latency": 0.01,
+        "output_latency": 0.02,
+        "delta_amplitude": 1e-07,
+        "profiles": [
+          {
+            "id": "win-wasapi-48k",
+            "sample_rate": 48000,
+            "base_latency": 0.01,
+            "oscillator_offset": 1.1e-07,
+            "compressor_delta": -7.5e-08,
+            "fft_delta": 3e-07,
+            "weight": 0.75
+          },
+          {
+            "id": "win-wasapi-44k",
+            "sample_rate": 44100,
+            "base_latency": 0.0116,
+            "oscillator_offset": -8.5e-08,
+            "compressor_delta": 6.2e-08,
+            "fft_delta": -2.4e-07,
+            "weight": 0.25
+          }
+        ]
+      },
+      "macos": {
+        "backend": "coreaudio",
+        "sample_rate": 48000,
+        "channel_count": 2,
+        "base_latency": 0.00533,
+        "output_latency": 0.012,
+        "delta_amplitude": 8e-08,
+        "profiles": [
+          {
+            "id": "mac-coreaudio-48k",
+            "sample_rate": 48000,
+            "base_latency": 0.00533,
+            "oscillator_offset": 7.2e-08,
+            "compressor_delta": -4.8e-08,
+            "fft_delta": 1.9e-07,
+            "weight": 0.8
+          },
+          {
+            "id": "mac-coreaudio-44k",
+            "sample_rate": 44100,
+            "base_latency": 0.0058,
+            "oscillator_offset": -6.4e-08,
+            "compressor_delta": 5.1e-08,
+            "fft_delta": -1.6e-07,
+            "weight": 0.2
+          }
+        ]
+      },
+      "linux": {
+        "backend": "pipewire",
+        "sample_rate": 44100,
+        "channel_count": 2,
+        "base_latency": 0.012,
+        "output_latency": 0.025,
+        "delta_amplitude": 1.2e-07,
+        "profiles": [
+          {
+            "id": "linux-pipewire-48k",
+            "sample_rate": 48000,
+            "base_latency": 0.0107,
+            "oscillator_offset": 1e-07,
+            "compressor_delta": -8e-08,
+            "fft_delta": 2.8e-07,
+            "weight": 0.6
+          },
+          {
+            "id": "linux-pulse-44k",
+            "sample_rate": 44100,
+            "base_latency": 0.0116,
+            "oscillator_offset": -9.5e-08,
+            "compressor_delta": 7.4e-08,
+            "fft_delta": -2.6e-07,
+            "weight": 0.4
+          }
+        ]
+      }
+    },
+    "media_devices": {
+      "windows": {
+        "audioinput": [
+          {
+            "label": "Microphone (Realtek(R) Audio)",
+            "weight": 0.42
+          },
+          {
+            "label": "Microphone Array (Intel(R) Smart Sound Technology for Digital Microphones)",
+            "weight": 0.26
+          },
+          {
+            "label": "Microphone (Realtek High Definition Audio)",
+            "weight": 0.14
+          },
+          {
+            "label": "Headset Microphone (HyperX Cloud II Wireless)",
+            "weight": 0.08
+          },
+          {
+            "label": "Microphone (USB Audio Device)",
+            "weight": 0.1
+          }
+        ],
+        "audiooutput": [
+          {
+            "label": "Speakers (Realtek(R) Audio)",
+            "weight": 0.46
+          },
+          {
+            "label": "Speakers (Realtek High Definition Audio)",
+            "weight": 0.18
+          },
+          {
+            "label": "Headphones (Realtek(R) Audio)",
+            "weight": 0.14
+          },
+          {
+            "label": "DELL U2723QE (NVIDIA High Definition Audio)",
+            "weight": 0.1
+          },
+          {
+            "label": "Speakers (USB Audio Device)",
+            "weight": 0.12
+          }
+        ],
+        "videoinput": [
+          {
+            "label": "Integrated Webcam",
+            "weight": 0.36
+          },
+          {
+            "label": "HD User Facing",
+            "weight": 0.24
+          },
+          {
+            "label": "Logitech HD Pro Webcam C920",
+            "weight": 0.22
+          },
+          {
+            "label": "Integrated Camera",
+            "weight": 0.18
+          }
+        ]
+      },
+      "macos": {
+        "by_group": {
+          "air": {
+            "audioinput": [
+              {
+                "label": "MacBook Air Microphone (Built-in)",
+                "weight": 0.78
+              },
+              {
+                "label": "AirPods Pro (Bluetooth)",
+                "weight": 0.14
+              },
+              {
+                "label": "External Microphone (USB Audio)",
+                "weight": 0.08
+              }
+            ],
+            "audiooutput": [
+              {
+                "label": "MacBook Air Speakers (Built-in)",
+                "weight": 0.74
+              },
+              {
+                "label": "AirPods Pro (Bluetooth)",
+                "weight": 0.18
+              },
+              {
+                "label": "External Headphones (Built-in)",
+                "weight": 0.08
+              }
+            ],
+            "videoinput": [
+              {
+                "label": "FaceTime HD Camera",
+                "weight": 0.88
+              },
+              {
+                "label": "Studio Display Camera",
+                "weight": 0.07
+              },
+              {
+                "label": "Logitech Brio (USB)",
+                "weight": 0.05
+              }
+            ]
+          },
+          "pro": {
+            "audioinput": [
+              {
+                "label": "MacBook Pro Microphone (Built-in)",
+                "weight": 0.68
+              },
+              {
+                "label": "Studio Display Microphone",
+                "weight": 0.14
+              },
+              {
+                "label": "AirPods Pro (Bluetooth)",
+                "weight": 0.12
+              },
+              {
+                "label": "Blue Yeti Stereo Microphone (USB)",
+                "weight": 0.06
+              }
+            ],
+            "audiooutput": [
+              {
+                "label": "MacBook Pro Speakers (Built-in)",
+                "weight": 0.62
+              },
+              {
+                "label": "Studio Display Speakers",
+                "weight": 0.16
+              },
+              {
+                "label": "AirPods Pro (Bluetooth)",
+                "weight": 0.14
+              },
+              {
+                "label": "External Headphones (Built-in)",
+                "weight": 0.08
+              }
+            ],
+            "videoinput": [
+              {
+                "label": "FaceTime HD Camera",
+                "weight": 0.8
+              },
+              {
+                "label": "Studio Display Camera",
+                "weight": 0.14
+              },
+              {
+                "label": "Logitech C920 HD Pro Webcam",
+                "weight": 0.06
+              }
+            ]
+          }
+        },
+        "audioinput": [
+          {
+            "label": "MacBook Pro Microphone (Built-in)",
+            "weight": 0.68
+          },
+          {
+            "label": "Studio Display Microphone",
+            "weight": 0.14
+          },
+          {
+            "label": "AirPods Pro (Bluetooth)",
+            "weight": 0.12
+          },
+          {
+            "label": "Blue Yeti Stereo Microphone (USB)",
+            "weight": 0.06
+          },
+          {
+            "label": "MacBook Air Microphone (Built-in)",
+            "weight": 0.78
+          }
+        ],
+        "audiooutput": [
+          {
+            "label": "MacBook Pro Speakers (Built-in)",
+            "weight": 0.62
+          },
+          {
+            "label": "Studio Display Speakers",
+            "weight": 0.16
+          },
+          {
+            "label": "AirPods Pro (Bluetooth)",
+            "weight": 0.14
+          },
+          {
+            "label": "External Headphones (Built-in)",
+            "weight": 0.08
+          },
+          {
+            "label": "MacBook Air Speakers (Built-in)",
+            "weight": 0.74
+          }
+        ],
+        "videoinput": [
+          {
+            "label": "FaceTime HD Camera",
+            "weight": 0.8
+          },
+          {
+            "label": "Studio Display Camera",
+            "weight": 0.14
+          },
+          {
+            "label": "Logitech C920 HD Pro Webcam",
+            "weight": 0.06
+          }
+        ]
+      },
+      "linux": {
+        "audioinput": [
+          {
+            "label": "Built-in Audio Analog Stereo",
+            "weight": 0.48
+          },
+          {
+            "label": "HD-Audio Generic Analog Stereo",
+            "weight": 0.24
+          },
+          {
+            "label": "USB Audio Device Mono",
+            "weight": 0.16
+          },
+          {
+            "label": "Logitech Webcam C920 Analog Stereo",
+            "weight": 0.12
+          }
+        ],
+        "audiooutput": [
+          {
+            "label": "Built-in Audio Analog Stereo",
+            "weight": 0.5
+          },
+          {
+            "label": "HDA Intel PCH Digital Stereo (HDMI)",
+            "weight": 0.24
+          },
+          {
+            "label": "USB Audio Device Analog Stereo",
+            "weight": 0.16
+          },
+          {
+            "label": "HD-Audio Generic Analog Stereo",
+            "weight": 0.1
+          }
+        ],
+        "videoinput": [
+          {
+            "label": "Integrated Camera (04f2:b6d9)",
+            "weight": 0.44
+          },
+          {
+            "label": "UVC Camera (046d:082d)",
+            "weight": 0.3
+          },
+          {
+            "label": "USB2.0 HD UVC WebCam",
+            "weight": 0.26
+          }
+        ]
+      }
+    },
+    "battery": {
+      "windows": [
+        {
+          "kind": "desktop-ac",
+          "charging": true,
+          "level_range": [
+            1.0,
+            1.0
+          ],
+          "charging_time": 0,
+          "discharging_time": null,
+          "weight": 0.52
+        },
+        {
+          "kind": "laptop-charging",
+          "charging": true,
+          "level_range": [
+            0.62,
+            0.99
+          ],
+          "charging_time": 1800,
+          "discharging_time": null,
+          "weight": 0.24
+        },
+        {
+          "kind": "laptop-battery",
+          "charging": false,
+          "level_range": [
+            0.35,
+            0.94
+          ],
+          "charging_time": null,
+          "discharging_time": 14400,
+          "weight": 0.24
+        }
+      ],
+      "macos": [
+        {
+          "kind": "macbook-charging",
+          "charging": true,
+          "level_range": [
+            0.75,
+            1.0
+          ],
+          "charging_time": 1200,
+          "discharging_time": null,
+          "weight": 0.45
+        },
+        {
+          "kind": "macbook-battery",
+          "charging": false,
+          "level_range": [
+            0.4,
+            0.96
+          ],
+          "charging_time": null,
+          "discharging_time": 25200,
+          "weight": 0.42
+        },
+        {
+          "kind": "mac-desktop-ac",
+          "charging": true,
+          "level_range": [
+            1.0,
+            1.0
+          ],
+          "charging_time": 0,
+          "discharging_time": null,
+          "weight": 0.13
+        }
+      ],
+      "linux": [
+        {
+          "kind": "desktop-ac",
+          "charging": true,
+          "level_range": [
+            1.0,
+            1.0
+          ],
+          "charging_time": 0,
+          "discharging_time": null,
+          "weight": 0.65
+        },
+        {
+          "kind": "laptop-charging",
+          "charging": true,
+          "level_range": [
+            0.6,
+            0.98
+          ],
+          "charging_time": 2100,
+          "discharging_time": null,
+          "weight": 0.18
+        },
+        {
+          "kind": "laptop-battery",
+          "charging": false,
+          "level_range": [
+            0.35,
+            0.92
+          ],
+          "charging_time": null,
+          "discharging_time": 16200,
+          "weight": 0.17
+        }
+      ]
+    },
+    "network_quality": {
+      "profiles": [
+        {
+          "effective_type": "4g",
+          "downlink": 10.0,
+          "rtt": 50,
+          "save_data": false,
+          "weight": 0.56
+        },
+        {
+          "effective_type": "4g",
+          "downlink": 9.6,
+          "rtt": 50,
+          "save_data": false,
+          "weight": 0.18
+        },
+        {
+          "effective_type": "4g",
+          "downlink": 7.5,
+          "rtt": 100,
+          "save_data": false,
+          "weight": 0.14
+        },
+        {
+          "effective_type": "4g",
+          "downlink": 5.2,
+          "rtt": 100,
+          "save_data": false,
+          "weight": 0.08
+        },
+        {
+          "effective_type": "3g",
+          "downlink": 1.8,
+          "rtt": 150,
+          "save_data": false,
+          "weight": 0.04
+        }
+      ]
+    },
+    "bluetooth": {
+      "windows": {
+        "availability_rate": 0.74,
+        "adapters": [
+          "Intel(R) Wireless Bluetooth(R)",
+          "Realtek Bluetooth 5.3 Adapter",
+          "MediaTek Bluetooth Adapter",
+          "Qualcomm QCA61x4A Bluetooth"
+        ]
+      },
+      "macos": {
+        "availability_rate": 0.98,
+        "adapters": [
+          "Apple Bluetooth Controller"
+        ]
+      },
+      "linux": {
+        "availability_rate": 0.55,
+        "adapters": [
+          "Intel Corp. AX201 Bluetooth",
+          "Intel Corp. AX210 Bluetooth",
+          "Realtek Semiconductor Corp. Bluetooth Radio"
+        ]
+      }
+    },
+    "storage_quota": {
+      "windows": [
+        {
+          "tier": "256GB",
+          "quota_bytes": 164282499072,
+          "usage_ratio_range": [
+            0.001,
+            0.015
+          ],
+          "weight": 0.22
+        },
+        {
+          "tier": "512GB",
+          "quota_bytes": 329638739968,
+          "usage_ratio_range": [
+            0.001,
+            0.012
+          ],
+          "weight": 0.44
+        },
+        {
+          "tier": "1TB",
+          "quota_bytes": 659277479936,
+          "usage_ratio_range": [
+            0.0005,
+            0.008
+          ],
+          "weight": 0.26
+        },
+        {
+          "tier": "2TB",
+          "quota_bytes": 1318554959872,
+          "usage_ratio_range": [
+            0.0003,
+            0.005
+          ],
+          "weight": 0.08
+        }
+      ],
+      "macos": [
+        {
+          "tier": "256GB",
+          "quota_bytes": 158913789952,
+          "usage_ratio_range": [
+            0.001,
+            0.012
+          ],
+          "weight": 0.25
+        },
+        {
+          "tier": "512GB",
+          "quota_bytes": 319975063552,
+          "usage_ratio_range": [
+            0.001,
+            0.01
+          ],
+          "weight": 0.45
+        },
+        {
+          "tier": "1TB",
+          "quota_bytes": 642097610752,
+          "usage_ratio_range": [
+            0.0005,
+            0.007
+          ],
+          "weight": 0.22
+        },
+        {
+          "tier": "2TB",
+          "quota_bytes": 1284195221504,
+          "usage_ratio_range": [
+            0.0003,
+            0.005
+          ],
+          "weight": 0.08
+        }
+      ],
+      "linux": [
+        {
+          "tier": "256GB",
+          "quota_bytes": 161061273600,
+          "usage_ratio_range": [
+            0.001,
+            0.01
+          ],
+          "weight": 0.25
+        },
+        {
+          "tier": "512GB",
+          "quota_bytes": 324270030848,
+          "usage_ratio_range": [
+            0.001,
+            0.009
+          ],
+          "weight": 0.45
+        },
+        {
+          "tier": "1TB",
+          "quota_bytes": 652835028992,
+          "usage_ratio_range": [
+            0.0005,
+            0.006
+          ],
+          "weight": 0.3
+        }
+      ]
+    },
+    "client_hints": {
+      "windows": {
+        "platform": "Windows",
+        "platform_versions": [
+          "10.0.0",
+          "15.0.0",
+          "19.0.0"
+        ],
+        "architecture": "x86",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "wow64": false,
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "159"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159"
+          }
+        ],
+        "full_version_list": [
+          {
+            "brand": "Chromium",
+            "version": "159.0.8154.58"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159.0.8154.58"
+          }
+        ]
+      },
+      "macos": {
+        "platform": "macOS",
+        "platform_versions": [
+          "14.6.1",
+          "15.1.0",
+          "15.3.1"
+        ],
+        "architecture": "arm",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "wow64": false,
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "159"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159"
+          }
+        ],
+        "full_version_list": [
+          {
+            "brand": "Chromium",
+            "version": "159.0.8154.58"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159.0.8154.58"
+          }
+        ]
+      },
+      "linux": {
+        "platform": "Linux",
+        "platform_versions": [
+          "6.6.0",
+          "6.8.0",
+          "6.11.0"
+        ],
+        "architecture": "x86",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "wow64": false,
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "159"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159"
+          }
+        ],
+        "full_version_list": [
+          {
+            "brand": "Chromium",
+            "version": "159.0.8154.58"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159.0.8154.58"
+          }
+        ]
+      }
+    }
+  },
+  "platforms": {
+    "windows": {
+      "major_version": 159,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "navigator_platform": "Win32",
+      "screens": [
+        [
+          1920,
+          1080,
+          1
+        ],
+        [
+          1920,
+          1080,
+          1.25
+        ],
+        [
+          1920,
+          1200,
+          1
+        ],
+        [
+          2560,
+          1440,
+          1
+        ],
+        [
+          2560,
+          1440,
+          1.25
+        ],
+        [
+          3440,
+          1440,
+          1
+        ],
+        [
+          3840,
+          2160,
+          1.5
+        ],
+        [
+          1600,
+          900,
+          1
+        ],
+        [
+          1366,
+          768,
+          1
+        ]
+      ],
+      "taskbar_heights": [
+        40,
+        48
+      ],
+      "dprs": [
+        1,
+        1.25,
+        1.5
+      ],
+      "hardware_concurrency": [
+        4,
+        6,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "device_memory": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "gpus": {
+        "intel": [
+          {
+            "model": "Intel(R) UHD Graphics 620",
+            "device_id": "0x00005917",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-9",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 630",
+            "device_id": "0x00003E9B",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-9",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 730",
+            "device_id": "0x00004692",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 750",
+            "device_id": "0x00004C8A",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 770",
+            "device_id": "0x00004680",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Iris(R) Plus Graphics",
+            "device_id": "0x00008A52",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-11",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Iris(R) Xe Graphics",
+            "device_id": "0x00009A49",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Iris(R) Xe Graphics (Alder Lake)",
+            "device_id": "0x000046A6",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A380 Graphics",
+            "device_id": "0x000056A5",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A580 Graphics",
+            "device_id": "0x000056A2",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A750 Graphics",
+            "device_id": "0x000056A1",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A770 Graphics",
+            "device_id": "0x000056A0",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          }
+        ],
+        "nvidia": [
+          {
+            "model": "NVIDIA GeForce GTX 1650",
+            "device_id": "0x00001F82",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce GTX 1660",
+            "device_id": "0x00002184",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce GTX 1660 SUPER",
+            "device_id": "0x000021C4",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce GTX 1660 Ti",
+            "device_id": "0x00002182",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2060",
+            "device_id": "0x00001F08",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2070",
+            "device_id": "0x00001F02",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2070 SUPER",
+            "device_id": "0x00001E84",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2080",
+            "device_id": "0x00001E82",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2080 Ti",
+            "device_id": "0x00001E04",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3060",
+            "device_id": "0x00002504",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3060 Ti",
+            "device_id": "0x00002486",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3070",
+            "device_id": "0x00002484",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3080",
+            "device_id": "0x0000220A",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3090",
+            "device_id": "0x00002204",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4060",
+            "device_id": "0x00002882",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4070",
+            "device_id": "0x00002786",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4070 Ti",
+            "device_id": "0x00002782",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4080",
+            "device_id": "0x00002704",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4090",
+            "device_id": "0x00002684",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 5070",
+            "device_id": "0x00002F04",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 5080",
+            "device_id": "0x00002C02",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "max_texture_2d": 32768
+            }
+          }
+        ],
+        "amd": [
+          {
+            "model": "AMD Radeon RX 6600",
+            "device_id": "0x000073FF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6650 XT",
+            "device_id": "0x000073EF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6700 XT",
+            "device_id": "0x000073DF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6800 XT",
+            "device_id": "0x000073BF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6900 XT",
+            "device_id": "0x000073AF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7600",
+            "device_id": "0x00007480",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7700 XT",
+            "device_id": "0x0000747E",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7800 XT",
+            "device_id": "0x00007470",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7900 XTX",
+            "device_id": "0x0000744C",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          }
+        ]
+      },
+      "gpu_vendor_weights": {
+        "intel": 0.48,
+        "nvidia": 0.38,
+        "amd": 0.14
+      },
+      "fonts": [
+        "Arial",
+        "Arial Black",
+        "Arial Narrow",
+        "Bahnschrift",
+        "Calibri",
+        "Calibri Light",
+        "Cambria",
+        "Cambria Math",
+        "Candara",
+        "Comic Sans MS",
+        "Consolas",
+        "Constantia",
+        "Corbel",
+        "Courier New",
+        "Ebrima",
+        "Franklin Gothic Medium",
+        "Gabriola",
+        "Gadugi",
+        "Georgia",
+        "Impact",
+        "Ink Free",
+        "Javanese Text",
+        "Leelawadee UI",
+        "Lucida Console",
+        "Lucida Sans Unicode",
+        "Malgun Gothic",
+        "Marlett",
+        "Microsoft Himalaya",
+        "Microsoft JhengHei",
+        "Microsoft New Tai Lue",
+        "Microsoft PhagsPa",
+        "Microsoft Sans Serif",
+        "Microsoft Tai Le",
+        "Microsoft YaHei",
+        "Microsoft Yi Baiti",
+        "MingLiU-ExtB",
+        "Mongolian Baiti",
+        "MS Gothic",
+        "MS PGothic",
+        "MS UI Gothic",
+        "MV Boli",
+        "Myanmar Text",
+        "Nirmala UI",
+        "Palatino Linotype",
+        "Segoe MDL2 Assets",
+        "Segoe Print",
+        "Segoe Script",
+        "Segoe UI",
+        "Segoe UI Emoji",
+        "Segoe UI Historic",
+        "Segoe UI Symbol",
+        "SimSun",
+        "Sitka Text",
+        "Sylfaen",
+        "Symbol",
+        "Tahoma",
+        "Times New Roman",
+        "Trebuchet MS",
+        "Verdana",
+        "Webdings",
+        "Wingdings",
+        "Yu Gothic"
+      ],
+      "voices": [
+        {
+          "name": "Microsoft David - English (United States)",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Microsoft Mark - English (United States)",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Microsoft Zira - English (United States)",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Microsoft George - English (United Kingdom)",
+          "lang": "en-GB",
+          "local": true
+        },
+        {
+          "name": "Microsoft Hazel - English (United Kingdom)",
+          "lang": "en-GB",
+          "local": true
+        },
+        {
+          "name": "Microsoft Susan - English (United Kingdom)",
+          "lang": "en-GB",
+          "local": true
+        },
+        {
+          "name": "Microsoft Catherine - English (Australia)",
+          "lang": "en-AU",
+          "local": true
+        },
+        {
+          "name": "Microsoft James - English (Australia)",
+          "lang": "en-AU",
+          "local": true
+        },
+        {
+          "name": "Microsoft Linda - English (Canada)",
+          "lang": "en-CA",
+          "local": true
+        },
+        {
+          "name": "Microsoft Richard - English (Canada)",
+          "lang": "en-CA",
+          "local": true
+        },
+        {
+          "name": "Microsoft Hedda - German (Germany)",
+          "lang": "de-DE",
+          "local": true
+        },
+        {
+          "name": "Microsoft Katja - German (Germany)",
+          "lang": "de-DE",
+          "local": true
+        },
+        {
+          "name": "Microsoft Stefan - German (Germany)",
+          "lang": "de-DE",
+          "local": true
+        },
+        {
+          "name": "Microsoft Hortense - French (France)",
+          "lang": "fr-FR",
+          "local": true
+        },
+        {
+          "name": "Microsoft Julie - French (France)",
+          "lang": "fr-FR",
+          "local": true
+        },
+        {
+          "name": "Microsoft Paul - French (France)",
+          "lang": "fr-FR",
+          "local": true
+        },
+        {
+          "name": "Microsoft Caroline - French (Canada)",
+          "lang": "fr-CA",
+          "local": true
+        },
+        {
+          "name": "Microsoft Helena - Spanish (Spain)",
+          "lang": "es-ES",
+          "local": true
+        },
+        {
+          "name": "Microsoft Laura - Spanish (Spain)",
+          "lang": "es-ES",
+          "local": true
+        },
+        {
+          "name": "Microsoft Pablo - Spanish (Spain)",
+          "lang": "es-ES",
+          "local": true
+        },
+        {
+          "name": "Microsoft Sabina - Spanish (Mexico)",
+          "lang": "es-MX",
+          "local": true
+        },
+        {
+          "name": "Microsoft Cosimo - Italian (Italy)",
+          "lang": "it-IT",
+          "local": true
+        },
+        {
+          "name": "Microsoft Elsa - Italian (Italy)",
+          "lang": "it-IT",
+          "local": true
+        },
+        {
+          "name": "Microsoft Frank - Dutch (Netherlands)",
+          "lang": "nl-NL",
+          "local": true
+        },
+        {
+          "name": "Microsoft Maria - Portuguese (Brazil)",
+          "lang": "pt-BR",
+          "local": true
+        },
+        {
+          "name": "Microsoft Ayumi - Japanese (Japan)",
+          "lang": "ja-JP",
+          "local": true
+        },
+        {
+          "name": "Microsoft Haruka - Japanese (Japan)",
+          "lang": "ja-JP",
+          "local": true
+        },
+        {
+          "name": "Microsoft Ichiro - Japanese (Japan)",
+          "lang": "ja-JP",
+          "local": true
+        },
+        {
+          "name": "Microsoft Heami - Korean (Korea)",
+          "lang": "ko-KR",
+          "local": true
+        },
+        {
+          "name": "Microsoft Huihui - Chinese (Simplified, PRC)",
+          "lang": "zh-CN",
+          "local": true
+        },
+        {
+          "name": "Microsoft Kangkang - Chinese (Simplified, PRC)",
+          "lang": "zh-CN",
+          "local": true
+        },
+        {
+          "name": "Microsoft Yaoyao - Chinese (Simplified, PRC)",
+          "lang": "zh-CN",
+          "local": true
+        },
+        {
+          "name": "Microsoft Irina - Russian (Russia)",
+          "lang": "ru-RU",
+          "local": true
+        },
+        {
+          "name": "Microsoft Pavel - Russian (Russia)",
+          "lang": "ru-RU",
+          "local": true
+        },
+        {
+          "name": "Microsoft Paulina - Polish (Poland)",
+          "lang": "pl-PL",
+          "local": true
+        },
+        {
+          "name": "Microsoft Bengt - Swedish (Sweden)",
+          "lang": "sv-SE",
+          "local": true
+        },
+        {
+          "name": "Microsoft Tolga - Turkish (Turkey)",
+          "lang": "tr-TR",
+          "local": true
+        },
+        {
+          "name": "Microsoft Naayf - Arabic (Saudi Arabia)",
+          "lang": "ar-SA",
+          "local": true
+        }
+      ],
+      "locale_profiles": [
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/New_York"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Chicago"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Denver"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "locale": "en-GB",
+          "languages": [
+            "en-GB",
+            "en"
+          ],
+          "timezone": "Europe/London"
+        },
+        {
+          "locale": "en-CA",
+          "languages": [
+            "en-CA",
+            "en"
+          ],
+          "timezone": "America/Toronto"
+        },
+        {
+          "locale": "en-AU",
+          "languages": [
+            "en-AU",
+            "en"
+          ],
+          "timezone": "Australia/Sydney"
+        },
+        {
+          "locale": "de-DE",
+          "languages": [
+            "de-DE",
+            "de",
+            "en"
+          ],
+          "timezone": "Europe/Berlin"
+        },
+        {
+          "locale": "fr-FR",
+          "languages": [
+            "fr-FR",
+            "fr",
+            "en"
+          ],
+          "timezone": "Europe/Paris"
+        },
+        {
+          "locale": "es-ES",
+          "languages": [
+            "es-ES",
+            "es",
+            "en"
+          ],
+          "timezone": "Europe/Madrid"
+        },
+        {
+          "locale": "it-IT",
+          "languages": [
+            "it-IT",
+            "it",
+            "en"
+          ],
+          "timezone": "Europe/Rome"
+        },
+        {
+          "locale": "nl-NL",
+          "languages": [
+            "nl-NL",
+            "nl",
+            "en"
+          ],
+          "timezone": "Europe/Amsterdam"
+        },
+        {
+          "locale": "pl-PL",
+          "languages": [
+            "pl-PL",
+            "pl",
+            "en"
+          ],
+          "timezone": "Europe/Warsaw"
+        },
+        {
+          "locale": "sv-SE",
+          "languages": [
+            "sv-SE",
+            "sv",
+            "en"
+          ],
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "locale": "pt-BR",
+          "languages": [
+            "pt-BR",
+            "pt",
+            "en"
+          ],
+          "timezone": "America/Sao_Paulo"
+        },
+        {
+          "locale": "ja-JP",
+          "languages": [
+            "ja-JP",
+            "ja",
+            "en"
+          ],
+          "timezone": "Asia/Tokyo"
+        },
+        {
+          "locale": "ko-KR",
+          "languages": [
+            "ko-KR",
+            "ko",
+            "en"
+          ],
+          "timezone": "Asia/Seoul"
+        }
+      ],
+      "client_hints": {
+        "platform": "Windows",
+        "platform_versions": [
+          "10.0.0",
+          "15.0.0",
+          "19.0.0"
+        ],
+        "architecture": "x86",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "wow64": false,
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "159"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159"
+          }
+        ],
+        "full_version_list": [
+          {
+            "brand": "Chromium",
+            "version": "159.0.8154.58"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159.0.8154.58"
+          }
+        ]
+      }
+    },
+    "macos": {
+      "major_version": 159,
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "navigator_platform": "MacIntel",
+      "screens": [
+        [
+          1440,
+          900,
+          2
+        ],
+        [
+          1470,
+          956,
+          2
+        ],
+        [
+          1512,
+          982,
+          2
+        ],
+        [
+          1680,
+          1050,
+          2
+        ],
+        [
+          1728,
+          1117,
+          2
+        ],
+        [
+          2048,
+          1280,
+          2
+        ],
+        [
+          2560,
+          1440,
+          2
+        ],
+        [
+          2560,
+          1600,
+          2
+        ]
+      ],
+      "taskbar_heights": [
+        25,
+        30,
+        37
+      ],
+      "dprs": [
+        2
+      ],
+      "hardware_concurrency": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        24
+      ],
+      "device_memory": [
+        8,
+        16,
+        24,
+        32
+      ],
+      "gpus": {
+        "apple": [
+          {
+            "model": "M1",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M1 Pro",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M1 Max",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M1 Ultra",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M2",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M2 Pro",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M2 Max",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M2 Ultra",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M3",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M3 Pro",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M3 Max",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M3 Ultra",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M4",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M4 Pro",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M4 Max",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "M4 Ultra",
+            "device_id": null,
+            "pci_vendor_id": "0x106B",
+            "webgpu": {
+              "vendor": "apple",
+              "architecture": "metal-3",
+              "max_texture_2d": 16384
+            }
+          }
+        ]
+      },
+      "gpu_vendor_weights": {
+        "apple": 1.0
+      },
+      "fonts": [
+        "American Typewriter",
+        "Andale Mono",
+        "Apple Chancery",
+        "Apple Color Emoji",
+        "Apple SD Gothic Neo",
+        "Apple Symbols",
+        "AppleGothic",
+        "Arial",
+        "Arial Black",
+        "Arial Hebrew",
+        "Arial Narrow",
+        "Arial Rounded MT Bold",
+        "Avenir",
+        "Avenir Next",
+        "Avenir Next Condensed",
+        "Baskerville",
+        "Big Caslon",
+        "Bodoni 72",
+        "Bradley Hand",
+        "Brush Script MT",
+        "Chalkboard",
+        "Chalkboard SE",
+        "Chalkduster",
+        "Charter",
+        "Cochin",
+        "Comic Sans MS",
+        "Copperplate",
+        "Courier",
+        "Courier New",
+        "Didot",
+        "DIN Alternate",
+        "DIN Condensed",
+        "Futura",
+        "Geneva",
+        "Georgia",
+        "Gill Sans",
+        "Helvetica",
+        "Helvetica Neue",
+        "Herculanum",
+        "Hoefler Text",
+        "Impact",
+        "Lucida Grande",
+        "Marker Felt",
+        "Menlo",
+        "Monaco",
+        "Noteworthy",
+        "Optima",
+        "Palatino",
+        "Papyrus",
+        "Phosphate",
+        "PT Sans",
+        "PT Serif",
+        "Rockwell",
+        "Savoye LET",
+        "SF Compact",
+        "SF Mono",
+        "SF Pro Display",
+        "SF Pro Rounded",
+        "SF Pro Text",
+        "SignPainter",
+        "Skia",
+        "Snell Roundhand",
+        "STIXGeneral",
+        "Tahoma",
+        "Times",
+        "Times New Roman",
+        "Trebuchet MS",
+        "Verdana",
+        "Zapfino"
+      ],
+      "voices": [
+        {
+          "name": "Samantha",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Albert",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Fred",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Junior",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Kathy",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Ralph",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "Daniel",
+          "lang": "en-GB",
+          "local": true
+        },
+        {
+          "name": "Karen",
+          "lang": "en-AU",
+          "local": true
+        },
+        {
+          "name": "Moira",
+          "lang": "en-IE",
+          "local": true
+        },
+        {
+          "name": "Tessa",
+          "lang": "en-ZA",
+          "local": true
+        },
+        {
+          "name": "Rishi",
+          "lang": "en-IN",
+          "local": true
+        },
+        {
+          "name": "Anna",
+          "lang": "de-DE",
+          "local": true
+        },
+        {
+          "name": "Thomas",
+          "lang": "fr-FR",
+          "local": true
+        },
+        {
+          "name": "Amélie",
+          "lang": "fr-CA",
+          "local": true
+        },
+        {
+          "name": "Mónica",
+          "lang": "es-ES",
+          "local": true
+        },
+        {
+          "name": "Paulina",
+          "lang": "es-MX",
+          "local": true
+        },
+        {
+          "name": "Alice",
+          "lang": "it-IT",
+          "local": true
+        },
+        {
+          "name": "Ellen",
+          "lang": "nl-BE",
+          "local": true
+        },
+        {
+          "name": "Xander",
+          "lang": "nl-NL",
+          "local": true
+        },
+        {
+          "name": "Luciana",
+          "lang": "pt-BR",
+          "local": true
+        },
+        {
+          "name": "Joana",
+          "lang": "pt-PT",
+          "local": true
+        },
+        {
+          "name": "Kyoko",
+          "lang": "ja-JP",
+          "local": true
+        },
+        {
+          "name": "Yuna",
+          "lang": "ko-KR",
+          "local": true
+        },
+        {
+          "name": "Tingting",
+          "lang": "zh-CN",
+          "local": true
+        },
+        {
+          "name": "Meijia",
+          "lang": "zh-TW",
+          "local": true
+        },
+        {
+          "name": "Sinji",
+          "lang": "zh-HK",
+          "local": true
+        },
+        {
+          "name": "Milena",
+          "lang": "ru-RU",
+          "local": true
+        },
+        {
+          "name": "Zosia",
+          "lang": "pl-PL",
+          "local": true
+        },
+        {
+          "name": "Alva",
+          "lang": "sv-SE",
+          "local": true
+        },
+        {
+          "name": "Yelda",
+          "lang": "tr-TR",
+          "local": true
+        },
+        {
+          "name": "Majed",
+          "lang": "ar-SA",
+          "local": true
+        }
+      ],
+      "locale_profiles": [
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/New_York"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Chicago"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Denver"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "locale": "en-GB",
+          "languages": [
+            "en-GB",
+            "en"
+          ],
+          "timezone": "Europe/London"
+        },
+        {
+          "locale": "en-CA",
+          "languages": [
+            "en-CA",
+            "en"
+          ],
+          "timezone": "America/Toronto"
+        },
+        {
+          "locale": "en-AU",
+          "languages": [
+            "en-AU",
+            "en"
+          ],
+          "timezone": "Australia/Sydney"
+        },
+        {
+          "locale": "de-DE",
+          "languages": [
+            "de-DE",
+            "de",
+            "en"
+          ],
+          "timezone": "Europe/Berlin"
+        },
+        {
+          "locale": "fr-FR",
+          "languages": [
+            "fr-FR",
+            "fr",
+            "en"
+          ],
+          "timezone": "Europe/Paris"
+        },
+        {
+          "locale": "es-ES",
+          "languages": [
+            "es-ES",
+            "es",
+            "en"
+          ],
+          "timezone": "Europe/Madrid"
+        },
+        {
+          "locale": "it-IT",
+          "languages": [
+            "it-IT",
+            "it",
+            "en"
+          ],
+          "timezone": "Europe/Rome"
+        },
+        {
+          "locale": "nl-NL",
+          "languages": [
+            "nl-NL",
+            "nl",
+            "en"
+          ],
+          "timezone": "Europe/Amsterdam"
+        },
+        {
+          "locale": "pl-PL",
+          "languages": [
+            "pl-PL",
+            "pl",
+            "en"
+          ],
+          "timezone": "Europe/Warsaw"
+        },
+        {
+          "locale": "sv-SE",
+          "languages": [
+            "sv-SE",
+            "sv",
+            "en"
+          ],
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "locale": "pt-BR",
+          "languages": [
+            "pt-BR",
+            "pt",
+            "en"
+          ],
+          "timezone": "America/Sao_Paulo"
+        },
+        {
+          "locale": "ja-JP",
+          "languages": [
+            "ja-JP",
+            "ja",
+            "en"
+          ],
+          "timezone": "Asia/Tokyo"
+        },
+        {
+          "locale": "ko-KR",
+          "languages": [
+            "ko-KR",
+            "ko",
+            "en"
+          ],
+          "timezone": "Asia/Seoul"
+        }
+      ],
+      "client_hints": {
+        "platform": "macOS",
+        "platform_versions": [
+          "14.6.1",
+          "15.1.0",
+          "15.3.1"
+        ],
+        "architecture": "arm",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "wow64": false,
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "159"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159"
+          }
+        ],
+        "full_version_list": [
+          {
+            "brand": "Chromium",
+            "version": "159.0.8154.58"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159.0.8154.58"
+          }
+        ]
+      }
+    },
+    "linux": {
+      "major_version": 159,
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "navigator_platform": "Linux x86_64",
+      "screens": [
+        [
+          1920,
+          1080,
+          1
+        ],
+        [
+          1920,
+          1200,
+          1
+        ],
+        [
+          2560,
+          1440,
+          1
+        ],
+        [
+          3840,
+          2160,
+          2
+        ],
+        [
+          1600,
+          900,
+          1
+        ]
+      ],
+      "taskbar_heights": [
+        0,
+        28,
+        36
+      ],
+      "dprs": [
+        1,
+        2
+      ],
+      "hardware_concurrency": [
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "device_memory": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "gpus": {
+        "intel": [
+          {
+            "model": "Intel(R) UHD Graphics 620",
+            "device_id": "0x00005917",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-9",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 630",
+            "device_id": "0x00003E9B",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-9",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 730",
+            "device_id": "0x00004692",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 750",
+            "device_id": "0x00004C8A",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) UHD Graphics 770",
+            "device_id": "0x00004680",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Iris(R) Plus Graphics",
+            "device_id": "0x00008A52",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-11",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Iris(R) Xe Graphics",
+            "device_id": "0x00009A49",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Iris(R) Xe Graphics (Alder Lake)",
+            "device_id": "0x000046A6",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "gen-12lp",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A380 Graphics",
+            "device_id": "0x000056A5",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A580 Graphics",
+            "device_id": "0x000056A2",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A750 Graphics",
+            "device_id": "0x000056A1",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "Intel(R) Arc(TM) A770 Graphics",
+            "device_id": "0x000056A0",
+            "pci_vendor_id": "0x8086",
+            "webgpu": {
+              "vendor": "intel",
+              "architecture": "xe-hpg",
+              "max_texture_2d": 16384
+            }
+          }
+        ],
+        "nvidia": [
+          {
+            "model": "NVIDIA GeForce GTX 1650",
+            "device_id": "0x00001F82",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce GTX 1660",
+            "device_id": "0x00002184",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce GTX 1660 SUPER",
+            "device_id": "0x000021C4",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce GTX 1660 Ti",
+            "device_id": "0x00002182",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2060",
+            "device_id": "0x00001F08",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2070",
+            "device_id": "0x00001F02",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2070 SUPER",
+            "device_id": "0x00001E84",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2080",
+            "device_id": "0x00001E82",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 2080 Ti",
+            "device_id": "0x00001E04",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "turing",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3060",
+            "device_id": "0x00002504",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3060 Ti",
+            "device_id": "0x00002486",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3070",
+            "device_id": "0x00002484",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3080",
+            "device_id": "0x0000220A",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 3090",
+            "device_id": "0x00002204",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ampere",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4060",
+            "device_id": "0x00002882",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4070",
+            "device_id": "0x00002786",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4070 Ti",
+            "device_id": "0x00002782",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4080",
+            "device_id": "0x00002704",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 4090",
+            "device_id": "0x00002684",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "ada-lovelace",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 5070",
+            "device_id": "0x00002F04",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "max_texture_2d": 32768
+            }
+          },
+          {
+            "model": "NVIDIA GeForce RTX 5080",
+            "device_id": "0x00002C02",
+            "pci_vendor_id": "0x10DE",
+            "webgpu": {
+              "vendor": "nvidia",
+              "architecture": "blackwell",
+              "max_texture_2d": 32768
+            }
+          }
+        ],
+        "amd": [
+          {
+            "model": "AMD Radeon RX 6600",
+            "device_id": "0x000073FF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6650 XT",
+            "device_id": "0x000073EF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6700 XT",
+            "device_id": "0x000073DF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6800 XT",
+            "device_id": "0x000073BF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 6900 XT",
+            "device_id": "0x000073AF",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7600",
+            "device_id": "0x00007480",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7700 XT",
+            "device_id": "0x0000747E",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7800 XT",
+            "device_id": "0x00007470",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          },
+          {
+            "model": "AMD Radeon RX 7900 XTX",
+            "device_id": "0x0000744C",
+            "pci_vendor_id": "0x1002",
+            "webgpu": {
+              "vendor": "amd",
+              "architecture": "rdna-3",
+              "max_texture_2d": 16384
+            }
+          }
+        ]
+      },
+      "gpu_vendor_weights": {
+        "intel": 0.42,
+        "nvidia": 0.38,
+        "amd": 0.2
+      },
+      "fonts": [
+        "Cantarell",
+        "DejaVu Sans",
+        "DejaVu Sans Condensed",
+        "DejaVu Sans Mono",
+        "DejaVu Serif",
+        "Droid Sans",
+        "Droid Sans Mono",
+        "FreeMono",
+        "FreeSans",
+        "FreeSerif",
+        "Liberation Mono",
+        "Liberation Sans",
+        "Liberation Sans Narrow",
+        "Liberation Serif",
+        "Nimbus Mono PS",
+        "Nimbus Roman",
+        "Nimbus Sans",
+        "Noto Color Emoji",
+        "Noto Mono",
+        "Noto Sans",
+        "Noto Sans Mono",
+        "Noto Serif",
+        "Ubuntu",
+        "Ubuntu Condensed",
+        "Ubuntu Mono",
+        "URW Bookman",
+        "URW Gothic"
+      ],
+      "voices": [
+        {
+          "name": "English (America)",
+          "lang": "en-US",
+          "local": true
+        },
+        {
+          "name": "English (Great Britain)",
+          "lang": "en-GB",
+          "local": true
+        },
+        {
+          "name": "English (Australia)",
+          "lang": "en-AU",
+          "local": true
+        },
+        {
+          "name": "German",
+          "lang": "de-DE",
+          "local": true
+        },
+        {
+          "name": "French (France)",
+          "lang": "fr-FR",
+          "local": true
+        },
+        {
+          "name": "Spanish (Spain)",
+          "lang": "es-ES",
+          "local": true
+        },
+        {
+          "name": "Spanish (Latin America)",
+          "lang": "es-MX",
+          "local": true
+        },
+        {
+          "name": "Italian",
+          "lang": "it-IT",
+          "local": true
+        },
+        {
+          "name": "Dutch",
+          "lang": "nl-NL",
+          "local": true
+        },
+        {
+          "name": "Portuguese (Brazil)",
+          "lang": "pt-BR",
+          "local": true
+        },
+        {
+          "name": "Japanese",
+          "lang": "ja-JP",
+          "local": true
+        },
+        {
+          "name": "Korean",
+          "lang": "ko-KR",
+          "local": true
+        },
+        {
+          "name": "Chinese (Mandarin)",
+          "lang": "zh-CN",
+          "local": true
+        },
+        {
+          "name": "Russian",
+          "lang": "ru-RU",
+          "local": true
+        },
+        {
+          "name": "Polish",
+          "lang": "pl-PL",
+          "local": true
+        },
+        {
+          "name": "Swedish",
+          "lang": "sv-SE",
+          "local": true
+        }
+      ],
+      "locale_profiles": [
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/New_York"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Chicago"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Denver"
+        },
+        {
+          "locale": "en-US",
+          "languages": [
+            "en-US",
+            "en"
+          ],
+          "timezone": "America/Los_Angeles"
+        },
+        {
+          "locale": "en-GB",
+          "languages": [
+            "en-GB",
+            "en"
+          ],
+          "timezone": "Europe/London"
+        },
+        {
+          "locale": "en-CA",
+          "languages": [
+            "en-CA",
+            "en"
+          ],
+          "timezone": "America/Toronto"
+        },
+        {
+          "locale": "en-AU",
+          "languages": [
+            "en-AU",
+            "en"
+          ],
+          "timezone": "Australia/Sydney"
+        },
+        {
+          "locale": "de-DE",
+          "languages": [
+            "de-DE",
+            "de",
+            "en"
+          ],
+          "timezone": "Europe/Berlin"
+        },
+        {
+          "locale": "fr-FR",
+          "languages": [
+            "fr-FR",
+            "fr",
+            "en"
+          ],
+          "timezone": "Europe/Paris"
+        },
+        {
+          "locale": "es-ES",
+          "languages": [
+            "es-ES",
+            "es",
+            "en"
+          ],
+          "timezone": "Europe/Madrid"
+        },
+        {
+          "locale": "it-IT",
+          "languages": [
+            "it-IT",
+            "it",
+            "en"
+          ],
+          "timezone": "Europe/Rome"
+        },
+        {
+          "locale": "nl-NL",
+          "languages": [
+            "nl-NL",
+            "nl",
+            "en"
+          ],
+          "timezone": "Europe/Amsterdam"
+        },
+        {
+          "locale": "pl-PL",
+          "languages": [
+            "pl-PL",
+            "pl",
+            "en"
+          ],
+          "timezone": "Europe/Warsaw"
+        },
+        {
+          "locale": "sv-SE",
+          "languages": [
+            "sv-SE",
+            "sv",
+            "en"
+          ],
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "locale": "pt-BR",
+          "languages": [
+            "pt-BR",
+            "pt",
+            "en"
+          ],
+          "timezone": "America/Sao_Paulo"
+        },
+        {
+          "locale": "ja-JP",
+          "languages": [
+            "ja-JP",
+            "ja",
+            "en"
+          ],
+          "timezone": "Asia/Tokyo"
+        },
+        {
+          "locale": "ko-KR",
+          "languages": [
+            "ko-KR",
+            "ko",
+            "en"
+          ],
+          "timezone": "Asia/Seoul"
+        }
+      ],
+      "client_hints": {
+        "platform": "Linux",
+        "platform_versions": [
+          "6.6.0",
+          "6.8.0",
+          "6.11.0"
+        ],
+        "architecture": "x86",
+        "bitness": "64",
+        "mobile": false,
+        "model": "",
+        "wow64": false,
+        "brands": [
+          {
+            "brand": "Chromium",
+            "version": "159"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159"
+          }
+        ],
+        "full_version_list": [
+          {
+            "brand": "Chromium",
+            "version": "159.0.8154.58"
+          },
+          {
+            "brand": "Not-A.Brand",
+            "version": "24.0.0.0"
+          },
+          {
+            "brand": "Google Chrome",
+            "version": "159.0.8154.58"
+          }
+        ]
+      }
+    }
+  }
+}

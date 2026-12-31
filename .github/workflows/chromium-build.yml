@@ -1,0 +1,95 @@
+name: chromium-clean-room
+
+on:
+  pull_request:
+    paths:
+      - "cloakbrowser-open/chromium/**"
+      - "cloakbrowser-open/cloakbrowser_open/data/open-personas.json"
+      - ".github/workflows/chromium-build.yml"
+  push:
+    paths:
+      - "cloakbrowser-open/chromium/**"
+      - "cloakbrowser-open/cloakbrowser_open/data/open-personas.json"
+      - ".github/workflows/chromium-build.yml"
+  workflow_dispatch:
+    inputs:
+      chromium_version:
+        description: "Pinned Chromium release tag"
+        required: false
+        default: "159.0.8154.58"
+      run_full_build:
+        description: "Run full ungoogled-chromium source build (requires >=32GB RAM, >=120GB disk self-hosted runner)"
+        type: boolean
+        required: false
+        default: false
+      runner_label:
+        description: "Runner label for full Chromium build job"
+        required: false
+        default: "self-hosted"
+
+jobs:
+  core-and-patches:
+    name: C++17 core tests & patch validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install C++17 compilers
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends g++ clang make patch
+
+      - name: Build and run C++17 core tests (GCC)
+        working-directory: cloakbrowser-open/chromium/src/components/cloakbrowser/tests
+        run: |
+          make clean
+          make test CXX=g++ CXXFLAGS="-std=c++17 -Wall -Wextra -Werror -pedantic -O2 -pthread"
+
+      - name: Build and run C++17 core tests (Clang + ASan/UBSan)
+        working-directory: cloakbrowser-open/chromium/src/components/cloakbrowser/tests
+        run: |
+          make clean
+          make test CXX=clang++ \
+            CXXFLAGS="-std=c++17 -Wall -Wextra -Werror -pedantic -O1 -g -pthread -fsanitize=address,undefined" \
+            LDFLAGS="-pthread -fsanitize=address,undefined"
+          make clean
+
+      - name: Validate unified patch series and clean-room invariants
+        run: python3 cloakbrowser-open/chromium/patches/validate_patches.py
+
+      - name: Validate build script syntax and pre-flight checks
+        run: |
+          bash -n cloakbrowser-open/chromium/build/fetch-and-build.sh
+          bash cloakbrowser-open/chromium/build/fetch-and-build.sh --check-only
+
+  chromium-source-build:
+    name: Full ungoogled-chromium source build
+    needs: core-and-patches
+    if: github.event_name == 'workflow_dispatch' && inputs.run_full_build == true
+    runs-on: ${{ inputs.runner_label }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run clean-room Chromium fetch and build
+        env:
+          CHROMIUM_VERSION: ${{ inputs.chromium_version }}
+        run: |
+          bash cloakbrowser-open/chromium/build/fetch-and-build.sh \
+            --work-dir "${{ github.workspace }}/chromium-build-work" \
+            --jobs "$(nproc)" \
+            --skip-tests
+
+      - name: Generate SHA-256 release manifest
+        run: |
+          OUT="${{ github.workspace }}/chromium-build-work/chromium/src/out/Release"
+          (cd "${OUT}" && sha256sum chrome chromedriver open-personas.json > SHA256SUMS.txt)
+          cat "${OUT}/SHA256SUMS.txt"
+
+      - name: Upload built browser artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloakbrowser-open-chromium-${{ inputs.chromium_version }}-linux-x64
+          path: |
+            chromium-build-work/chromium/src/out/Release/chrome
+            chromium-build-work/chromium/src/out/Release/chromedriver
+            chromium-build-work/chromium/src/out/Release/open-personas.json
+            chromium-build-work/chromium/src/out/Release/SHA256SUMS.txt
+          retention-days: 14

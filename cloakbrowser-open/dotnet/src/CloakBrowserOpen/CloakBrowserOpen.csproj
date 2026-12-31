@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>CloakBrowserOpen</AssemblyName>
+    <RootNamespace>CloakBrowserOpen</RootNamespace>
+
+    <PackageId>CloakBrowserOpen</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>cloakbrowser-open contributors</Authors>
+    <Description>Clean-room, MIT-licensed .NET 8 Playwright wrapper for user-supplied patched Chromium builds with persistent seeds, fontconfig isolation, offline MMDB GeoIP, deterministic personas, and CDP isolated-world humanization. Zero vendor telemetry or downloads.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright" Version="1.49.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CloakBrowserOpen.Tests" />
+  </ItemGroup>
+
+</Project>

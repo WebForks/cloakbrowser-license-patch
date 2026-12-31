@@ -1,0 +1,56 @@
+services:
+  # Fingerprint seed: generated per profile on first launch and persisted in
+  # /profile/.cloakbrowser-seed (kept by the volume). Set FINGERPRINT to
+  # override explicitly; delete the seed file or use a new volume for a new
+  # identity.
+  cdp:
+    image: cloakbrowser-open:159
+    ports:
+      - "127.0.0.1:9222:9222"
+    environment:
+      FINGERPRINT_PLATFORM: "windows"
+      START_URL: "about:blank"
+      # Match the egress/proxy timezone (e.g. America/New_York); unset = UTC.
+      TZ: "${TZ:-}"
+      FINGERPRINT_TIMEZONE: "${FINGERPRINT_TIMEZONE:-}"
+      # auto = ANGLE when /dev/dri is mounted, 1 = force, 0 = SwiftShader.
+      HARDWARE_GPU: "${HARDWARE_GPU:-auto}"
+      # gl = ANGLE GL (headed/Xvfb); vulkan = ANGLE Vulkan (headless auto).
+      GPU_BACKEND: "${GPU_BACKEND:-gl}"
+    volumes:
+      - cloak-profile:/profile
+      # Optional: licensed Windows fonts for better stealth.
+      # - /path/to/windows-fonts:/usr/share/fonts/windows:ro
+    # Optional: mount host GPU render nodes for hardware WebGL/WebGPU.
+    # devices: ["/dev/dri:/dev/dri"]
+    shm_size: "1gb"
+    restart: unless-stopped
+
+  vnc:
+    profiles: ["vnc"]
+    image: cloakbrowser-open:159
+    ports:
+      - "127.0.0.1:6080:6080"
+      - "127.0.0.1:9223:9222"
+    environment:
+      HEADLESS: "0"
+      FINGERPRINT_PLATFORM: "windows"
+      START_URL: "about:blank"
+      # Match the egress/proxy timezone (e.g. America/New_York); unset = UTC.
+      TZ: "${TZ:-}"
+      FINGERPRINT_TIMEZONE: "${FINGERPRINT_TIMEZONE:-}"
+      # auto = ANGLE when /dev/dri is mounted, 1 = force, 0 = SwiftShader.
+      HARDWARE_GPU: "${HARDWARE_GPU:-auto}"
+      # gl = ANGLE GL (headed/Xvfb); vulkan = ANGLE Vulkan (headless auto).
+      GPU_BACKEND: "${GPU_BACKEND:-gl}"
+    volumes:
+      - cloak-profile-vnc:/profile
+      # Optional: licensed Windows fonts for better stealth.
+      # - /path/to/windows-fonts:/usr/share/fonts/windows:ro
+    # Optional: mount host GPU render nodes for hardware WebGL/WebGPU.
+    # devices: ["/dev/dri:/dev/dri"]
+    shm_size: "1gb"
+
+volumes:
+  cloak-profile:
+  cloak-profile-vnc:

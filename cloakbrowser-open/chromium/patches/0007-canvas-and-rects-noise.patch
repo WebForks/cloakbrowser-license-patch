@@ -1,0 +1,143 @@
+# Patch 0007: Deterministic seeded Canvas2D/OffscreenCanvas RGBA and ClientRects noise
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+#   - third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
+#   - third_party/blink/renderer/core/dom/element.cc
+# Verification:
+#   - Canvas toDataURL()/getImageData() and Element.getClientRects() remain
+#     stable across reloads for the same seed and vary across different seeds
+#     with bounded <= 1 LSB channel delta.
+
+diff --git a/third_party/blink/renderer/core/dom/element.cc b/third_party/blink/renderer/core/dom/element.cc
+index 935f0ec..e38fbb0 100644
+--- a/third_party/blink/renderer/core/dom/element.cc
++++ b/third_party/blink/renderer/core/dom/element.cc
+@@ -35,6 +35,7 @@
+ 
+ #include "base/feature_list.h"
+ #include "cc/input/snap_selection_strategy.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/viz/common/surfaces/tracked_element_rects.h"
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/public/mojom/scroll/scroll_enums.mojom-blink.h"
+@@ -3488,9 +3489,18 @@ DOMRectList* Element::getClientRects() {
+   }
+   LayoutObject* element_layout_object = GetLayoutObject();
+   DCHECK(element_layout_object);
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
+   for (auto& rect : rects) {
+     GetDocument().AdjustRectForScrollAndAbsoluteZoom(rect,
+                                                      *element_layout_object);
++    if (fp.IsEnabled() && fp.NoiseEnabled()) {
++      double x = rect.x();
++      double y = rect.y();
++      double w = rect.width();
++      double h = rect.height();
++      fp.AdjustClientRect(x, y, w, h);
++      rect = gfx::RectF(x, y, w, h);
++    }
+   }
+   return MakeGarbageCollected<DOMRectList>(rects);
+ }
+@@ -3587,7 +3597,17 @@ gfx::RectF Element::GetBoundingClientRectNoLifecycleUpdate() const {
+ DOMRect* Element::GetBoundingClientRect() {
+   GetDocument().UpdateStyleAndLayoutForNode(this,
+                                             DocumentUpdateReason::kJavaScript);
+-  return DOMRect::FromRectF(GetBoundingClientRectNoLifecycleUpdate());
++  gfx::RectF rect = GetBoundingClientRectNoLifecycleUpdate();
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.NoiseEnabled()) {
++    double x = rect.x();
++    double y = rect.y();
++    double w = rect.width();
++    double h = rect.height();
++    fp.AdjustClientRect(x, y, w, h);
++    rect = gfx::RectF(x, y, w, h);
++  }
++  return DOMRect::FromRectF(rect);
+ }
+ 
+ DOMRect* Element::GetBoundingClientRectForBinding() {
+diff --git a/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc b/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
+index 09c4ad4..5481247 100644
+--- a/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
++++ b/third_party/blink/renderer/core/html/canvas/html_canvas_element.cc
+@@ -47,6 +47,8 @@
+ #include "build/build_config.h"
+ #include "cc/layers/texture_layer.h"
+ #include "cc/trees/layer_tree_host.h"
++#include "components/cloakbrowser/fingerprint_config.h"
++#include "components/cloakbrowser/prng.h"
+ #include "services/metrics/public/cpp/ukm_recorder.h"
+ #include "services/metrics/public/cpp/ukm_source_id.h"
+ #include "third_party/blink/public/common/features.h"
+@@ -135,6 +137,7 @@
+ #include "third_party/blink/renderer/platform/instrumentation/use_counter.h"
+ #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
+ #include "third_party/blink/renderer/platform/wtf/functional.h"
++#include "third_party/skia/include/core/SkData.h"
+ #include "ui/accessibility/accessibility_features.h"
+ #include "ui/base/resource/resource_scale_factor.h"
+ #include "ui/gfx/geometry/rect_conversions.h"
+@@ -1479,8 +1482,28 @@ String HTMLCanvasElement::ToDataURLInternal(
+ 
+   scoped_refptr<StaticBitmapImage> image_bitmap = Snapshot(source_buffer);
+   if (image_bitmap) {
++    scoped_refptr<StaticBitmapImage> image_for_encoding = image_bitmap;
++    const auto& fp = cloakbrowser::FingerprintConfig::Get();
++    if (fp.IsEnabled() && fp.NoiseEnabled()) {
++      const auto image_info =
++          image_bitmap->PaintImageForCurrentFrame().GetSkImageInfo();
++      if (!image_info.isEmpty() &&
++          image_info.colorType() == kRGBA_8888_SkColorType) {
++        auto pixels = image_bitmap->CopyImageData(image_info, false);
++        const size_t w = static_cast<size_t>(image_info.width());
++        const size_t h = static_cast<size_t>(image_info.height());
++        if (pixels.size() >= w * h * 4) {
++          const uint64_t draw_hash =
++              cloakbrowser::HashBytes(pixels.data(), w * h * 4);
++          fp.ApplyCanvasRgbaNoise(pixels.data(), w, h, draw_hash);
++          image_for_encoding = StaticBitmapImage::Create(
++              SkData::MakeWithCopy(pixels.data(), pixels.size()), image_info,
++              image_bitmap->GetHdrMetadata());
++        }
++      }
++    }
+     std::unique_ptr<ImageDataBuffer> data_buffer =
+-        ImageDataBuffer::Create(image_bitmap);
++        ImageDataBuffer::Create(image_for_encoding);
+     if (!data_buffer)
+       return String("data:,");
+ 
+diff --git a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+index f144efe..c32f025 100644
+--- a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
++++ b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+@@ -43,6 +43,8 @@
+ #include "cc/paint/paint_op_buffer.h"
+ #include "cc/paint/record_paint_canvas.h"
+ #include "cc/paint/skia_paint_canvas.h"
++#include "components/cloakbrowser/fingerprint_config.h"
++#include "components/cloakbrowser/prng.h"
+ #include "components/viz/common/resources/shared_image_format.h"
+ #include "components/viz/common/resources/shared_image_format_utils.h"
+ #include "gpu/GLES2/gl2extchromium.h"
+@@ -1525,6 +1527,17 @@ ImageData* BaseRenderingContext2D::getImageDataInternal(
+     }
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.NoiseEnabled() &&
++      image_data->GetSkColorType() == kRGBA_8888_SkColorType) {
++    auto pixels = image_data->RawByteSpan();
++    if (!pixels.empty()) {
++      const uint64_t draw_hash =
++          cloakbrowser::HashBytes(pixels.data(), pixels.size());
++      fp.ApplyCanvasRgbaNoise(pixels.data(), static_cast<size_t>(sw),
++                              static_cast<size_t>(sh), draw_hash);
++    }
++  }
+   return image_data;
+ }
+ 

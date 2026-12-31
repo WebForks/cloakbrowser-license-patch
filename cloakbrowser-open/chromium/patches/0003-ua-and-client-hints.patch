@@ -1,0 +1,169 @@
+# Patch 0003: Coherent User-Agent, navigator.platform, languages, and Sec-CH-UA*
+# GREASE brand metadata uses Not-A.Brand/24 matching open-personas.json.
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - components/embedder_support/user_agent_utils.cc
+#   - content/browser/client_hints/client_hints.cc
+#   - third_party/blink/renderer/core/frame/navigator_id.cc
+#   - third_party/blink/renderer/core/frame/navigator_language.cc
+# Verification:
+#   - Probe navigator.userAgent, navigator.platform, navigator.languages, and
+#     Sec-CH-UA* request headers; confirm zero HeadlessChrome token and full
+#     brand/platform coherence across Windows, macOS, and Linux personas.
+
+diff --git a/components/embedder_support/user_agent_utils.cc b/components/embedder_support/user_agent_utils.cc
+--- a/components/embedder_support/user_agent_utils.cc
++++ b/components/embedder_support/user_agent_utils.cc
+@@ -25,6 +25,7 @@
+ #include "base/system/sys_info.h"
+ #include "build/branding_buildflags.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/embedder_support/switches.h"
+ #include "components/version_info/version_info.h"
+ #include "net/http/http_util.h"
+@@ -490,6 +491,11 @@ std::string GetUserAgent() {
+     return custom_ua.value();
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return fp.UserAgent();
++  }
++
+   return GetUserAgentInternal();
+ }
+ 
+@@ -658,6 +664,29 @@ blink::UserAgentMetadata GetUserAgentMetadata(bool only_low_entropy_ch) {
+                : metadata;
+   }
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    metadata.brand_version_list = {
++        {"Chromium", fp.MajorVersion()},
++        {"Not-A.Brand", "24"},
++        {fp.Brand(), fp.MajorVersion()},
++    };
++    metadata.brand_full_version_list = {
++        {"Chromium", fp.BrandVersion()},
++        {"Not-A.Brand", "24.0.0.0"},
++        {fp.Brand(), fp.BrandVersion()},
++    };
++    metadata.full_version = fp.BrandVersion();
++    metadata.platform = fp.Platform() == "macos"
++                            ? "macOS"
++                            : (fp.Platform() == "linux" ? "Linux" : "Windows");
++    metadata.platform_version = fp.PlatformVersion();
++    metadata.architecture = fp.Arch();
++    metadata.bitness = fp.Bitness();
++    metadata.mobile = false;
++    return metadata;
++  }
++
+   if (only_low_entropy_ch) {
+     return metadata;
+   }
+diff --git a/content/browser/client_hints/client_hints.cc b/content/browser/client_hints/client_hints.cc
+--- a/content/browser/client_hints/client_hints.cc
++++ b/content/browser/client_hints/client_hints.cc
+@@ -20,6 +20,7 @@
+ #include "base/strings/string_util.h"
+ #include "base/time/time.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "content/browser/devtools/devtools_instrumentation.h"
+ #include "content/browser/preloading/prerender/prerender_host.h"
+ #include "content/browser/renderer_host/frame_tree.h"
+@@ -709,6 +710,41 @@ void UpdateNavigationRequestClientUaHeadersImpl(
+   }
+ 
+   if (!disable_due_to_custom_ua) {
++    const auto& fp = cloakbrowser::FingerprintConfig::Get();
++    if (fp.IsEnabled()) {
++      if (ShouldAddClientHint(data, WebClientHintsType::kUA)) {
++        AddUAHeader(headers, WebClientHintsType::kUA, fp.SecChUa());
++      }
++      if (ShouldAddClientHint(data, WebClientHintsType::kUAMobile)) {
++        AddUAHeader(headers, WebClientHintsType::kUAMobile, "?0");
++      }
++      if (ShouldAddClientHint(data, WebClientHintsType::kUAArch)) {
++        AddUAHeader(headers, WebClientHintsType::kUAArch, fp.SecChUaArch());
++      }
++      if (ShouldAddClientHint(data, WebClientHintsType::kUABitness)) {
++        AddUAHeader(headers, WebClientHintsType::kUABitness,
++                    fp.SecChUaBitness());
++      }
++      if (ShouldAddClientHint(data, WebClientHintsType::kUAFullVersionList)) {
++        AddUAHeader(headers, WebClientHintsType::kUAFullVersionList,
++                    fp.SecChUaFullVersionList());
++      }
++      if (ShouldAddClientHint(data, WebClientHintsType::kUAPlatform)) {
++        AddUAHeader(headers, WebClientHintsType::kUAPlatform,
++                    fp.SecChUaPlatform());
++      }
++      if (ShouldAddClientHint(data, WebClientHintsType::kUAPlatformVersion)) {
++        AddUAHeader(headers, WebClientHintsType::kUAPlatformVersion,
++                    fp.SecChUaPlatformVersion());
++      }
++      if (ShouldAddClientHint(data, WebClientHintsType::kUAFullVersion)) {
++        AddUAHeader(
++            headers, WebClientHintsType::kUAFullVersion,
++            SerializeHeaderString(net::structured_headers::ItemView::string,
++                                  fp.BrandVersion()));
++      }
++      return;
++    }
+     if (!ua_metadata.has_value())
+       ua_metadata = delegate->GetUserAgentMetadata();
+ 
+diff --git a/third_party/blink/renderer/core/frame/navigator_id.cc b/third_party/blink/renderer/core/frame/navigator_id.cc
+--- a/third_party/blink/renderer/core/frame/navigator_id.cc
++++ b/third_party/blink/renderer/core/frame/navigator_id.cc
+@@ -33,6 +33,7 @@
+ 
+ #include "base/feature_list.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
+ 
+@@ -59,6 +60,10 @@ String NavigatorID::appVersion() {
+ }
+ 
+ String NavigatorID::platform() const {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    return String::FromUtf8(fp.NavigatorPlatform());
++  }
+ #if BUILDFLAG(IS_MAC)
+   // Match Safari and Mozilla on Mac x86.
+   return "MacIntel";
+diff --git a/third_party/blink/renderer/core/frame/navigator_language.cc b/third_party/blink/renderer/core/frame/navigator_language.cc
+--- a/third_party/blink/renderer/core/frame/navigator_language.cc
++++ b/third_party/blink/renderer/core/frame/navigator_language.cc
+@@ -4,6 +4,7 @@
+ 
+ #include "third_party/blink/renderer/core/frame/navigator_language.h"
+ 
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "third_party/blink/renderer/core/probe/core_probes.h"
+ #include "third_party/blink/renderer/platform/language.h"
+ #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
+@@ -61,6 +62,16 @@ void NavigatorLanguage::SetLanguagesDirty() {
+ }
+ 
+ void NavigatorLanguage::EnsureUpdatedLanguage() {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    languages_.clear();
++    for (const std::string& lang : fp.Languages()) {
++      languages_.push_back(String::FromUtf8(lang));
++    }
++    languages_dirty_ = false;
++    return;
++  }
++
+   String accept_languages_override;
+   probe::ApplyAcceptLanguageOverride(execution_context_,
+                                      &accept_languages_override);

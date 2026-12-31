@@ -1,0 +1,8 @@
+chrome.orig
+profile-*
+*.out
+*.err
+*.log
+Dockerfile
+.dockerignore
+docker-compose.yml

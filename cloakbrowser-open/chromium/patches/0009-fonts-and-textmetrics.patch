@@ -1,0 +1,75 @@
+# Patch 0009: Platform font allowlist and Canvas measureText platform metric shaping
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - third_party/blink/renderer/platform/fonts/font_cache.cc
+#   - third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+#   - third_party/blink/renderer/core/html/canvas/text_metrics.h
+# Verification:
+#   - document.fonts.check() rejects non-persona host font families (e.g. Linux
+#     fonts under a Windows persona) while preserving native behavior when no
+#     fingerprint flags are set; measureText() applies platform metric shaping.
+
+diff --git a/third_party/blink/renderer/core/html/canvas/text_metrics.h b/third_party/blink/renderer/core/html/canvas/text_metrics.h
+index 7f1af20..03d76d3 100644
+--- a/third_party/blink/renderer/core/html/canvas/text_metrics.h
++++ b/third_party/blink/renderer/core/html/canvas/text_metrics.h
+@@ -65,6 +65,7 @@ class CORE_EXPORT TextMetrics final : public ScriptWrappable {
+               const SimpleFontData* font_data);
+ 
+   double width() const { return width_; }
++  void SetWidthForFingerprint(double width) { width_ = width; }
+   double actualBoundingBoxLeft() const { return actual_bounding_box_left_; }
+   double actualBoundingBoxRight() const { return actual_bounding_box_right_; }
+   double fontBoundingBoxAscent() const { return font_bounding_box_ascent_; }
+diff --git a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+index c32f025..45ab750 100644
+--- a/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
++++ b/third_party/blink/renderer/modules/canvas/canvas2d/base_rendering_context_2d.cc
+@@ -2270,6 +2270,19 @@ void BaseRenderingContext2D::DrawTextInternal(
+ TextMetrics* BaseRenderingContext2D::measureText(const String& text) {
+   TextMetrics* text_metrics = MakeGarbageCollected<TextMetrics>(*shapeText(text));
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    double width = text_metrics->width();
++    const std::string primary_family =
++        text_metrics->GetFont()
++            ->GetFontDescription()
++            .Family()
++            .FamilyName()
++            .Utf8();
++    fp.AdjustTextMetric(primary_family, text.Utf8(), width);
++    text_metrics->SetWidthForFingerprint(width);
++  }
++
+   // Scale text metrics if enabled
+   if (RuntimeEnabledFeatures::FingerprintingCanvasMeasureTextNoiseEnabled()) {
+     if (HostAsOffscreenCanvas()) {
+diff --git a/third_party/blink/renderer/platform/fonts/font_cache.cc b/third_party/blink/renderer/platform/fonts/font_cache.cc
+index 36cc5f5..b0973f1 100644
+--- a/third_party/blink/renderer/platform/fonts/font_cache.cc
++++ b/third_party/blink/renderer/platform/fonts/font_cache.cc
+@@ -45,6 +45,7 @@
+ #include "base/trace_event/process_memory_dump.h"
+ #include "base/trace_event/trace_event.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "skia/ext/font_utils.h"
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/public/platform/platform.h"
+@@ -159,6 +160,15 @@ const FontPlatformData* FontCache::GetFontPlatformData(
+     AlternateFontName alternate_font_name) {
+   TRACE_EVENT0("fonts", "FontCache::GetFontPlatformData");
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() &&
++      creation_params.CreationType() == FontFaceCreationType::kFamily) {
++    const AtomicString& family = creation_params.Family();
++    if (!family.empty() && !fp.IsFontAllowed(family.Utf8())) {
++      return nullptr;
++    }
++  }
++
+ #if !BUILDFLAG(IS_MAC)
+   if (creation_params.CreationType() == FontFaceCreationType::kFamily &&
+       creation_params.Family() == font_family_names::kSystemUi) {

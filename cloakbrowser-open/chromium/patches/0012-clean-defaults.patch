@@ -1,0 +1,81 @@
+# Patch 0012: Clean offline defaults (no remote spellcheck, component pings, or sync)
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc
+#   - components/component_updater/component_updater_service.cc
+#   - chrome/browser/sync/sync_service_factory.cc
+# Verification:
+#   - Fresh browser launch emits zero background dictionary downloads,
+#     component-updater beacons, or sync calls.
+
+diff --git a/chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc b/chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc
+index 390a70f..cd1c2aa 100644
+--- a/chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc
++++ b/chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc
+@@ -26,6 +26,7 @@
+ #include "build/build_config.h"
+ #include "chrome/browser/spellchecker/spellcheck_service.h"
+ #include "chrome/common/chrome_paths.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/spellcheck/browser/spellcheck_platform.h"
+ #include "components/spellcheck/common/spellcheck_common.h"
+ #include "components/spellcheck/common/spellcheck_features.h"
+@@ -376,6 +377,12 @@ void SpellcheckHunspellDictionary::InitializeDictionaryLocationComplete(
+     }
+ 
+     if (browser_context_) {
++      // Avoid unsolicited remote dictionary fetches in clean-room builds.
++      if (cloakbrowser::FingerprintConfig::Get().IsEnabled()) {
++        InformListenersOfDownloadFailure();
++        InformListenersOfInitialization();
++        return;
++      }
+       // Download from the UI thread to check that |browser_context_| is
+       // still valid.
+       DownloadDictionary(GetDictionaryURL());
+diff --git a/chrome/browser/sync/sync_service_factory.cc b/chrome/browser/sync/sync_service_factory.cc
+index f84ed6e..f9f1a34 100644
+--- a/chrome/browser/sync/sync_service_factory.cc
++++ b/chrome/browser/sync/sync_service_factory.cc
+@@ -73,6 +73,7 @@
+ #include "components/autofill/core/browser/data_manager/personal_data_manager.h"
+ #include "components/autofill/core/browser/webdata/autofill_webdata_service.h"
+ #include "components/browser_sync/common_controller_builder.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/collaboration/public/collaboration_service.h"
+ #include "components/omnibox/common/omnibox_features.h"
+ #include "components/password_manager/core/browser/sharing/password_receiver_service.h"
+@@ -424,6 +425,9 @@ syncer::SyncService* SyncServiceFactory::GetForProfile(Profile* profile) {
+   if (!syncer::IsSyncAllowedByFlag()) {
+     return nullptr;
+   }
++  if (cloakbrowser::FingerprintConfig::Get().IsEnabled()) {
++    return nullptr;
++  }
+ 
+   return static_cast<syncer::SyncService*>(
+       GetInstance()->GetServiceForBrowserContext(profile, /*create=*/true));
+diff --git a/components/component_updater/component_updater_service.cc b/components/component_updater/component_updater_service.cc
+index cfc5df6..b852028 100644
+--- a/components/component_updater/component_updater_service.cc
++++ b/components/component_updater/component_updater_service.cc
+@@ -28,6 +28,7 @@
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/time/time.h"
+ #include "base/timer/timer.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/component_updater/component_installer.h"
+ #include "components/component_updater/component_updater_service_internal.h"
+ #include "components/component_updater/component_updater_utils.h"
+@@ -179,6 +180,11 @@ base::Version CrxUpdateService::GetMaxPreviousProductVersion(
+ 
+ void CrxUpdateService::Start() {
+   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
++  if (cloakbrowser::FingerprintConfig::Get().IsEnabled()) {
++    // Keep component update pings disabled in clean-room fingerprint sessions.
++    VLOG(1) << "CrxUpdateService update checks are disabled";
++    return;
++  }
+   if (update_checks_disabled_) {
+     VLOG(1) << "CrxUpdateService update checks are disabled";
+     return;

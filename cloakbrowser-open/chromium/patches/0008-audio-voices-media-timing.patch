@@ -1,0 +1,277 @@
+# Patch 0008: OfflineAudioContext calibration, SpeechSynthesis voices, MediaDevices, first-call timing
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
+#   - third_party/blink/renderer/modules/speech/speech_synthesis.cc
+#   - third_party/blink/renderer/modules/mediastream/media_devices.cc
+#   - third_party/blink/renderer/modules/webcodecs/video_encoder.cc
+#   - third_party/blink/renderer/modules/webgpu/gpu.cc
+# Verification:
+#   - OfflineAudioContext hash varies deterministically by seed;
+#     speechSynthesis.getVoices() reflects platform voice catalog;
+#     navigator.mediaDevices.enumerateDevices() returns coherent device IDs;
+#     first call to VideoEncoder.isConfigSupported / navigator.gpu.requestAdapter
+#     applies one-shot cold-start delay.
+
+diff --git a/third_party/blink/renderer/modules/mediastream/media_devices.cc b/third_party/blink/renderer/modules/mediastream/media_devices.cc
+index 55281de..48fff67 100644
+--- a/third_party/blink/renderer/modules/mediastream/media_devices.cc
++++ b/third_party/blink/renderer/modules/mediastream/media_devices.cc
+@@ -14,6 +14,7 @@
+ #include "base/strings/stringprintf.h"
+ #include "base/uuid.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "media/base/media_permission.h"
+ #include "mojo/public/cpp/bindings/remote.h"
+ #include "services/network/public/mojom/permissions_policy/permissions_policy_feature.mojom-blink.h"
+@@ -1458,39 +1459,84 @@ void MediaDevices::DevicesEnumerated(
+ 
+   MediaDeviceInfoVector media_devices;
+   bool result_contains_nonempty_input_device_ids = false;
+-  for (wtf_size_t i = 0;
+-       i < static_cast<wtf_size_t>(
+-               mojom::blink::MediaDeviceType::kNumMediaDeviceTypes);
+-       ++i) {
+-    for (wtf_size_t j = 0; j < enumeration[i].size(); ++j) {
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    bool expose_labels = false;
++    for (wtf_size_t i = 0;
++         i < static_cast<wtf_size_t>(
++                 mojom::blink::MediaDeviceType::kNumMediaDeviceTypes);
++         ++i) {
++      if (i != static_cast<wtf_size_t>(
++                   mojom::blink::MediaDeviceType::kMediaAudioInput) &&
++          i != static_cast<wtf_size_t>(
++                   mojom::blink::MediaDeviceType::kMediaVideoInput)) {
++        continue;
++      }
++      for (const WebMediaDeviceInfo& device_info : enumeration[i]) {
++        if (!device_info.label.empty()) {
++          expose_labels = true;
++          break;
++        }
++      }
++    }
++    for (const auto& dev : fp.MediaDevices()) {
+       mojom::blink::MediaDeviceType device_type =
+-          static_cast<mojom::blink::MediaDeviceType>(i);
+-      WebMediaDeviceInfo device_info = enumeration[i][j];
+-      String device_label = String::FromUtf8(device_info.label);
++          dev.kind == "videoinput"
++              ? mojom::blink::MediaDeviceType::kMediaVideoInput
++              : (dev.kind == "audiooutput"
++                     ? mojom::blink::MediaDeviceType::kMediaAudioOutput
++                     : mojom::blink::MediaDeviceType::kMediaAudioInput);
++      const String device_label =
++          expose_labels ? String::FromUtf8(dev.label) : String("");
+       if (device_type == mojom::blink::MediaDeviceType::kMediaAudioInput ||
+           device_type == mojom::blink::MediaDeviceType::kMediaVideoInput) {
+-        if (!device_info.device_id.empty()) {
++        if (!dev.device_id.empty()) {
+           result_contains_nonempty_input_device_ids = true;
+         }
+-        InputDeviceInfo* input_device_info =
+-            MakeGarbageCollected<InputDeviceInfo>(
+-                String::FromUtf8(device_info.device_id), device_label,
+-                String::FromUtf8(device_info.group_id), device_type);
+-        if (device_type == mojom::blink::MediaDeviceType::kMediaVideoInput &&
+-            !video_input_capabilities.empty()) {
+-          input_device_info->SetVideoInputCapabilities(
+-              std::move(video_input_capabilities[j]));
+-        }
+-        if (device_type == mojom::blink::MediaDeviceType::kMediaAudioInput &&
+-            !audio_input_capabilities.empty()) {
+-          input_device_info->SetAudioInputCapabilities(
+-              std::move(audio_input_capabilities[j]));
+-        }
+-        media_devices.push_back(input_device_info);
++        media_devices.push_back(MakeGarbageCollected<InputDeviceInfo>(
++            String::FromUtf8(dev.device_id), device_label,
++            String::FromUtf8(dev.group_id), device_type));
+       } else {
+         media_devices.push_back(MakeGarbageCollected<MediaDeviceInfo>(
+-            String::FromUtf8(device_info.device_id), device_label,
+-            String::FromUtf8(device_info.group_id), device_type));
++            String::FromUtf8(dev.device_id), device_label,
++            String::FromUtf8(dev.group_id), device_type));
++      }
++    }
++  } else {
++    for (wtf_size_t i = 0;
++         i < static_cast<wtf_size_t>(
++                 mojom::blink::MediaDeviceType::kNumMediaDeviceTypes);
++         ++i) {
++      for (wtf_size_t j = 0; j < enumeration[i].size(); ++j) {
++        mojom::blink::MediaDeviceType device_type =
++            static_cast<mojom::blink::MediaDeviceType>(i);
++        WebMediaDeviceInfo device_info = enumeration[i][j];
++        String device_label = String::FromUtf8(device_info.label);
++        if (device_type == mojom::blink::MediaDeviceType::kMediaAudioInput ||
++            device_type == mojom::blink::MediaDeviceType::kMediaVideoInput) {
++          if (!device_info.device_id.empty()) {
++            result_contains_nonempty_input_device_ids = true;
++          }
++          InputDeviceInfo* input_device_info =
++              MakeGarbageCollected<InputDeviceInfo>(
++                  String::FromUtf8(device_info.device_id), device_label,
++                  String::FromUtf8(device_info.group_id), device_type);
++          if (device_type == mojom::blink::MediaDeviceType::kMediaVideoInput &&
++              !video_input_capabilities.empty()) {
++            input_device_info->SetVideoInputCapabilities(
++                std::move(video_input_capabilities[j]));
++          }
++          if (device_type == mojom::blink::MediaDeviceType::kMediaAudioInput &&
++              !audio_input_capabilities.empty()) {
++            input_device_info->SetAudioInputCapabilities(
++                std::move(audio_input_capabilities[j]));
++          }
++          media_devices.push_back(input_device_info);
++        } else {
++          media_devices.push_back(MakeGarbageCollected<MediaDeviceInfo>(
++              String::FromUtf8(device_info.device_id), device_label,
++              String::FromUtf8(device_info.group_id), device_type));
++        }
+       }
+     }
+   }
+diff --git a/third_party/blink/renderer/modules/speech/speech_synthesis.cc b/third_party/blink/renderer/modules/speech/speech_synthesis.cc
+index 6c5b40a..227eeb4 100644
+--- a/third_party/blink/renderer/modules/speech/speech_synthesis.cc
++++ b/third_party/blink/renderer/modules/speech/speech_synthesis.cc
+@@ -28,6 +28,7 @@
+ #include <tuple>
+ 
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "third_party/blink/public/common/thread_safe_browser_interface_broker_proxy.h"
+ #include "third_party/blink/public/platform/browser_interface_broker_proxy.h"
+ #include "third_party/blink/public/platform/platform.h"
+@@ -95,6 +96,21 @@ void SpeechSynthesis::OnSetVoiceList(
+ const HeapVector<Member<SpeechSynthesisVoice>>& SpeechSynthesis::getVoices() {
+   // Kick off initialization here to ensure voice list gets populated.
+   std::ignore = TryEnsureMojomSynthesis();
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled() && fp.SapiVoicesEnabled()) {
++    voice_list_.clear();
++    const auto voices = fp.SpeechVoices();
++    for (size_t i = 0; i < voices.size(); ++i) {
++      auto mojom_voice = mojom::blink::SpeechSynthesisVoice::New();
++      mojom_voice->voice_uri = String::FromUtf8(voices[i].name);
++      mojom_voice->name = String::FromUtf8(voices[i].name);
++      mojom_voice->lang = String::FromUtf8(voices[i].lang);
++      mojom_voice->is_local_service = voices[i].local_service;
++      mojom_voice->is_default = (i == 0);
++      voice_list_.push_back(
++          MakeGarbageCollected<SpeechSynthesisVoice>(std::move(mojom_voice)));
++    }
++  }
+   return voice_list_;
+ }
+ 
+diff --git a/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc b/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
+index 3200c45..39a92ce 100644
+--- a/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
++++ b/third_party/blink/renderer/modules/webaudio/offline_audio_context.cc
+@@ -30,6 +30,7 @@
+ #include "base/metrics/histogram_functions.h"
+ #include "base/metrics/histogram_macros.h"
+ #include "base/numerics/safe_conversions.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "media/base/audio_glitch_info.h"
+ #include "third_party/blink/public/platform/platform.h"
+ #include "third_party/blink/renderer/bindings/core/v8/script_promise_resolver.h"
+@@ -577,6 +578,15 @@ void OfflineAudioContext::OnChunkRendered() {
+   Member<AudioBuffer> rendered_buffer = pending_render_targets_.front();
+ 
+   CHECK(rendered_buffer);
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    for (unsigned ch = 0; ch < rendered_buffer->numberOfChannels(); ++ch) {
++      NotShared<DOMFloat32Array> data = rendered_buffer->getChannelData(ch);
++      if (data && data->Data()) {
++        fp.AdjustAudioBuffer(data->Data(), data->length());
++      }
++    }
++  }
+   // Keep the target queued across `Resolve()` so synchronous thenable getters
+   // can enqueue more chunks without starting a duplicate render.
+   resolver->Resolve(rendered_buffer.Get());
+diff --git a/third_party/blink/renderer/modules/webcodecs/video_encoder.cc b/third_party/blink/renderer/modules/webcodecs/video_encoder.cc
+index c7eb7d8..f804ad6 100644
+--- a/third_party/blink/renderer/modules/webcodecs/video_encoder.cc
++++ b/third_party/blink/renderer/modules/webcodecs/video_encoder.cc
+@@ -21,6 +21,7 @@
+ #include "base/time/time.h"
+ #include "base/trace_event/common/trace_event_common.h"
+ #include "base/trace_event/trace_event.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/viz/common/gpu/raster_context_provider.h"
+ #include "gpu/GLES2/gl2extchromium.h"
+ #include "gpu/command_buffer/client/raster_interface.h"
+@@ -1828,6 +1829,27 @@ void FindAnySupported(
+       break;
+     }
+   }
++  const int delay_ms = cloakbrowser::FingerprintConfig::Get().FirstCallDelayMs(
++      cloakbrowser::FirstCallKind::kWebCodecsVideoEncoder);
++  if (delay_ms > 0 && result) {
++    ScriptState* script_state = resolver->GetScriptState();
++    ExecutionContext* execution_context =
++        script_state ? ExecutionContext::From(script_state) : nullptr;
++    if (execution_context) {
++      execution_context->GetTaskRunner(TaskType::kInternalMedia)
++          ->PostDelayedTask(
++              FROM_HERE,
++              ConvertToBaseOnceCallback(CrossThreadBindOnce(
++                  [](ScriptPromiseResolver<VideoEncoderSupport>* pending,
++                     VideoEncoderSupport* supported) {
++                    pending->Resolve(supported);
++                  },
++                  MakeUnwrappingCrossThreadHandle(resolver),
++                  MakeUnwrappingCrossThreadHandle(result))),
++              base::Milliseconds(delay_ms));
++      return;
++    }
++  }
+   resolver->Resolve(result);
+ }
+ 
+diff --git a/third_party/blink/renderer/modules/webgpu/gpu.cc b/third_party/blink/renderer/modules/webgpu/gpu.cc
+index 74daeb1..060a82d 100644
+--- a/third_party/blink/renderer/modules/webgpu/gpu.cc
++++ b/third_party/blink/renderer/modules/webgpu/gpu.cc
+@@ -7,9 +7,12 @@
+ #include <utility>
+ 
+ #include "base/feature_list.h"
++#include "base/location.h"
+ #include "base/metrics/histogram_macros.h"
+ #include "base/notreached.h"
+ #include "base/synchronization/waitable_event.h"
++#include "base/time/time.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "gpu/command_buffer/client/webgpu_interface.h"
+ #include "gpu/config/gpu_finch_features.h"
+ #include "mojo/public/cpp/bindings/remote.h"
+@@ -392,6 +395,19 @@ ScriptPromise<IDLNullable<GPUAdapter>> GPU::requestAdapter(
+       MakeGarbageCollected<ScriptPromiseResolver<IDLNullable<GPUAdapter>>>(
+           script_state);
+   auto promise = resolver->Promise();
++  const int delay_ms = cloakbrowser::FingerprintConfig::Get().FirstCallDelayMs(
++      cloakbrowser::FirstCallKind::kWebGpuAdapter);
++  if (delay_ms > 0) {
++    ExecutionContext::From(script_state)
++        ->GetTaskRunner(TaskType::kWebGPU)
++        ->PostDelayedTask(
++            FROM_HERE,
++            BindOnce(&GPU::RequestAdapterImpl, WrapPersistent(this),
++                     WrapPersistent(script_state), WrapPersistent(options),
++                     WrapPersistent(resolver)),
++            base::Milliseconds(delay_ms));
++    return promise;
++  }
+   RequestAdapterImpl(script_state, options, resolver);
+   return promise;
+ }

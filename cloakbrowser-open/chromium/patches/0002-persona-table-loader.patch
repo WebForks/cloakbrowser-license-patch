@@ -1,0 +1,119 @@
+# Patch 0002: Open JSON persona table loader and GPU/utility switch forwarding
+# Target: ungoogled-chromium 159.0.8154.58
+# Files:
+#   - chrome/browser/chrome_browser_main.cc
+#   - content/browser/gpu/gpu_process_host.cc
+#   - content/browser/service_host/utility_process_host.cc
+# Verification:
+#   - Passing --fingerprint-tables=/path/to/open-personas.json loads external
+#     persona tables without encryption or network access; omitting the flag
+#     loads adjacent open-personas.json if present or BuiltinDefaults().
+
+diff --git a/chrome/browser/chrome_browser_main.cc b/chrome/browser/chrome_browser_main.cc
+--- a/chrome/browser/chrome_browser_main.cc
++++ b/chrome/browser/chrome_browser_main.cc
+@@ -4,6 +4,7 @@
+ 
+ #include "chrome/browser/chrome_browser_main.h"
+ 
++#include <map>
+ #include <memory>
+ #include <string>
+ #include <string_view>
+@@ -94,6 +95,9 @@
+ #include "chrome/common/profiler/thread_profiler_configuration.h"
+ #include "chrome/grit/branded_strings.h"
+ #include "chrome/installer/util/google_update_settings.h"
++#include "components/cloakbrowser/fingerprint_config.h"
++#include "components/cloakbrowser/persona_tables.h"
++#include "components/cloakbrowser/switches.h"
+ #include "components/color/color_mixers.h"
+ #include "components/device_event_log/device_event_log.h"
+ #include "components/embedder_support/origin_trials/component_updater_utils.h"
+@@ -1287,6 +1291,36 @@ int ChromeBrowserMainParts::ApplyFirstRunPrefs() {
+ int ChromeBrowserMainParts::PreCreateThreadsImpl() {
+   TRACE_EVENT0("startup", "ChromeBrowserMainParts::PreCreateThreadsImpl");
+ 
++  {
++    const base::CommandLine& cmd = *base::CommandLine::ForCurrentProcess();
++    std::map<std::string, std::string> fp_switches;
++    for (const char* name : cloakbrowser::switches::AllSwitchNames()) {
++      if (cmd.HasSwitch(name)) {
++        std::string val = cmd.GetSwitchValueASCII(name);
++        fp_switches[name] = val.empty() ? "1" : val;
++      }
++    }
++    if (!fp_switches.empty()) {
++      cloakbrowser::PersonaTables tables =
++          cloakbrowser::PersonaTables::BuiltinDefaults();
++      std::string table_path =
++          cmd.GetSwitchValueASCII(cloakbrowser::switches::kFingerprintTables);
++      if (table_path.empty()) {
++        base::FilePath exe_dir;
++        if (base::PathService::Get(base::DIR_EXE, &exe_dir)) {
++          table_path = exe_dir.AppendASCII("open-personas.json").AsUTF8Unsafe();
++        }
++      }
++      cloakbrowser::PersonaTables loaded;
++      if (!table_path.empty() &&
++          cloakbrowser::PersonaTables::LoadFromFile(table_path, &loaded)) {
++        tables = std::move(loaded);
++        fp_switches[cloakbrowser::switches::kFingerprintTables] = table_path;
++      }
++      cloakbrowser::FingerprintConfig::Initialize(fp_switches, tables);
++    }
++  }
++
+   if (startup_data_->chrome_feature_list_creator()->actual_locale().empty()) {
+     ShowMissingLocaleMessageBox();
+     return CHROME_RESULT_CODE_MISSING_DATA;
+diff --git a/content/browser/gpu/gpu_process_host.cc b/content/browser/gpu/gpu_process_host.cc
+--- a/content/browser/gpu/gpu_process_host.cc
++++ b/content/browser/gpu/gpu_process_host.cc
+@@ -34,6 +34,7 @@
+ #include "base/trace_event/trace_event.h"
+ #include "build/build_config.h"
+ #include "cc/base/switches.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/discardable_memory/service/discardable_shared_memory_manager.h"
+ #include "components/tracing/common/tracing_switches.h"
+ #include "components/viz/common/features.h"
+@@ -1400,6 +1401,13 @@ bool GpuProcessHost::LaunchGpuProcess() {
+   gpu::GpuDriverBugList::AppendAllWorkarounds(&gpu_workarounds);
+   cmd_line->CopySwitchesFrom(browser_command_line, gpu_workarounds);
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    for (const auto& [name, value] : fp.SerializeChildSwitches()) {
++      cmd_line->AppendSwitchASCII(name, value);
++    }
++  }
++
+   // Because AppendExtraCommandLineSwitches is called here, we should call
+   // LaunchWithoutExtraCommandLineSwitches() instead of Launch for gpu process
+   // launch below.
+diff --git a/content/browser/service_host/utility_process_host.cc b/content/browser/service_host/utility_process_host.cc
+--- a/content/browser/service_host/utility_process_host.cc
++++ b/content/browser/service_host/utility_process_host.cc
+@@ -21,6 +21,7 @@
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/threading/thread.h"
+ #include "build/build_config.h"
++#include "components/cloakbrowser/fingerprint_config.h"
+ #include "components/network_session_configurator/common/network_switches.h"
+ #include "components/services/storage/public/mojom/storage_service.mojom.h"
+ #include "components/vrp_flags/buildflags.h"
+@@ -502,6 +503,13 @@ bool UtilityProcessHost::StartProcess() {
+   network_session_configurator::CopyNetworkSwitches(browser_command_line,
+                                                     cmd_line.get());
+ 
++  const auto& fp = cloakbrowser::FingerprintConfig::Get();
++  if (fp.IsEnabled()) {
++    for (const auto& [name, value] : fp.SerializeChildSwitches()) {
++      cmd_line->AppendSwitchASCII(name, value);
++    }
++  }
++
+   // |overrides| combines pref/policy + cmdline switch in the browser process.
+   // For renderer and utility (e.g. NetworkService) processes the switch is the
+   // only available source, so below the combined (pref/policy + cmdline)

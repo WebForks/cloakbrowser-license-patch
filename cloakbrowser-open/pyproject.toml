@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloakbrowser-open"
+version = "0.3.0"
+description = "Clean-room open-source offline patch, persona-table decryptor, hardener, and verifier for CloakBrowser 159"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "cloakbrowser-open contributors" }]
+keywords = ["chromium", "stealth", "fingerprinting", "open-source", "clean-room"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+probe = ["websockets>=12"]
+humanize = ["websockets>=12"]
+geoip = ["geoip2>=4"]
+
+[project.scripts]
+cloakbrowser-open = "cloakbrowser_open.cli:main"
+
+[tool.setuptools]
+packages = ["cloakbrowser_open"]
+
+[tool.setuptools.package-data]
+cloakbrowser_open = ["data/*.json", "data/*.s", "data/*.html"]

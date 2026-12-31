@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloakBrowser Open — Local Profile &amp; Session Manager</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-elev: #121821;
+      --bg-card: #161e29;
+      --bg-input: #0e141c;
+      --bg-hover: #1d2736;
+      --border: #263244;
+      --border-strong: #37475f;
+      --text: #e6edf3;
+      --text-muted: #8b9bb4;
+      --text-dim: #63738b;
+      --accent: #4c9aff;
+      --accent-hover: #6cb0ff;
+      --accent-bg: rgba(76, 154, 255, 0.14);
+      --ok: #3fb950;
+      --ok-bg: rgba(63, 185, 80, 0.14);
+      --warn: #d29922;
+      --warn-bg: rgba(210, 153, 34, 0.14);
+      --danger: #f85149;
+      --danger-bg: rgba(248, 81, 73, 0.14);
+      --purple: #a371f7;
+      --purple-bg: rgba(163, 113, 247, 0.14);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-weight: 500;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent-hover);
+      border-color: rgba(76, 154, 255, 0.35);
+    }
+
+    .nav-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .nav-btn.active .nav-badge {
+      background: rgba(76, 154, 255, 0.22);
+      border-color: rgba(76, 154, 255, 0.45);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .status-kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .status-kv code {
+      font-family: var(--font-mono);
+      color: var(--text);
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 24px 28px 40px;
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      word-break: break-word;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s, border-color 0.14s, opacity 0.14s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: #4f6485;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #08111e;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: var(--ok-bg);
+      border-color: rgba(63, 185, 80, 0.45);
+      color: #6ee787;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: rgba(63, 185, 80, 0.24);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: rgba(248, 81, 73, 0.45);
+      color: #ff8c85;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(248, 81, 73, 0.24);
+    }
+
+    .btn-warn {
+      background: var(--warn-bg);
+      border-color: rgba(210, 153, 34, 0.45);
+      color: #f0c45c;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      border-color: rgba(63, 185, 80, 0.4);
+      color: #6ee787;
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      border-color: rgba(210, 153, 34, 0.4);
+      color: #f0c45c;
+    }
+
+    .pill-danger {
+      background: var(--danger-bg);
+      border-color: rgba(248, 81, 73, 0.4);
+      color: #ff8c85;
+    }
+
+    .pill-accent {
+      background: var(--accent-bg);
+      border-color: rgba(76, 154, 255, 0.4);
+      color: #8cc2ff;
+    }
+
+    .pill-purple {
+      background: var(--purple-bg);
+      border-color: rgba(163, 113, 247, 0.4);
+      color: #cca7ff;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.14s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .checkbox-label input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+    }
+
+    .form-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section-title:first-child {
+      margin-top: 0;
+    }
+
+    /* Profile List */
+    .search-bar {
+      width: 240px;
+    }
+
+    .profile-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.14s;
+    }
+
+    .profile-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .profile-card.running {
+      border-color: rgba(63, 185, 80, 0.5);
+    }
+
+    .profile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .profile-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .profile-slug {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .profile-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .profile-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-family: var(--font-mono);
+    }
+
+    .profile-meta-line {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      word-break: break-all;
+    }
+
+    /* Code / JSON Output */
+    pre.code-block {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin: 0;
+      overflow-x: auto;
+      max-height: 460px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: #c9d8eb;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .indicators-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .indicator {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .indicator-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .indicator-val {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elev);
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Toasts */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 200;
+      max-width: 380px;
+    }
+
+    .toast {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.ok { border-left-color: var(--ok); }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.warn { border-left-color: var(--warn); }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .sidebar-footer {
+        display: none;
+      }
+      .main {
+        padding: 18px 14px 32px;
+      }
+      .profile-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">CB</div>
+        <div>
+          <div class="brand-title">CloakBrowser Open</div>
+          <div class="brand-sub" id="sidebar-version">local manager</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="sidebar-nav">
+        <button class="nav-btn active" data-tab="profiles">
+          <span>Profiles</span>
+          <span class="nav-badge" id="badge-profiles">0</span>
+        </button>
+        <button class="nav-btn" data-tab="sessions">
+          <span>Active Sessions</span>
+          <span class="nav-badge" id="badge-sessions">0</span>
+        </button>
+        <button class="nav-btn" data-tab="binary">
+          <span>Binary &amp; Patch</span>
+          <span class="nav-badge" id="badge-binary">?</span>
+        </button>
+        <button class="nav-btn" data-tab="probe">
+          <span>Fingerprint Probe</span>
+          <span class="nav-badge">CDP</span>
+        </button>
+        <button class="nav-btn" data-tab="geoip">
+          <span>GeoIP</span>
+          <span class="nav-badge">MMDB</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-kv">
+          <span>Mode</span>
+          <code>100% offline</code>
+        </div>
+        <div class="status-kv">
+          <span>Bind</span>
+          <code id="sidebar-bind">127.0.0.1</code>
+        </div>
+        <div class="status-kv">
+          <span>Profiles dir</span>
+          <code id="sidebar-profiles-dir" title="">-</code>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- PROFILES TAB -->
+      <section class="panel active" id="tab-profiles">
+        <div class="page-header">
+          <div>
+            <h1>Profiles</h1>
+            <p>Isolated Chromium user-data directories with persisted 5-digit fingerprint seeds and deterministic personas.</p>
+          </div>
+          <div class="header-actions">
+            <input type="text" id="profile-search" class="search-bar" placeholder="Filter by name, slug, platform...">
+            <button class="btn" id="btn-refresh-profiles">Refresh</button>
+            <button class="btn btn-primary" id="btn-new-profile">+ New Profile</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Profiles</div>
+            <div class="stat-value" id="stat-profiles">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active Sessions</div>
+            <div class="stat-value" id="stat-sessions">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Binary Patch State</div>
+            <div class="stat-value" id="stat-binary-state">unconfigured</div>
+            <div class="stat-sub" id="stat-binary-path"></div>
+          </div>
+        </div>
+
+        <div id="profiles-container" class="profile-list"></div>
+      </section>
+
+      <!-- ACTIVE SESSIONS TAB -->
+      <section class="panel" id="tab-sessions">
+        <div class="page-header">
+          <div>
+            <h1>Active Sessions</h1>
+            <p>Running Chromium child processes supervised by this local manager, with live CDP target discovery.</p>
+          </div>
+          <div class="header-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" id="sessions-autorefresh" checked>
+              Auto-refresh (4s)
+            </label>
+            <button class="btn" id="btn-refresh-sessions">Refresh</button>
+          </div>
+        </div>
+        <div id="sessions-container"></div>
+      </section>
+
+      <!-- BINARY & PATCH TAB -->
+      <section class="panel" id="tab-binary">
+        <div class="page-header">
+          <div>
+            <h1>Binary &amp; Patch</h1>
+            <p>Inspect, apply, or revert the offline 3-edit CloakBrowser 159 patch, and verify <code>Sec-CloakBrowser</code> suppression.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Binary Target</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="binary-path-input">Chromium Binary Path</label>
+              <input type="text" id="binary-path-input" placeholder="/path/to/chrome">
+            </div>
+          </div>
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="binary-force-chk">
+              Force patch on full-file SHA-256 mismatch (only when edit sites match)
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="binary-save-chk" checked>
+              Save path as default for this session
+            </label>
+          </div>
+          <div class="header-actions" style="margin-top: 8px;">
+            <button class="btn btn-primary" id="btn-binary-inspect">Inspect Status</button>
+            <button class="btn btn-success" id="btn-binary-patch">Apply Patch</button>
+            <button class="btn btn-warn" id="btn-binary-revert">Revert to .orig</button>
+            <button class="btn" id="btn-binary-throttle">Check Throttle Header</button>
+          </div>
+        </div>
+
+        <div class="card" id="binary-result-card" style="display: none;">
+          <div class="card-title">
+            <span>Inspection Result</span>
+            <span id="binary-state-pill" class="pill">-</span>
+          </div>
+          <div class="indicators-grid" id="binary-indicators"></div>
+          <pre class="code-block" id="binary-json"></pre>
+        </div>
+
+        <div class="card" id="throttle-result-card" style="display: none;">
+          <div class="card-title">
+            <span>Sec-CloakBrowser Header Verification</span>
+            <span id="throttle-pill" class="pill">-</span>
+          </div>
+          <pre class="code-block" id="throttle-json"></pre>
+        </div>
+      </section>
+
+      <!-- FINGERPRINT PROBE TAB -->
+      <section class="panel" id="tab-probe">
+        <div class="page-header">
+          <div>
+            <h1>Fingerprint Probe</h1>
+            <p>Launch the binary in an ephemeral profile and inspect live WebGL, WebGPU, Voices, webdriver, and stealth indicators over CDP.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Probe Configuration</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="probe-binary">Binary Path</label>
+              <input type="text" id="probe-binary" placeholder="/path/to/chrome">
+            </div>
+            <div class="field">
+              <label for="probe-seed">Fingerprint Seed</label>
+              <input type="text" id="probe-seed" value="42424">
+            </div>
+            <div class="field">
+              <label for="probe-platform">Platform</label>
+              <select id="probe-platform">
+                <option value="windows">windows</option>
+                <option value="macos">macos</option>
+                <option value="linux">linux</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="probe-extra-args">Extra Chromium Arguments (one per line)</label>
+              <textarea id="probe-extra-args" placeholder="--fingerprint-timezone=America/New_York"></textarea>
+            </div>
+          </div>
+          <div class="header-actions" style="margin-top: 12px;">
+            <button class="btn btn-primary" id="btn-run-probe">Run Fingerprint Probe</button>
+            <button class="btn" id="btn-probe-random-seed">Random Seed</button>
+            <button class="btn" id="btn-probe-throttle">Verify Sec-CloakBrowser</button>
+          </div>
+        </div>
+
+        <div class="card" id="probe-output-card" style="display: none;">
+          <div class="card-title">
+            <span>Stealth Indicators</span>
+            <button class="btn btn-sm" id="btn-copy-probe">Copy JSON</button>
+          </div>
+          <div class="indicators-grid" id="probe-indicators"></div>
+          <pre class="code-block" id="probe-json"></pre>
+        </div>
+      </section>
+
+      <!-- GEOIP TAB -->
+      <section class="panel" id="tab-geoip">
+        <div class="page-header">
+          <div>
+            <h1>Local GeoIP Lookup</h1>
+            <p>Offline MaxMind DB v2 (<code>.mmdb</code>) resolution using the built-in pure-Python reader (zero external network calls).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Lookup Parameters</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="geoip-ip">IP Address (IPv4 or IPv6)</label>
+              <input type="text" id="geoip-ip" placeholder="8.8.8.8">
+            </div>
+            <div class="field">
+              <label for="geoip-db">Local MMDB File Path</label>
+              <input type="text" id="geoip-db" placeholder="~/.cloakbrowser-open/GeoLite2-City.mmdb">
+            </div>
+          </div>
+          <div class="header-actions" style="margin-top: 12px;">
+            <button class="btn btn-primary" id="btn-geoip-lookup">Lookup Local MMDB</button>
+          </div>
+        </div>
+
+        <div class="card" id="geoip-result-card" style="display: none;">
+          <div class="card-title">Lookup Result</div>
+          <div class="indicators-grid" id="geoip-indicators"></div>
+          <pre class="code-block" id="geoip-json"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CREATE / EDIT PROFILE MODAL -->
+  <div class="modal-backdrop" id="modal-profile">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modal-profile-title">New Profile</h2>
+        <button class="btn btn-sm" data-close-modal="modal-profile">Close</button>
+      </div>
+      <div class="modal-body">
+        <form id="profile-form">
+          <input type="hidden" id="pf-editing-id">
+
+          <div class="form-section-title">Identity</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pf-name">Display Name</label>
+              <input type="text" id="pf-name" required placeholder="US Shopping Persona">
+            </div>
+            <div class="field">
+              <label for="pf-id">Slug / Directory ID (optional)</label>
+              <input type="text" id="pf-id" placeholder="us-shopping-1">
+            </div>
+            <div class="field">
+              <label for="pf-platform">Platform</label>
+              <select id="pf-platform">
+                <option value="windows">windows</option>
+                <option value="macos">macos</option>
+                <option value="linux">linux</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pf-seed">5-Digit Seed (blank = auto)</label>
+              <input type="text" id="pf-seed" placeholder="10000 - 99999">
+            </div>
+          </div>
+
+          <div class="form-section-title">Display, Fonts &amp; Locale</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pf-screen-width">Screen Width (optional)</label>
+              <input type="number" id="pf-screen-width" min="200" max="16384" placeholder="1920">
+            </div>
+            <div class="field">
+              <label for="pf-screen-height">Screen Height (optional)</label>
+              <input type="number" id="pf-screen-height" min="200" max="16384" placeholder="1080">
+            </div>
+            <div class="field">
+              <label for="pf-timezone">Timezone (optional)</label>
+              <input type="text" id="pf-timezone" placeholder="America/New_York">
+            </div>
+            <div class="field">
+              <label for="pf-locale">Locale (optional)</label>
+              <input type="text" id="pf-locale" placeholder="en-US">
+            </div>
+            <div class="field full">
+              <label for="pf-windows-fonts-dir">Windows Fonts Directory (optional)</label>
+              <input type="text" id="pf-windows-fonts-dir" placeholder="/usr/share/fonts/windows">
+            </div>
+          </div>
+
+          <div class="form-section-title">Network &amp; Privacy</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pf-proxy">Proxy URL (optional)</label>
+              <input type="text" id="pf-proxy" placeholder="socks5://user:pass@127.0.0.1:1080">
+            </div>
+            <div class="field">
+              <label for="pf-proxy-bypass">Proxy Bypass List (optional)</label>
+              <input type="text" id="pf-proxy-bypass" placeholder="localhost,127.0.0.1">
+            </div>
+            <div class="field">
+              <label for="pf-webrtc-ip">WebRTC IP Override (optional)</label>
+              <input type="text" id="pf-webrtc-ip" placeholder="203.0.113.10">
+            </div>
+            <div class="field">
+              <label for="pf-search-engine">Search Engine (optional)</label>
+              <input type="text" id="pf-search-engine" placeholder="google">
+            </div>
+          </div>
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="pf-headless">
+              Headless (<code>--headless=new</code>)
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="pf-allow-3p-cookies">
+              Allow 3rd-party cookies
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="pf-portable-cookies">
+              Portable cookies
+            </label>
+          </div>
+
+          <div class="form-section-title">Launch &amp; Notes</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="pf-url">Start URL</label>
+              <input type="text" id="pf-url" value="about:blank" placeholder="about:blank">
+            </div>
+            <div class="field">
+              <label for="pf-extensions">Unpacked Extensions (one path per line)</label>
+              <textarea id="pf-extensions" placeholder="/path/to/extension-dir"></textarea>
+            </div>
+            <div class="field">
+              <label for="pf-extra-args">Extra Chromium Flags (one per line)</label>
+              <textarea id="pf-extra-args" placeholder="--mute-audio"></textarea>
+            </div>
+            <div class="field full">
+              <label for="pf-notes">Notes</label>
+              <textarea id="pf-notes" placeholder="Optional profile notes..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" data-close-modal="modal-profile">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-profile">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONA PREVIEW MODAL -->
+  <div class="modal-backdrop" id="modal-persona">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modal-persona-title">Persona Preview</h2>
+        <button class="btn btn-sm" data-close-modal="modal-persona">Close</button>
+      </div>
+      <div class="modal-body" id="modal-persona-body"></div>
+      <div class="modal-foot">
+        <button class="btn" id="btn-copy-persona">Copy JSON</button>
+        <button class="btn btn-primary" data-close-modal="modal-persona">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRY-RUN PREVIEW MODAL -->
+  <div class="modal-backdrop" id="modal-dryrun">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modal-dryrun-title">Dry-Run Launch Preview</h2>
+        <button class="btn btn-sm" data-close-modal="modal-dryrun">Close</button>
+      </div>
+      <div class="modal-body" id="modal-dryrun-body"></div>
+      <div class="modal-foot">
+        <button class="btn" id="btn-copy-dryrun">Copy Command</button>
+        <button class="btn btn-primary" data-close-modal="modal-dryrun">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script>
+    "use strict";
+
+    const state = {
+      status: null,
+      profiles: [],
+      sessions: [],
+      currentTab: "profiles",
+      lastPersonaJson: "",
+      lastDryRunCmd: "",
+      lastProbeJson: "",
+      lastThrottleResult: null,
+    };
+
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toast(message, kind) {
+      const stack = document.getElementById("toast-stack");
+      const el = document.createElement("div");
+      el.className = "toast " + (kind || "");
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 4200);
+    }
+
+    async function api(method, path, body) {
+      const opts = {
+        method,
+        headers: { "Accept": "application/json" },
+      };
+      if (body !== undefined) {
+        opts.headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(path, opts);
+      let data = {};
+      try {
+        data = await res.json();
+      } catch (_err) {
+        data = { error: "HTTP " + res.status };
+      }
+      if (!res.ok) {
+        throw new Error(data.error || ("Request failed with HTTP " + res.status));
+      }
+      return data;
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("Copied " + label + " to clipboard", "ok");
+      } catch (_err) {
+        toast("Clipboard unavailable in this browser context", "warn");
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (ev) => {
+        if (ev.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    // Tab navigation
+    document.querySelectorAll("#sidebar-nav .nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-tab");
+        state.currentTab = tab;
+        document.querySelectorAll("#sidebar-nav .nav-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        document.querySelectorAll(".panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "tab-" + tab);
+        });
+        if (tab === "profiles") {
+          loadProfiles();
+        } else if (tab === "sessions") {
+          loadSessions();
+        }
+      });
+    });
+
+    // Status loading
+    async function loadStatus() {
+      try {
+        const st = await api("GET", "/api/status");
+        state.status = st;
+        document.getElementById("sidebar-version").textContent = "v" + st.version;
+        document.getElementById("sidebar-bind").textContent = st.host + ":" + st.port;
+        const pdirEl = document.getElementById("sidebar-profiles-dir");
+        pdirEl.textContent = st.profiles_dir;
+        pdirEl.title = st.profiles_dir;
+
+        document.getElementById("badge-profiles").textContent = String(st.profiles_count);
+        document.getElementById("badge-sessions").textContent = String(st.active_sessions_count);
+        document.getElementById("stat-profiles").textContent = String(st.profiles_count);
+        document.getElementById("stat-sessions").textContent = String(st.active_sessions_count);
+
+        const binState = st.binary_status ? st.binary_status.state : (st.binary ? "missing" : "unset");
+        document.getElementById("badge-binary").textContent = binState;
+        document.getElementById("stat-binary-state").textContent = binState;
+        document.getElementById("stat-binary-path").textContent = st.binary || "Configure in Binary & Patch tab";
+
+        if (st.binary) {
+          const binInput = document.getElementById("binary-path-input");
+          const probeBin = document.getElementById("probe-binary");
+          if (!binInput.value) binInput.value = st.binary;
+          if (!probeBin.value) probeBin.value = st.binary;
+        }
+        if (st.default_mmdb_path) {
+          const geoDb = document.getElementById("geoip-db");
+          if (!geoDb.value) geoDb.value = st.default_mmdb_path;
+        }
+      } catch (err) {
+        toast("Status load failed: " + err.message, "error");
+      }
+    }
+
+    // Profiles rendering
+    function renderProfiles() {
+      const container = document.getElementById("profiles-container");
+      const query = (document.getElementById("profile-search").value || "").trim().toLowerCase();
+      const filtered = state.profiles.filter((p) => {
+        if (!query) return true;
+        return (
+          (p.name || "").toLowerCase().includes(query) ||
+          (p.id || "").toLowerCase().includes(query) ||
+          (p.platform || "").toLowerCase().includes(query) ||
+          (p.seed || "").toLowerCase().includes(query) ||
+          (p.notes || "").toLowerCase().includes(query)
+        );
+      });
+
+      if (!filtered.length) {
+        container.innerHTML =
+          '<div class="empty-state" style="grid-column: 1 / -1;">' +
+          (state.profiles.length
+            ? "No profiles match your filter."
+            : 'No profiles yet. Click <strong>+ New Profile</strong> to create an isolated CloakBrowser profile.') +
+          "</div>";
+        return;
+      }
+
+      container.innerHTML = filtered.map((p) => {
+        const preview = p.persona_preview || {};
+        const statusPill = p.running
+          ? '<span class="pill pill-ok">Running :' + escapeHtml(p.session.cdp_port) + "</span>"
+          : '<span class="pill">Stopped</span>';
+        const modePill = p.headless
+          ? '<span class="pill pill-purple">headless</span>'
+          : '<span class="pill">headed</span>';
+        const tzLine = [p.timezone || preview.timezone || "-", p.locale || preview.locale || "-"].join(" / ");
+        const proxyLine = p.proxy ? "proxy: " + p.proxy : "proxy: direct";
+        const screenLine = (p.screen_width && p.screen_height)
+          ? p.screen_width + "x" + p.screen_height + " (pinned)"
+          : (preview.screen || "-");
+
+        return (
+          '<article class="profile-card ' + (p.running ? "running" : "") + '" data-id="' + escapeHtml(p.id) + '">' +
+            '<div class="profile-head">' +
+              '<div>' +
+                '<h3 class="profile-name">' + escapeHtml(p.name) + '</h3>' +
+                '<div class="profile-slug">' + escapeHtml(p.id) + '</div>' +
+              '</div>' +
+              statusPill +
+            '</div>' +
+            '<div class="profile-badges">' +
+              '<span class="pill pill-accent">' + escapeHtml(p.platform) + '</span>' +
+              '<span class="pill">seed:' + escapeHtml(p.seed) + '</span>' +
+              modePill +
+            '</div>' +
+            '<div class="profile-meta">' +
+              '<div class="profile-meta-line" title="' + escapeHtml(preview.gpu || "") + '">gpu: ' + escapeHtml(preview.gpu || "-") + '</div>' +
+              '<div class="profile-meta-line">screen: ' + escapeHtml(screenLine) + ' | tz/loc: ' + escapeHtml(tzLine) + '</div>' +
+              '<div class="profile-meta-line" title="' + escapeHtml(proxyLine) + '">' + escapeHtml(proxyLine) + '</div>' +
+            '</div>' +
+            '<div class="profile-actions">' +
+              (p.running
+                ? '<button class="btn btn-sm btn-danger" data-action="stop" data-id="' + escapeHtml(p.id) + '">Stop</button>'
+                : '<button class="btn btn-sm btn-success" data-action="launch" data-id="' + escapeHtml(p.id) + '">Launch</button>') +
+              '<button class="btn btn-sm" data-action="dryrun" data-id="' + escapeHtml(p.id) + '">Dry Run</button>' +
+              '<button class="btn btn-sm" data-action="persona" data-id="' + escapeHtml(p.id) + '">Persona</button>' +
+              '<button class="btn btn-sm" data-action="reroll" data-id="' + escapeHtml(p.id) + '">Reroll Seed</button>' +
+              '<button class="btn btn-sm" data-action="edit" data-id="' + escapeHtml(p.id) + '">Edit</button>' +
+              '<button class="btn btn-sm btn-danger" data-action="delete" data-id="' + escapeHtml(p.id) + '">Delete</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    async function loadProfiles() {
+      try {
+        const res = await api("GET", "/api/profiles");
+        state.profiles = res.profiles || [];
+        renderProfiles();
+        await loadStatus();
+      } catch (err) {
+        toast("Failed to load profiles: " + err.message, "error");
+      }
+    }
+
+    document.getElementById("profile-search").addEventListener("input", renderProfiles);
+    document.getElementById("btn-refresh-profiles").addEventListener("click", loadProfiles);
+
+    // Profile card actions via event delegation
+    document.getElementById("profiles-container").addEventListener("click", async (ev) => {
+      const btn = ev.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.getAttribute("data-action");
+      const id = btn.getAttribute("data-id");
+      const encoded = encodeURIComponent(id);
+
+      try {
+        if (action === "persona") {
+          const detail = await api("GET", "/api/profiles/" + encoded);
+          showPersonaModal(detail);
+        } else if (action === "reroll") {
+          btn.disabled = true;
+          const res = await api("POST", "/api/profiles/" + encoded + "/reroll-seed", {});
+          toast("Rerolled seed for " + id + ": " + res.old_seed + " -> " + res.new_seed, "ok");
+          await loadProfiles();
+        } else if (action === "launch") {
+          btn.disabled = true;
+          const bin = (document.getElementById("binary-path-input").value || "").trim();
+          const payload = bin ? { binary: bin } : {};
+          const res = await api("POST", "/api/profiles/" + encoded + "/launch", payload);
+          toast("Launched " + id + " (PID " + res.session.pid + ", CDP :" + res.session.cdp_port + ")", "ok");
+          await loadProfiles();
+        } else if (action === "dryrun") {
+          btn.disabled = true;
+          const bin = (document.getElementById("binary-path-input").value || "").trim();
+          const payload = { dry_run: true };
+          if (bin) payload.binary = bin;
+          const res = await api("POST", "/api/profiles/" + encoded + "/launch", payload);
+          showDryRunModal(res);
+        } else if (action === "stop") {
+          btn.disabled = true;
+          await api("POST", "/api/profiles/" + encoded + "/stop", {});
+          toast("Stopped session for " + id, "ok");
+          await loadProfiles();
+        } else if (action === "edit") {
+          const detail = await api("GET", "/api/profiles/" + encoded);
+          openProfileEditor(detail);
+        } else if (action === "delete") {
+          if (!window.confirm('Delete profile "' + id + '" and its user-data directory?')) return;
+          btn.disabled = true;
+          await api("DELETE", "/api/profiles/" + encoded);
+          toast("Deleted profile " + id, "ok");
+          await loadProfiles();
+        }
+      } catch (err) {
+        toast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Create / Edit Profile Modal
+    function openProfileEditor(profile) {
+      const editing = Boolean(profile);
+      document.getElementById("modal-profile-title").textContent = editing
+        ? "Edit Profile: " + profile.id
+        : "New Profile";
+      document.getElementById("pf-editing-id").value = editing ? profile.id : "";
+      const idInput = document.getElementById("pf-id");
+      idInput.value = editing ? profile.id : "";
+      idInput.disabled = editing;
+
+      document.getElementById("pf-name").value = editing ? (profile.name || "") : "";
+      document.getElementById("pf-platform").value = editing ? (profile.platform || "windows") : "windows";
+      document.getElementById("pf-seed").value = editing ? (profile.seed || "") : "";
+      document.getElementById("pf-screen-width").value = editing && profile.screen_width ? profile.screen_width : "";
+      document.getElementById("pf-screen-height").value = editing && profile.screen_height ? profile.screen_height : "";
+      document.getElementById("pf-timezone").value = editing ? (profile.timezone || "") : "";
+      document.getElementById("pf-locale").value = editing ? (profile.locale || "") : "";
+      document.getElementById("pf-windows-fonts-dir").value = editing ? (profile.windows_fonts_dir || "") : "";
+      document.getElementById("pf-proxy").value = editing ? (profile.proxy || "") : "";
+      document.getElementById("pf-proxy-bypass").value = editing ? (profile.proxy_bypass || "") : "";
+      document.getElementById("pf-webrtc-ip").value = editing ? (profile.webrtc_ip || "") : "";
+      document.getElementById("pf-search-engine").value = editing ? (profile.search_engine || "") : "";
+      document.getElementById("pf-headless").checked = editing ? Boolean(profile.headless) : false;
+      document.getElementById("pf-allow-3p-cookies").checked = editing ? Boolean(profile.allow_3p_cookies) : false;
+      document.getElementById("pf-portable-cookies").checked = editing ? Boolean(profile.portable_cookies) : false;
+      document.getElementById("pf-url").value = editing ? (profile.url || "about:blank") : "about:blank";
+      document.getElementById("pf-extensions").value = editing ? (profile.extensions || []).join("\n") : "";
+      document.getElementById("pf-extra-args").value = editing ? (profile.extra_args || []).join("\n") : "";
+      document.getElementById("pf-notes").value = editing ? (profile.notes || "") : "";
+      openModal("modal-profile");
+    }
+
+    document.getElementById("btn-new-profile").addEventListener("click", () => openProfileEditor(null));
+
+    document.getElementById("btn-save-profile").addEventListener("click", async () => {
+      const editingId = document.getElementById("pf-editing-id").value;
+      const lines = (val) => val.split("\n").map((s) => s.trim()).filter(Boolean);
+      const payload = {
+        name: document.getElementById("pf-name").value.trim(),
+        platform: document.getElementById("pf-platform").value,
+        seed: document.getElementById("pf-seed").value.trim() || null,
+        screen_width: document.getElementById("pf-screen-width").value || null,
+        screen_height: document.getElementById("pf-screen-height").value || null,
+        timezone: document.getElementById("pf-timezone").value.trim() || null,
+        locale: document.getElementById("pf-locale").value.trim() || null,
+        windows_fonts_dir: document.getElementById("pf-windows-fonts-dir").value.trim() || null,
+        proxy: document.getElementById("pf-proxy").value.trim() || null,
+        proxy_bypass: document.getElementById("pf-proxy-bypass").value.trim() || null,
+        webrtc_ip: document.getElementById("pf-webrtc-ip").value.trim() || null,
+        search_engine: document.getElementById("pf-search-engine").value.trim() || null,
+        headless: document.getElementById("pf-headless").checked,
+        allow_3p_cookies: document.getElementById("pf-allow-3p-cookies").checked,
+        portable_cookies: document.getElementById("pf-portable-cookies").checked,
+        url: document.getElementById("pf-url").value.trim() || "about:blank",
+        extensions: lines(document.getElementById("pf-extensions").value),
+        extra_args: lines(document.getElementById("pf-extra-args").value),
+        notes: document.getElementById("pf-notes").value,
+      };
+      if (!editingId) {
+        const slugVal = document.getElementById("pf-id").value.trim();
+        if (slugVal) payload.id = slugVal;
+      }
+
+      const btn = document.getElementById("btn-save-profile");
+      btn.disabled = true;
+      try {
+        if (editingId) {
+          await api("PUT", "/api/profiles/" + encodeURIComponent(editingId), payload);
+          toast("Updated profile " + editingId, "ok");
+        } else {
+          const created = await api("POST", "/api/profiles", payload);
+          toast("Created profile " + created.id + " (seed " + created.seed + ")", "ok");
+        }
+        closeModal("modal-profile");
+        await loadProfiles();
+      } catch (err) {
+        toast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Persona Preview Modal
+    function showPersonaModal(detail) {
+      const p = detail.persona || {};
+      state.lastPersonaJson = JSON.stringify(p, null, 2);
+      document.getElementById("modal-persona-title").textContent =
+        "Persona Preview — " + detail.name + " (seed " + detail.seed + ")";
+
+      const gpu = p.gpu || {};
+      const scr = p.screen || {};
+      const win = p.window || {};
+      const fonts = p.fonts || [];
+      const voices = p.voices || [];
+
+      document.getElementById("modal-persona-body").innerHTML =
+        '<div class="indicators-grid">' +
+          '<div class="indicator"><div class="indicator-label">Platform / Nav</div><div class="indicator-val">' + escapeHtml(p.platform + " / " + p.navigator_platform) + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Hardware</div><div class="indicator-val">' + escapeHtml(p.hardware_concurrency + " cores / " + p.device_memory + " GB RAM") + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Screen / Window</div><div class="indicator-val">' + escapeHtml(scr.width + "x" + scr.height + " @" + scr.dpr + "x (inner " + win.inner_width + "x" + win.inner_height + ")") + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Locale / Timezone</div><div class="indicator-val">' + escapeHtml(p.locale + " / " + p.timezone) + '</div></div>' +
+        '</div>' +
+        '<div class="card" style="margin-bottom: 12px;">' +
+          '<div class="card-title">GPU &amp; User Agent</div>' +
+          '<div style="font-family: var(--font-mono); font-size: 12px; display: flex; flex-direction: column; gap: 6px;">' +
+            '<div><strong>Vendor:</strong> ' + escapeHtml(gpu.webgl_vendor) + '</div>' +
+            '<div><strong>Renderer:</strong> ' + escapeHtml(gpu.webgl_renderer) + '</div>' +
+            '<div><strong>User-Agent:</strong> ' + escapeHtml(p.user_agent) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card" style="margin-bottom: 12px;">' +
+          '<div class="card-title">Fonts (' + fonts.length + ') &amp; Voices (' + voices.length + ')</div>' +
+          '<div class="tag-list">' + fonts.map((f) => '<span class="tag">' + escapeHtml(f) + '</span>').join("") + '</div>' +
+          '<div class="tag-list" style="margin-top: 10px;">' + voices.map((v) => '<span class="tag" style="color: #8cc2ff;">' + escapeHtml(typeof v === "string" ? v : JSON.stringify(v)) + '</span>').join("") + '</div>' +
+        '</div>' +
+        '<pre class="code-block">' + escapeHtml(state.lastPersonaJson) + '</pre>';
+      openModal("modal-persona");
+    }
+
+    document.getElementById("btn-copy-persona").addEventListener("click", () => {
+      copyText(state.lastPersonaJson, "persona JSON");
+    });
+
+    // Dry-Run Modal
+    function showDryRunModal(res) {
+      const cmdLine = (res.argv || []).map((a) => (/[\s"'\\]/.test(a) ? JSON.stringify(a) : a)).join(" ");
+      state.lastDryRunCmd = cmdLine;
+      document.getElementById("modal-dryrun-title").textContent = "Dry-Run Launch — " + res.profile_id;
+      const envEntries = Object.entries(res.env || {}).filter(([k]) =>
+        k.includes("FONT") || k.includes("CLOAK") || k.includes("DISPLAY") || k.includes("HOME")
+      );
+      document.getElementById("modal-dryrun-body").innerHTML =
+        '<div class="indicators-grid">' +
+          '<div class="indicator"><div class="indicator-label">Resolved Seed</div><div class="indicator-val">' + escapeHtml(res.seed) + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Allocated CDP Port</div><div class="indicator-val">127.0.0.1:' + escapeHtml(res.cdp_port) + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Platform / Mode</div><div class="indicator-val">' + escapeHtml(res.platform + " / " + (res.headless ? "headless" : "headed")) + '</div></div>' +
+        '</div>' +
+        '<div class="card-title" style="margin-top: 6px;">Command Line (argv)</div>' +
+        '<pre class="code-block" style="margin-bottom: 12px;">' + escapeHtml(cmdLine) + '</pre>' +
+        '<div class="card-title">Full Payload (argv &amp; relevant env)</div>' +
+        '<pre class="code-block">' + escapeHtml(JSON.stringify({ argv: res.argv, env_highlights: Object.fromEntries(envEntries) }, null, 2)) + '</pre>';
+      openModal("modal-dryrun");
+    }
+
+    document.getElementById("btn-copy-dryrun").addEventListener("click", () => {
+      copyText(state.lastDryRunCmd, "command line");
+    });
+
+    // Active Sessions Tab
+    async function loadSessions() {
+      try {
+        const res = await api("GET", "/api/sessions");
+        state.sessions = res.sessions || [];
+        renderSessions();
+        document.getElementById("badge-sessions").textContent = String(state.sessions.length);
+        document.getElementById("stat-sessions").textContent = String(state.sessions.length);
+      } catch (err) {
+        toast("Failed to load sessions: " + err.message, "error");
+      }
+    }
+
+    function renderSessions() {
+      const container = document.getElementById("sessions-container");
+      if (!state.sessions.length) {
+        container.innerHTML = '<div class="empty-state">No active browser sessions. Launch a profile from the Profiles tab.</div>';
+        return;
+      }
+
+      container.innerHTML = state.sessions.map((s) => {
+        const tabs = s.tabs || [];
+        const tabsHtml = tabs.length
+          ? '<table><thead><tr><th>Type</th><th>Title</th><th>URL</th></tr></thead><tbody>' +
+            tabs.map((t) =>
+              '<tr><td><span class="pill">' + escapeHtml(t.type) + '</span></td>' +
+              '<td>' + escapeHtml(t.title || "(untitled)") + '</td>' +
+              '<td><code>' + escapeHtml(t.url) + '</code></td></tr>'
+            ).join("") +
+            '</tbody></table>'
+          : '<div style="color: var(--text-dim); font-size: 12px;">No CDP targets reported yet on 127.0.0.1:' + escapeHtml(s.cdp_port) + '</div>';
+
+        return (
+          '<div class="card">' +
+            '<div class="card-title">' +
+              '<div><strong>' + escapeHtml(s.profile_id) + '</strong> ' +
+                '<span class="pill pill-ok">PID ' + escapeHtml(s.pid) + '</span> ' +
+                '<span class="pill pill-accent">CDP :' + escapeHtml(s.cdp_port) + '</span> ' +
+                '<span class="pill">' + escapeHtml(s.platform) + ' / seed:' + escapeHtml(s.seed) + '</span>' +
+              '</div>' +
+              '<button class="btn btn-sm btn-danger" data-stop-session="' + escapeHtml(s.profile_id) + '">Stop Session</button>' +
+            '</div>' +
+            '<div style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px; font-family: var(--font-mono);">Started: ' + escapeHtml(s.started_at) + '</div>' +
+            tabsHtml +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    document.getElementById("sessions-container").addEventListener("click", async (ev) => {
+      const btn = ev.target.closest("button[data-stop-session]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-stop-session");
+      btn.disabled = true;
+      try {
+        await api("POST", "/api/profiles/" + encodeURIComponent(id) + "/stop", {});
+        toast("Stopped session " + id, "ok");
+        await loadSessions();
+        await loadProfiles();
+      } catch (err) {
+        toast(err.message, "error");
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btn-refresh-sessions").addEventListener("click", loadSessions);
+
+    setInterval(() => {
+      if (state.currentTab === "sessions" && document.getElementById("sessions-autorefresh").checked) {
+        loadSessions();
+      }
+    }, 4000);
+
+    // Binary & Patch Tab
+    function showBinaryResult(res) {
+      const card = document.getElementById("binary-result-card");
+      card.style.display = "block";
+      const pill = document.getElementById("binary-state-pill");
+      pill.textContent = res.state || "unknown";
+      pill.className = "pill " + (
+        res.state === "patched" ? "pill-ok" :
+        res.state === "original" ? "pill-accent" :
+        res.state === "superseded" ? "pill-warn" : "pill-danger"
+      );
+      document.getElementById("binary-indicators").innerHTML =
+        '<div class="indicator"><div class="indicator-label">State</div><div class="indicator-val">' + escapeHtml(res.state) + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">Target Build</div><div class="indicator-val">' + escapeHtml(res.build || "-") + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">Backup (.orig)</div><div class="indicator-val">' + (res.backup_exists ? "Present" : "Not found") + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">SHA-256</div><div class="indicator-val">' + escapeHtml(res.sha256 || "-") + '</div></div>';
+      document.getElementById("binary-json").textContent = JSON.stringify(res, null, 2);
+    }
+
+    async function runBinaryAction(endpoint, extra) {
+      const binary = document.getElementById("binary-path-input").value.trim();
+      const payload = Object.assign({ binary: binary || undefined }, extra || {});
+      try {
+        const res = await api("POST", endpoint, payload);
+        showBinaryResult(res);
+        toast(endpoint.split("/").pop() + " complete: " + res.state, "ok");
+        await loadStatus();
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    }
+
+    document.getElementById("btn-binary-inspect").addEventListener("click", () => {
+      runBinaryAction("/api/binary/status", {
+        save: document.getElementById("binary-save-chk").checked,
+      });
+    });
+
+    document.getElementById("btn-binary-patch").addEventListener("click", () => {
+      runBinaryAction("/api/binary/patch", {
+        force: document.getElementById("binary-force-chk").checked,
+      });
+    });
+
+    document.getElementById("btn-binary-revert").addEventListener("click", () => {
+      if (!window.confirm("Restore binary from its .orig backup?")) return;
+      runBinaryAction("/api/binary/revert", {});
+    });
+
+    async function runThrottleCheck(binaryInputId) {
+      const binary = document.getElementById(binaryInputId).value.trim();
+      try {
+        toast("Running Sec-CloakBrowser throttle check...", "");
+        const res = await api("POST", "/api/throttle", {
+          binary: binary || undefined,
+          seed: document.getElementById("probe-seed").value.trim() || "42424",
+          platform: document.getElementById("probe-platform").value || "windows",
+        });
+        state.lastThrottleResult = res;
+        const card = document.getElementById("throttle-result-card");
+        card.style.display = "block";
+        const pill = document.getElementById("throttle-pill");
+        if (res.sec_cloakbrowser) {
+          pill.className = "pill pill-danger";
+          pill.textContent = "FAIL: header sent";
+        } else {
+          pill.className = "pill pill-ok";
+          pill.textContent = "PASS: header absent";
+        }
+        document.getElementById("throttle-json").textContent = JSON.stringify(res, null, 2);
+        toast(res.sec_cloakbrowser ? "Warning: Sec-CloakBrowser header detected" : "Sec-CloakBrowser header suppressed", res.sec_cloakbrowser ? "error" : "ok");
+      } catch (err) {
+        toast("Throttle check failed: " + err.message, "error");
+      }
+    }
+
+    document.getElementById("btn-binary-throttle").addEventListener("click", () => runThrottleCheck("binary-path-input"));
+
+    // Fingerprint Probe Tab
+    document.getElementById("btn-probe-random-seed").addEventListener("click", () => {
+      const seed = Math.floor(10000 + Math.random() * 90000);
+      document.getElementById("probe-seed").value = String(seed);
+    });
+
+    document.getElementById("btn-probe-throttle").addEventListener("click", async () => {
+      await runThrottleCheck("probe-binary");
+      if (state.lastProbeJson) {
+        renderProbeIndicators(JSON.parse(state.lastProbeJson));
+      }
+    });
+
+    function renderProbeIndicators(res) {
+      const ind = res.indicators || {};
+      const fp = res.fingerprint || {};
+      const webglBadge = ind.webgl_ok
+        ? '<span class="pill pill-ok">OK</span> ' + escapeHtml(ind.webgl_renderer || "")
+        : '<span class="pill pill-warn">Check</span> ' + escapeHtml(ind.webgl_renderer || "unavailable");
+      const webgpuVal = ind.webgpu != null
+        ? escapeHtml(typeof ind.webgpu === "string" ? ind.webgpu : JSON.stringify(ind.webgpu))
+        : '<span class="pill">not sampled</span>';
+      const webdriverHtml = ind.webdriver_hidden
+        ? '<span class="pill pill-ok">false (hidden)</span>'
+        : '<span class="pill pill-danger">' + escapeHtml(String(ind.webdriver)) + '</span>';
+      const voicesHtml = ind.voices_count != null
+        ? '<span class="pill ' + (ind.voices_count > 0 ? "pill-ok" : "pill-warn") + '">' + escapeHtml(ind.voices_count) + ' voices</span>'
+        : '<span class="pill">-</span>';
+      const secHtml = state.lastThrottleResult == null
+        ? '<span class="pill">click Verify Sec-CloakBrowser</span>'
+        : (state.lastThrottleResult.sec_cloakbrowser
+            ? '<span class="pill pill-danger">DETECTED</span>'
+            : '<span class="pill pill-ok">SUPPRESSED</span>');
+
+      document.getElementById("probe-indicators").innerHTML =
+        '<div class="indicator"><div class="indicator-label">navigator.webdriver</div><div class="indicator-val">' + webdriverHtml + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">WebGL Renderer</div><div class="indicator-val">' + webglBadge + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">WebGPU</div><div class="indicator-val">' + webgpuVal + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">Speech Voices</div><div class="indicator-val">' + voicesHtml + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">Sec-CloakBrowser</div><div class="indicator-val">' + secHtml + '</div></div>' +
+        '<div class="indicator"><div class="indicator-label">Platform / TZ / Locale</div><div class="indicator-val">' + escapeHtml((ind.platform || "-") + " / " + (ind.timezone || "-") + " / " + (ind.locale || "-")) + '</div></div>';
+      document.getElementById("probe-json").textContent = JSON.stringify(fp, null, 2);
+    }
+
+    document.getElementById("btn-run-probe").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-run-probe");
+      btn.disabled = true;
+      btn.textContent = "Running Probe...";
+      try {
+        const extra = document.getElementById("probe-extra-args").value
+          .split("\n").map((s) => s.trim()).filter(Boolean);
+        const res = await api("POST", "/api/probe", {
+          binary: document.getElementById("probe-binary").value.trim() || undefined,
+          seed: document.getElementById("probe-seed").value.trim() || "42424",
+          platform: document.getElementById("probe-platform").value,
+          extra_args: extra,
+        });
+        state.lastProbeJson = JSON.stringify(res, null, 2);
+        document.getElementById("probe-output-card").style.display = "block";
+        renderProbeIndicators(res);
+        toast("Fingerprint probe complete", "ok");
+      } catch (err) {
+        toast("Probe failed: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Fingerprint Probe";
+      }
+    });
+
+    document.getElementById("btn-copy-probe").addEventListener("click", () => {
+      copyText(state.lastProbeJson, "probe JSON");
+    });
+
+    // GeoIP Tab
+    document.getElementById("btn-geoip-lookup").addEventListener("click", async () => {
+      const ip = document.getElementById("geoip-ip").value.trim();
+      const dbPath = document.getElementById("geoip-db").value.trim();
+      if (!ip) {
+        toast("Enter an IPv4 or IPv6 address", "warn");
+        return;
+      }
+      const btn = document.getElementById("btn-geoip-lookup");
+      btn.disabled = true;
+      try {
+        const res = await api("POST", "/api/geoip", {
+          ip,
+          db_path: dbPath || undefined,
+        });
+        document.getElementById("geoip-result-card").style.display = "block";
+        document.getElementById("geoip-indicators").innerHTML =
+          '<div class="indicator"><div class="indicator-label">IP</div><div class="indicator-val">' + escapeHtml(res.ip) + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Timezone</div><div class="indicator-val">' + escapeHtml(res.timezone || "(none)") + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Locale</div><div class="indicator-val">' + escapeHtml(res.locale || "(none)") + '</div></div>' +
+          '<div class="indicator"><div class="indicator-label">Country ISO</div><div class="indicator-val">' + escapeHtml(res.country || "(none)") + '</div></div>';
+        document.getElementById("geoip-json").textContent = JSON.stringify(res, null, 2);
+        toast("Local GeoIP lookup complete", "ok");
+      } catch (err) {
+        toast("GeoIP lookup failed: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Initial load
+    loadProfiles();
+  </script>
+</body>
+</html>
